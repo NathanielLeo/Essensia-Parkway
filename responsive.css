@@ -1,0 +1,546 @@
+/* Responsive styles for tablets and mobile devices */
+@media screen and (max-width: 1024px) {
+  /* Tablet adjustments */
+  .logo {
+    width: 100px;
+  }
+
+  .top-navigation {
+    top: 20px;
+  }
+
+  .main-btn {
+    padding: 12px 30px;
+    font-size: 14px;
+  }
+
+  .sidebar-tools {
+    right: 15px;
+    padding: 8px 8px;
+  }
+
+  .tool-btn {
+    width: 30px;
+    height: 30px;
+    margin: 4px 0;
+  }
+
+  .icon-img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .bottom-navigation {
+    width: 85%;
+    height: 5%;
+    justify-content: space-around;
+  }
+
+  .bottom-nav-btn {
+    padding: 8px 1px;
+  }
+
+  .bottom-nav-btn .text {
+    width: 78px;
+    font-size: 15px;
+  }
+
+  .hotline-container {
+    width: 27%;
+    height: 13%;
+    bottom: 7%;
+  }
+
+  .hotline-number {
+    font-size: 26px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  /* Small tablet adjustments */
+  .logo {
+    width: 80px;
+  }
+
+  .top-right-icon .icon-img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .top-navigation {
+    width: 90%;
+    justify-content: center;
+  }
+
+  .main-btn {
+    padding: 10px 20px;
+    font-size: 13px;
+    border-radius: 15px;
+  }
+
+  .sidebar-tools {
+    right: 10px;
+    padding: 6px 6px;
+    border-radius: 20px;
+  }
+
+  .tool-btn {
+    width: 28px;
+    height: 28px;
+    margin: 3px 0;
+  }
+
+  .icon-img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .bottom-navigation {
+    width: 80%;
+    border-radius: 25px;
+    padding: 5px;
+  }
+
+  .bottom-nav-btn {
+    padding: 6px 10px;
+  }
+
+  .bottom-nav-btn .text {
+    width: 50px;
+    font-size: 12px;
+  }
+
+  .hotline-container {
+    height: 9%;
+    bottom: 100px;
+    left: 15px;
+  }
+
+  .hotline-number {
+    font-size: 22px;
+    transform: translateY(6px);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  /* Mobile phone adjustments */
+  body,
+  html {
+    overflow-y: auto; /* Allow scrolling on very small screens */
+  }
+
+  .logo-container {
+    top: 15px;
+    left: 15px;
+  }
+
+  .logo {
+    width: 70px;
+  }
+
+  .top-right-icon {
+    top: 15px;
+    right: 15px;
+  }
+
+  .top-right-icon .icon-img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .top-navigation {
+    top: 15px;
+    width: 100%;
+    justify-content: center;
+    padding: 0 50px;
+    box-sizing: border-box;
+  }
+
+  .nav-btn {
+    margin: 0 3px;
+  }
+
+  .main-btn {
+    padding: 8px 15px;
+    font-size: 12px;
+    border-radius: 12px;
+  }
+
+  .sidebar-tools {
+    top: 50%;
+    right: 10px;
+    bottom: auto;
+    transform: translateY(-50%);
+    flex-direction: column;
+    padding: 6px 6px;
+    border-radius: 20px;
+  }
+
+  .tool-btn {
+    width: 26px;
+    height: 26px;
+    margin: 3px 0;
+  }
+
+  /* Keep tooltip position for vertical sidebar */
+  .tool-btn::before {
+    right: 40px;
+    top: 50%;
+    left: auto;
+    transform: translateY(-50%);
+  }
+
+  .tool-btn::after {
+    right: 35px;
+    top: 50%;
+    left: auto;
+    transform: translateY(-50%);
+    border: 5px solid transparent;
+    border-right-color: #f0ead8;
+  }
+
+  .bottom-navigation {
+    width: 90%;
+    height: 4%;
+    bottom: 7px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .bottom-nav-btn {
+    padding: 5px 4px;
+    transition: all 0.25s ease;
+  }
+
+  .bottom-nav-btn:active,
+  .bottom-nav-btn:focus {
+    transform: scale(1.15);
+    background-color: #f0ead8;
+    border-radius: 15px;
+    z-index: 2;
+  }
+
+  .bottom-nav-btn.active {
+    background-color: #f0ead8;
+    border-radius: 15px;
+    transform: scale(1.1);
+  }
+
+  .bottom-nav-btn .icon-img {
+    margin-bottom: 3px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .bottom-nav-btn .text {
+    width: auto;
+    font-size: 10px;
+  }
+
+  .hotline-container {
+    width: 40%;
+    height: 11%;
+    bottom: 60px;
+    left: 10px;
+  }
+
+  .hotline-number {
+    font-size: 18px;
+    transform: translateY(5px);
+  }
+}
+
+/* For very small devices */
+@media screen and (max-width: 360px) {
+  .logo {
+    width: 60px;
+  }
+
+  .top-navigation {
+    padding: 0 40px;
+  }
+
+  .main-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  .sidebar-tools {
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    flex-direction: column;
+    padding: 4px 4px;
+  }
+
+  .tool-btn {
+    width: 22px;
+    height: 22px;
+    margin: 2px 0;
+  }
+
+  .icon-img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .bottom-nav-btn .icon-img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .bottom-nav-btn .text {
+    font-size: 9px;
+  }
+
+  .hotline-container {
+    width: 123px;
+    height: 11%;
+  }
+
+  .hotline-number {
+    font-size: 16px;
+  }
+}
+
+/* For landscape orientation on mobile */
+@media screen and (max-height: 480px) and (orientation: landscape) {
+  .sidebar-tools {
+    top: 50%;
+    right: 10px;
+    bottom: auto;
+    transform: translateY(-50%);
+    flex-direction: column;
+  }
+
+  .tool-btn::before {
+    right: 40px;
+    top: 50%;
+    left: auto;
+    transform: translateY(-50%);
+  }
+
+  .tool-btn::after {
+    right: 35px;
+    top: 50%;
+    left: auto;
+    transform: translateY(-50%);
+    border: 5px solid transparent;
+    border-right-color: #f0ead8;
+  }
+
+  .hotline-container {
+    width: 180px;
+    height: 20%;
+    bottom: 10px;
+    left: 10px;
+  }
+
+  .bottom-navigation {
+    width: auto;
+    right: 10px;
+    left: auto;
+    transform: none;
+    border-radius: 20px;
+    bottom: 10px;
+  }
+
+  .bottom-nav-btn {
+    flex-direction: row;
+  }
+
+  .bottom-nav-btn .icon-img {
+    margin-right: 5px;
+    margin-bottom: 0;
+  }
+}
+
+/* Improve touch feedback */
+@media (hover: none) {
+  .bottom-nav-btn:active {
+    transform: scale(1.15);
+    background-color: #f0ead8;
+    border-radius: 15px;
+  }
+
+  .tool-btn:active {
+    transform: scale(1.2);
+    background-color: #f0ead8;
+  }
+
+  .tool-btn:active .icon-img {
+    transform: scale(1.1);
+  }
+}
+@media screen and (max-height: 480px) {
+  .bottom-navigation {
+    width: 90%;
+    height: 7%;
+    bottom: 7px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .hotline-container {
+    width: 32%;
+    height: 8%;
+    bottom: 6%;
+  }
+}
+
+@media screen and (max-width: 1024px) and (max-height: 480px) {
+  .bottom-navigation {
+    width: 90%;
+    height: 7%;
+    bottom: 7px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .hotline-container {
+    width: 32%;
+    height: 8%;
+    bottom: 6%;
+  }
+}
+
+@media screen and (max-width: 1024px) and (min-height: 481px) and (max-height: 667px) {
+  .hotline-container {
+    width: 30%;
+    height: 6%;
+    bottom: 7%;
+  }
+}
+
+@media screen and (max-width: 1024px) and (min-height: 668px) and (max-height: 896px) {
+  .hotline-container {
+    width: 35%;
+    height: 5%;
+    bottom: 15%;
+  }
+}
+
+@media screen and (max-width: 1024px) and (min-height: 897px) and (max-height: 1024px) {
+  .hotline-container {
+    width: 40%;
+    height: 6%;
+    bottom: 15%;
+  }
+}
+
+@media screen and (max-width: 1024px) and (min-height: 1025px) and (max-height: 1366px) {
+  .hotline-container {
+    width: 29%;
+    height: 8%;
+    bottom: 9%;
+  }
+}
+
+@media screen and (max-width: 1024px) and (min-height: 1367px) and (max-height: 1600px) {
+  .hotline-container {
+    width: 33%;
+    height: 8%;
+    bottom: 7%;
+  }
+}
+
+@media screen and (max-width: 1024px) and (min-height: 1601px) {
+  .hotline-container {
+    width: 15%;
+    height: 8%;
+    bottom: 5%;
+  }
+}
+
+/* Thanh chuyển sáng tối */
+/* Mobile (up to 600px) */
+@media screen and (max-width: 600px) {
+  .daynight-switch {
+    bottom: 8vh; /* Closer to bottom on smaller screens */
+    padding: 0 1vw;
+  }
+
+  .daynight-switch .icon-sun,
+  .daynight-switch .icon-moon {
+    width: clamp(20px, 6vw, 28px);
+    height: clamp(20px, 6vw, 28px);
+  }
+
+  .daynight-switch .slider {
+    width: clamp(120px, 55vw, 180px);
+    height: clamp(6px, 1.2vw, 8px);
+    margin: 0 0.8rem;
+  }
+
+  .daynight-switch .slider::-webkit-slider-thumb,
+  .daynight-switch .slider::-moz-range-thumb {
+    width: clamp(16px, 3.5vw, 20px);
+    height: clamp(16px, 3.5vw, 20px);
+  }
+
+  #daynight-slider::-webkit-slider-thumb,
+  #daynight-slider::-moz-range-thumb,
+  #daynight-slider::-ms-thumb {
+    width: clamp(50px, 7vw, 32px);
+    height: clamp(50px, 7vw, 32px);
+  }
+}
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+  .daynight-switch {
+    bottom: 9vh;
+  }
+
+  .daynight-switch .icon-sun,
+  .daynight-switch .icon-moon {
+    width: clamp(28px, 4.5vw, 34px);
+    height: clamp(28px, 4.5vw, 34px);
+  }
+
+  .daynight-switch .slider {
+    width: clamp(180px, 50vw, 240px);
+    height: clamp(8px, 1.3vw, 10px);
+  }
+
+  .daynight-switch .slider::-webkit-slider-thumb,
+  .daynight-switch .slider::-moz-range-thumb {
+    width: clamp(22px, 3.8vw, 26px);
+    height: clamp (22px, 3.8vw, 26px);
+  }
+
+  #daynight-slider::-webkit-slider-thumb,
+  #daynight-slider::-moz-range-thumb,
+  #daynight-slider::-ms-thumb {
+    width: clamp(34px, 7.5vw, 42px);
+    height: clamp(34px, 7.5vw, 42px);
+  }
+}
+
+/* Desktop (above 1024px) */
+@media screen and (min-width: 1025px) {
+  .daynight-switch {
+    bottom: 12vh;
+  }
+
+  .daynight-switch .icon-sun,
+  .daynight-switch .icon-moon {
+    width: clamp(32px, 3vw, 40px);
+    height: clamp(32px, 3vw, 40px);
+  }
+
+  .daynight-switch .slider {
+    width: clamp(200px, 20vw, 250px);
+    height: clamp(10px, 1vw, 12px);
+  }
+
+  .daynight-switch .slider::-webkit-slider-thumb,
+  .daynight-switch .slider::-moz-range-thumb {
+    width: clamp(24px, 2.5vw, 28px);
+    height: clamp(24px, 2.5vw, 28px);
+  }
+
+  #daynight-slider::-webkit-slider-thumb,
+  #daynight-slider::-moz-range-thumb,
+  #daynight-slider::-ms-thumb {
+    width: clamp(40px, 4vw, 50px);
+    height: clamp(40px, 4vw, 50px);
+  }
+}
+
+

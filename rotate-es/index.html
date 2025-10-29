@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Trình xem hình 360 độ">
+    <!-- Preload video để hiển thị ngay -->
+    <link rel="preload" href="./introl.mp4" as="video" type="video/mp4">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./style.css">
+    <!-- <link rel="stylesheet" href="../assets/menu.css"> -->
+    <link rel="preload" href="./Rotate-hous/imgs/10000.png" as="image">
+</head>
+<body>
+    <div id="rotation">
+    <!-- Video Intro Loading Screen -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <video id="introVideo" class="intro-video" autoplay muted playsinline preload="auto">
+            <source src="./introl.mp4" type="video/mp4" id="videoSource">
+        </video>
+        <div class="loading-status">
+            <div class="loading-progress">
+                <div id="loadingProgressBar" class="loading-progress-bar"></div>
+            </div>
+            <div id="loadingPercent" class="loading-text">0%</div>
+        </div>
+    </div>
+
+
+    <!-- Reset Button -->
+    <button id="resetBtn">Quay lại</button>
+
+        <!-- Indicators -->
+        <div class="drag-indicator left"><i class="fas fa-chevron-left"></i></div>
+        <div class="drag-indicator right"><i class="fas fa-chevron-right"></i></div>
+
+        <!-- Main Container -->
+        <div class="containerbtt" id="containerbtt">
+            <div id="library-container">
+                <button id="close-library">×</button>
+                <div id="library-content">Loading...</div>
+            </div>
+        </div>
+    </div>
+    <script src="./loading.js"></script>
+    <script src="./script.js"></script>
+    <script src="../assets/menu.js"></script>
+</body>
+</html>

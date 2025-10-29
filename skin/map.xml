@@ -1,0 +1,100 @@
+<!-- load the first scene on startup -->
+	<action name="startup" autorun="onstart">
+		loadscene(scene_mitte, null, MERGE);
+	</action>
+	
+	
+	<action name="scene3dtransition" scope="local" args="scenename, hlookatoffset">
+		motionblur = 0.5;
+		transitiondelay = 0.0;
+		transitiontime = 0.5;
+		transitiontweentype = "easeoutquad";
+		
+		if(caller AND caller.ishotspot,
+			<!-- called from a hotspot, move toward the hotspot -->
+			if(caller.depth == 0,
+				<!-- 3d placed hotspot -->
+				set3dtransition("image", caller.tx,caller.ty,caller.tz, motionblur, hlookatoffset, transitiondelay, transitiontime, transitiontweentype);
+			  ,
+				<!-- a hotspot with a spherical position -->
+				caller.getcenter(h,v);
+				if(v GT -50 AND v LT +50 AND caller.depth GT 120, set(v,0));
+				set3dtransition("sphere", h,v,(min(caller.depth,1000)), motionblur, hlookatoffset, transitiondelay, transitiontime, transitiontweentype);
+			);
+		  ,
+			<!-- called from a layer or a script, recenter at the new pano center (3d-model/depthmap panos only) -->
+			if(image.depthmap.url,
+				set3dtransition("image", 0,0,0, motionblur, hlookatoffset, transitiondelay, transitiontime, transitiontweentype);
+			);
+		);
+		
+		loadscene(get(scenename), null, MERGE|PRELOAD, BLEND(get(transitiontime),get(transitiontweentype)));
+	</action>
+	
+<action name="nextscene" scope="local" args="add_to_index">
+		new_scene_index = scene[*xml.scene].index + add_to_index;
+		if(new_scene_index GE scene.count, new_scene_index = 0;
+		  ,new_scene_index LT 0, new_scene_index = scene.count-1;
+		);
+		loadscene(*new_scene_index, null, MERGE|KEEPVIEW, BLEND(0.5));
+	</action>
+
+<action name="openmap">
+		set(layer[map].onclick, closemap(); );
+		layer[map].changealign(center,center);
+
+		set(bigscale,1);
+		if(layer[map].sourcewidth GT stagewidth, bigscale = stagewidth / layer[map].sourcewidth; );
+
+		tween(layer[map].x, 0);
+		tween(layer[map].y, 0);
+		tween(layer[map].scale, get(bigscale));
+	</action>
+
+	<!-- map closing - scale the map back to 0.25 of its image pixelsize -->
+	<action name="closemap">
+		set(layer[map].onclick, openmap(); );
+		layer[map].changealign(leftbottom,leftbottom);
+
+		tween(layer[map].x, 0);
+		tween(layer[map].y, 0);
+		tween(layer[map].scale, 0.25);
+	</action>
+	<action name="mapspot_loadscene">
+		if(layer[map].scale GT 0.25,
+			<!-- special mode for zoomed map: hide big map, loadscene, show small map -->
+			set(layer[map].enabled, false);
+			tween(layer[map].alpha, 0.0, 0.25, default,
+				loadscene(%1, null, MERGE, BLEND(1));
+
+				set(layer[map].onclick, openmap(); );
+				layer[map].changealign(leftbottom,leftbottom);
+
+				set(layer[map].x, 0);
+				set(layer[map].y, 0);
+				set(layer[map].scale, 0.25);
+
+				set(events[sceneload].onloadcomplete,
+					delayedcall(1,
+						tween(layer[map].alpha, 1.0, 0.5, default, set(layer[map].enabled, true); );
+					  );
+				  );
+			  );
+		  ,
+			<!-- small map: just load the scene -->
+			loadscene(%1, null, MERGE, BLEND(1));
+		  );
+	</action>
+  	<!-- hotspot animation code -->
+	<action name="hotspot_animate">
+		if(loaded,
+			inc(frame,1,get(frames),0);
+			mul(ypos,frame,frameheight);
+			txtadd(crop,'0|',get(ypos),'|',get(framewidth),'|',get(frameheight));
+			delayedcall(0.03, hotspot_animate() );
+		  );
+	</action>
+  	<action name="updateradar">
+			layer[activespot].parent = 'spot1';
+			layer[radar].parent = 'spot1';
+		</action>

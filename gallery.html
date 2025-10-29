@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thư Viện - Essensia Parkway</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@300&display=swap");
+
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-image: none;
+        background-color: transparent;
+        font-family: "Londrina Solid", cursive;
+      }
+
+      body:before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        z-index: -999;
+      }
+
+      .content {
+        width: 55%;
+        height: 70%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid #f0ead8;
+        border-radius: 10px;
+        z-index: 0;
+        background-color: #f0ead8;
+        position: relative;
+        overflow: hidden;
+        will-change: transform;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .content:before {
+        position: absolute;
+        width: 100%;
+        text-align: center;
+        margin-bottom: -55vmin;
+        text-shadow: -1px -1px 0 #0007;
+        color: #fff4;
+        font-size: 18px;
+      }
+
+      .content .image-container {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        transition: transform 0.7s ease-in-out, opacity 0.35s ease-in-out;
+        opacity: 0;
+        border-radius: 10px;
+        z-index: 1;
+        /* Áp dụng biến --img làm hình nền */
+        background-image: var(--img);
+      }
+
+      /* --- LOGIC HIỂN THỊ HÌNH ẢNH KHI CLICK --- */
+      /* Khi radio button được chọn, hiển thị image-container tương ứng */
+
+      #b2:checked ~ .content .image-container[for="b2"],
+      #b4:checked ~ .content .image-container[for="b4"],
+      #b6:checked ~ .content .image-container[for="b6"],
+      #b7:checked ~ .content .image-container[for="b7"],
+      #b11:checked ~ .content .image-container[for="b11"],
+      #b12:checked ~ .content .image-container[for="b12"],
+      #b13:checked ~ .content .image-container[for="b13"],
+      #b14:checked ~ .content .image-container[for="b14"],
+      #b15:checked ~ .content .image-container[for="b15"],
+      #b16:checked ~ .content .image-container[for="b16"],
+      #b17:checked ~ .content .image-container[for="b17"],
+      #b18:checked ~ .content .image-container[for="b18"],
+      #b19:checked ~ .content .image-container[for="b19"],
+      #b20:checked ~ .content .image-container[for="b20"],
+      #b22:checked ~ .content .image-container[for="b22"],
+      #b23:checked ~ .content .image-container[for="b23"],
+      #b24:checked ~ .content .image-container[for="b24"],
+      #b25:checked ~ .content .image-container[for="b25"],
+      #b26:checked ~ .content .image-container[for="b26"],
+      #b27:checked ~ .content .image-container[for="b27"],
+      #b28:checked ~ .content .image-container[for="b28"],
+      #b29:checked ~ .content .image-container[for="b29"],
+      #b30:checked ~ .content .image-container[for="b30"] {
+        opacity: 1;
+        transform: translateX(0);
+        z-index: 2;
+      }
+
+      /* Cập nhật CSS cho các hình mới khi được chọn */
+      #b46:checked ~ .content .image-container[for="b46"],
+      #b47:checked ~ .content .image-container[for="b47"],
+      #b48:checked ~ .content .image-container[for="b48"],
+      #b49:checked ~ .content .image-container[for="b49"],
+      #b51:checked ~ .content .image-container[for="b51"],
+      #b52:checked ~ .content .image-container[for="b52"],
+      #b53:checked ~ .content .image-container[for="b53"],
+      #b54:checked ~ .content .image-container[for="b54"],
+      #b55:checked ~ .content .image-container[for="b55"],
+      #b56:checked ~ .content .image-container[for="b56"],
+      #b58:checked ~ .content .image-container[for="b58"],
+      #b61:checked ~ .content .image-container[for="b61"],
+      #b62:checked ~ .content .image-container[for="b62"] {
+        opacity: 1;
+        transform: translateX(0);
+        z-index: 2;
+      }
+
+      /* Logic hiệu ứng trượt (slide) */
+      #b2:checked ~ .content .image-container[for="b1"],
+      #b3:checked ~ .content .image-container[for="b2"],
+      #b4:checked ~ .content .image-container[for="b3"],
+      #b5:checked ~ .content .image-container[for="b4"],
+      #b6:checked ~ .content .image-container[for="b5"],
+      #b7:checked ~ .content .image-container[for="b6"],
+      #b8:checked ~ .content .image-container[for="b7"],
+      #b9:checked ~ .content .image-container[for="b8"],
+      #b10:checked ~ .content .image-container[for="b9"] {
+        transform: translateX(-100%);
+        z-index: 1;
+        opacity: 0;
+      }
+      #b1:checked ~ .content .image-container[for="b2"],
+      #b2:checked ~ .content .image-container[for="b3"],
+      #b3:checked ~ .content .image-container[for="b4"],
+      #b4:checked ~ .content .image-container[for="b5"],
+      #b5:checked ~ .content .image-container[for="b6"],
+      #b6:checked ~ .content .image-container[for="b7"],
+      #b7:checked ~ .content .image-container[for="b8"],
+      #b8:checked ~ .content .image-container[for="b9"],
+      #b9:checked ~ .content .image-container[for="b10"] {
+        transform: translateX(100%);
+        z-index: 1;
+        opacity: 0;
+      }
+
+      .controls {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: flex-end;
+        flex-direction: row;
+        flex-wrap: wrap;
+        position: absolute;
+      }
+
+      input[type="radio"] {
+        display: none;
+      }
+
+      label {
+        width: 50vw;
+        height: 100vh;
+        position: relative;
+        cursor: pointer;
+        opacity: 0.15;
+      }
+
+      label:hover {
+        opacity: 1;
+      }
+
+      input:first-child:checked ~ .content .controls label:first-child,
+      input:last-of-type:checked ~ .content .controls label:last-of-type {
+        cursor: default;
+        opacity: 0.025;
+      }
+
+      .thumbnails {
+        width: 50%;
+        height: 80px;
+        margin: 30px;
+        display: flex;
+        align-items: center;
+        position: relative;
+        border-radius: 10px;
+        padding: 0;
+        z-index: 1;
+      }
+
+      .thumbnails .thumbnail-container {
+        display: flex;
+        width: 100%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        margin-left: 10px;
+        -ms-overflow-style: none;
+        padding: inherit;
+      }
+
+      .thumbnails .thumbnail-container::-webkit-scrollbar {
+        display: none;
+      }
+
+      .thumbnails label {
+        width: calc((61.5% - 14px) / 4);
+        height: 114px;
+        flex: 0 0 auto;
+        margin: 10px 5px;
+        background-image: var(--img);
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        opacity: 0.3;
+        border-radius: 20px;
+        scroll-snap-align: start;
+        cursor: pointer;
+        border: 2px solid transparent;
+      }
+
+      .thumbnails label:first-child {
+        margin-left: 10px;
+      }
+
+      .thumbnails label:hover {
+        opacity: 1;
+      }
+
+      /* --- LOGIC ĐÁNH DẤU THUMBNAIL ĐANG CHỌN --- */
+
+      #b2:checked ~ .thumbnails label[for="b2"],
+      #b4:checked ~ .thumbnails label[for="b4"],
+      #b6:checked ~ .thumbnails label[for="b6"],
+      #b7:checked ~ .thumbnails label[for="b7"],
+      #b11:checked ~ .thumbnails label[for="b11"],
+      #b12:checked ~ .thumbnails label[for="b12"],
+      #b13:checked ~ .thumbnails label[for="b13"],
+      #b14:checked ~ .thumbnails label[for="b14"],
+      #b15:checked ~ .thumbnails label[for="b15"],
+      #b16:checked ~ .thumbnails label[for="b16"],
+      #b17:checked ~ .thumbnails label[for="b17"],
+      #b18:checked ~ .thumbnails label[for="b18"],
+      #b19:checked ~ .thumbnails label[for="b19"],
+      #b20:checked ~ .thumbnails label[for="b20"],
+      #b22:checked ~ .thumbnails label[for="b22"],
+      #b23:checked ~ .thumbnails label[for="b23"],
+      #b24:checked ~ .thumbnails label[for="b24"],
+      #b25:checked ~ .thumbnails label[for="b25"],
+      #b26:checked ~ .thumbnails label[for="b26"],
+      #b27:checked ~ .thumbnails label[for="b27"],
+      #b28:checked ~ .thumbnails label[for="b28"],
+      #b29:checked ~ .thumbnails label[for="b29"],
+      #b30:checked ~ .thumbnails label[for="b30"] {
+        opacity: 1;
+        border: 2px solid #a97c50;
+      }
+
+      /* Cập nhật CSS cho thumbnails khi được chọn */
+      #b46:checked ~ .thumbnails label[for="b46"],
+      #b47:checked ~ .thumbnails label[for="b47"],
+      #b48:checked ~ .thumbnails label[for="b48"],
+      #b49:checked ~ .thumbnails label[for="b49"],
+      #b51:checked ~ .thumbnails label[for="b51"],
+      #b52:checked ~ .thumbnails label[for="b52"],
+      #b53:checked ~ .thumbnails label[for="b53"],
+      #b54:checked ~ .thumbnails label[for="b54"],
+      #b55:checked ~ .thumbnails label[for="b55"],
+      #b56:checked ~ .thumbnails label[for="b56"],
+      #b58:checked ~ .thumbnails label[for="b58"],
+      #b61:checked ~ .thumbnails label[for="b61"],
+      #b62:checked ~ .thumbnails label[for="b62"] {
+        opacity: 1;
+        border: 2px solid #a97c50;
+      }
+
+      .thumbnails .nav-button {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        background-color: #a97c50;
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        border: none;
+        cursor: pointer;
+        border-radius: 50%;
+        opacity: 0.7;
+        transition: opacity 0.3s ease;
+        z-index: 2;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .thumbnails .nav-button:hover {
+        opacity: 1;
+      }
+
+      .thumbnails .nav-left {
+        left: -30px;
+      }
+
+      .thumbnails .nav-right {
+        right: -30px;
+      }
+
+      /* --- PHẦN CSS ĐÃ ĐƯỢC TỐI ƯU HÓA VÀ SỬA LỖI --- */
+      /* Định nghĩa đường dẫn cho TẤT CẢ các hình ảnh và video tại một nơi duy nhất */
+
+      .thumbnails label[for="b1"] {
+        --img: url(./assets/tienich/them/1.jpg);
+      }
+
+      /* Đây là mục video, chúng ta sẽ định nghĩa thumbnail riêng và không ghi đè lên --img */
+      .thumbnails label[for="b2"] {
+        --video-src: url(./assets/tienich/1.mp4); /* Lưu URL video để JS có thể truy cập */
+        background-image: url(./assets/tienich/play.png);
+        background-size: 50%;
+        background-position: center;
+        border: 2px solid #a97c50;
+        border-radius: 20px;
+      }
+
+      /* Định nghĩa container cho video */
+      .content .image-container[for="b2"] {
+        --video-src: url(./assets/tienich/1.mp4);
+        background-color: #000;
+      }
+
+      .thumbnails label[for="b3"] {
+        --img: url(./assets/tienich/them/3.jpg);
+      }
+      .thumbnails label[for="b4"] {
+        --img: url(./assets/tienich/them/4.jpg);
+      }
+      .thumbnails label[for="b5"] {
+        --img: url(./assets/tienich/them/5.jpg);
+      }
+      .thumbnails label[for="b6"] {
+        --img: url(./assets/tienich/them/6.jpg);
+      }
+      .thumbnails label[for="b7"] {
+        --img: url(./assets/tienich/them/7.jpg);
+      }
+      .thumbnails label[for="b8"] {
+        --img: url(./assets/tienich/them/8.jpg);
+      }
+      .thumbnails label[for="b9"] {
+        --img: url(./assets/tienich/them/9.jpg);
+      }
+      .thumbnails label[for="b10"] {
+        --img: url(./assets/tienich/them/10.jpg);
+      }
+      .thumbnails label[for="b11"] {
+        --img: url(./assets/tienich/them/11.jpg);
+      }
+      .thumbnails label[for="b12"] {
+        --img: url(./assets/tienich/them/12.jpg);
+      }
+      .thumbnails label[for="b13"] {
+        --img: url(./assets/tienich/them/13.jpg);
+      }
+      .thumbnails label[for="b14"] {
+        --img: url(./assets/tienich/them/14.jpg);
+      }
+      .thumbnails label[for="b15"] {
+        --img: url(./assets/tienich/them/15.jpg);
+      }
+      .thumbnails label[for="b16"] {
+        --img: url(./assets/tienich/them/16.jpg);
+      }
+      .thumbnails label[for="b17"] {
+        --img: url(./assets/tienich/them/17.jpg);
+      }
+      .thumbnails label[for="b18"] {
+        --img: url(./assets/tienich/them/18.jpg);
+      }
+      .thumbnails label[for="b19"] {
+        --img: url(./assets/tienich/them/19.jpg);
+      }
+      .thumbnails label[for="b20"] {
+        --img: url(./assets/tienich/them/20.jpg);
+      }
+      .thumbnails label[for="b21"] {
+        --img: url(./assets/tienich/them/21.jpg);
+      }
+      .thumbnails label[for="b22"] {
+        --img: url(./assets/tienich/them/22.jpg);
+      }
+      .thumbnails label[for="b23"] {
+        --img: url(./assets/tienich/them/23.jpg);
+      }
+      .thumbnails label[for="b24"] {
+        --img: url(./assets/tienich/them/24.jpg);
+      }
+      .thumbnails label[for="b25"] {
+        --img: url(./assets/tienich/them/25.jpg);
+      }
+      .thumbnails label[for="b26"] {
+        --img: url(./assets/tienich/them/26.jpg);
+      }
+
+      /* Thêm 15 hình PNG mới từ thư mục them */
+      .thumbnails label[for="b31"] {
+        --img: url(./assets/tienich/them/1.png);
+      }
+      .thumbnails label[for="b32"] {
+        --img: url(./assets/tienich/them/2.png);
+      }
+      .thumbnails label[for="b33"] {
+        --img: url(./assets/tienich/them/3.png);
+      }
+      .thumbnails label[for="b34"] {
+        --img: url(./assets/tienich/them/4.png);
+      }
+      .thumbnails label[for="b35"] {
+        --img: url(./assets/tienich/them/5.png);
+      }
+      .thumbnails label[for="b36"] {
+        --img: url(./assets/tienich/them/6.png);
+      }
+      .thumbnails label[for="b37"] {
+        --img: url(./assets/tienich/them/7.png);
+      }
+      .thumbnails label[for="b38"] {
+        --img: url(./assets/tienich/them/8.png);
+      }
+      .thumbnails label[for="b39"] {
+        --img: url(./assets/tienich/them/9.png);
+      }
+      .thumbnails label[for="b40"] {
+        --img: url(./assets/tienich/them/10.png);
+      }
+      .thumbnails label[for="b41"] {
+        --img: url(./assets/tienich/them/11.png);
+      }
+      .thumbnails label[for="b42"] {
+        --img: url(./assets/tienich/them/12.png);
+      }
+      .thumbnails label[for="b43"] {
+        --img: url(./assets/tienich/them/13.png);
+      }
+      .thumbnails label[for="b44"] {
+        --img: url(./assets/tienich/them/14.png);
+      }
+      .thumbnails label[for="b45"] {
+        --img: url(./assets/tienich/them/15.png);
+      }
+
+      .thumbnails label[for="b31"] {
+        --img: url(./assets/tienich/them/1.png);
+      }
+      .thumbnails label[for="b32"] {
+        --img: url(./assets/tienich/them/2.png);
+      }
+      .thumbnails label[for="b33"] {
+        --img: url(./assets/tienich/them/3.png);
+      }
+      .thumbnails label[for="b34"] {
+        --img: url(./assets/tienich/them/4.png);
+      }
+      .thumbnails label[for="b35"] {
+        --img: url(./assets/tienich/them/5.png);
+      }
+      .thumbnails label[for="b36"] {
+        --img: url(./assets/tienich/them/6.png);
+      }
+      .thumbnails label[for="b37"] {
+        --img: url(./assets/tienich/them/7.png);
+      }
+      .thumbnails label[for="b38"] {
+        --img: url(./assets/tienich/them/8.png);
+      }
+      .thumbnails label[for="b39"] {
+        --img: url(./assets/tienich/them/9.png);
+      }
+      .thumbnails label[for="b40"] {
+        --img: url(./assets/tienich/them/10.png);
+      }
+      .thumbnails label[for="b41"] {
+        --img: url(./assets/tienich/them/11.png);
+      }
+      .thumbnails label[for="b42"] {
+        --img: url(./assets/tienich/them/12.png);
+      }
+      .thumbnails label[for="b43"] {
+        --img: url(./assets/tienich/them/13.png);
+      }
+      .thumbnails label[for="b44"] {
+        --img: url(./assets/tienich/them/14.png);
+      }
+      .thumbnails label[for="b45"] {
+        --img: url(./assets/tienich/them/15.png);
+      }
+      .thumbnails label[for="b44"] {
+        --img: url(./assets/tienich/them/14.png);
+      }
+      .thumbnails label[for="b45"] {
+        --img: url(./assets/tienich/them/15.png);
+      }
+
+      /* Gán nội dung cho khung hiển thị chính */
+      .content .image-container[for="b1"] {
+        --img: url(./assets/tienich/them/1.jpg);
+      }
+      /* Cho mục b2, ta không gán hình nền mà sẽ dùng JS để chèn thẻ <video> */
+      .content .image-container[for="b2"] {
+        --img: url(./assets/tienich/them/2);
+      }
+      .content .image-container[for="b3"] {
+        --img: url(./assets/tienich/them/3.jpg);
+      }
+      .content .image-container[for="b4"] {
+        --img: url(./assets/tienich/them/4.jpg);
+      }
+      .content .image-container[for="b5"] {
+        --img: url(./assets/tienich/them/5.jpg);
+      }
+      .content .image-container[for="b6"] {
+        --img: url(./assets/tienich/them/6.jpg);
+      }
+      .content .image-container[for="b7"] {
+        --img: url(./assets/tienich/them/7.jpg);
+      }
+      .content .image-container[for="b8"] {
+        --img: url(./assets/tienich/them/8.jpg);
+      }
+      .content .image-container[for="b9"] {
+        --img: url(./assets/tienich/them/9.jpg);
+      }
+      .content .image-container[for="b10"] {
+        --img: url(./assets/tienich/them/10.jpg);
+      }
+      .content .image-container[for="b11"] {
+        --img: url(./assets/tienich/them/11.jpg);
+      }
+      .content .image-container[for="b12"] {
+        --img: url(./assets/tienich/them/12.jpg);
+      }
+      .content .image-container[for="b13"] {
+        --img: url(./assets/tienich/them/13.jpg);
+      }
+      .content .image-container[for="b14"] {
+        --img: url(./assets/tienich/them/14.jpg);
+      }
+      .content .image-container[for="b15"] {
+        --img: url(./assets/tienich/them/15.jpg);
+      }
+      .content .image-container[for="b16"] {
+        --img: url(./assets/tienich/them/16.jpg);
+      }
+      .content .image-container[for="b17"] {
+        --img: url(./assets/tienich/them/17.jpg);
+      }
+      .content .image-container[for="b18"] {
+        --img: url(./assets/tienich/them/18.jpg);
+      }
+      .content .image-container[for="b19"] {
+        --img: url(./assets/tienich/them/19.jpg);
+      }
+      .content .image-container[for="b20"] {
+        --img: url(./assets/tienich/them/20.jpg);
+      }
+      .content .image-container[for="b21"] {
+        --img: url(./assets/tienich/them/21.jpg);
+      }
+      .content .image-container[for="b22"] {
+        --img: url(./assets/tienich/them/22.jpg);
+      }
+      .content .image-container[for="b23"] {
+        --img: url(./assets/tienich/them/23.jpg);
+      }
+      .content .image-container[for="b24"] {
+        --img: url(./assets/tienich/them/24.jpg);
+      }
+      .content .image-container[for="b25"] {
+        --img: url(./assets/tienich/them/25.jpg);
+      }
+      .content .image-container[for="b26"] {
+        --img: url(./assets/tienich/them/26.jpg);
+      }
+
+      /* Thêm định nghĩa cho hình lớn tương ứng */
+      .content .image-container[for="b31"] {
+        --img: url(./assets/tienich/them/1.png);
+      }
+      .content .image-container[for="b32"] {
+        --img: url(./assets/tienich/them/2.png);
+      }
+      .content .image-container[for="b33"] {
+        --img: url(./assets/tienich/them/3.png);
+      }
+      .content .image-container[for="b34"] {
+        --img: url(./assets/tienich/them/4.png);
+      }
+      .content .image-container[for="b35"] {
+        --img: url(./assets/tienich/them/5.png);
+      }
+      .content .image-container[for="b36"] {
+        --img: url(./assets/tienich/them/6.png);
+      }
+      .content .image-container[for="b37"] {
+        --img: url(./assets/tienich/them/7.png);
+      }
+      .content .image-container[for="b38"] {
+        --img: url(./assets/tienich/them/8.png);
+      }
+      .content .image-container[for="b39"] {
+        --img: url(./assets/tienich/them/9.png);
+      }
+      .content .image-container[for="b40"] {
+        --img: url(./assets/tienich/them/10.png);
+      }
+      .content .image-container[for="b41"] {
+        --img: url(./assets/tienich/them/11.png);
+      }
+      .content .image-container[for="b42"] {
+        --img: url(./assets/tienich/them/12.png);
+      }
+      .content .image-container[for="b43"] {
+        --img: url(./assets/tienich/them/13.png);
+      }
+      .content .image-container[for="b44"] {
+        --img: url(./assets/tienich/them/14.png);
+      }
+      .content .image-container[for="b45"] {
+        --img: url(./assets/tienich/them/15.png);
+      }
+
+      /* Thêm 17 hình mới từ thư mục update */
+      .thumbnails label[for="b46"] {
+        --img: url(./assets/tienich/update/1.png);
+      }
+      .thumbnails label[for="b47"] {
+        --img: url(./assets/tienich/update/2.png);
+      }
+      .thumbnails label[for="b48"] {
+        --img: url(./assets/tienich/update/3.png);
+      }
+      .thumbnails label[for="b49"] {
+        --img: url(./assets/tienich/update/4.png);
+      }
+
+      .thumbnails label[for="b51"] {
+        --img: url(./assets/tienich/update/6.png);
+      }
+      .thumbnails label[for="b52"] {
+        --img: url(./assets/tienich/update/7.png);
+      }
+      .thumbnails label[for="b53"] {
+        --img: url(./assets/tienich/update/8.png);
+      }
+      .thumbnails label[for="b54"] {
+        --img: url(./assets/tienich/update/9.png);
+      }
+      .thumbnails label[for="b55"] {
+        --img: url(./assets/tienich/update/10.png);
+      }
+      .thumbnails label[for="b56"] {
+        --img: url(./assets/tienich/update/11.png);
+      }
+      .thumbnails label[for="b57"] {
+        --img: url(./assets/tienich/update/12.png);
+      }
+      .thumbnails label[for="b58"] {
+        --img: url(./assets/tienich/update/13.png);
+      }
+      .thumbnails label[for="b59"] {
+        --img: url(./assets/tienich/update/14.png);
+      }
+      .thumbnails label[for="b60"] {
+        --img: url(./assets/tienich/update/15.png);
+      }
+      .thumbnails label[for="b61"] {
+        --img: url(./assets/tienich/update/16.jpg);
+      }
+      .thumbnails label[for="b62"] {
+        --img: url(./assets/tienich/update/17.jpg);
+      }
+
+      /* Thêm định nghĩa cho hình lớn tương ứng */
+      .content .image-container[for="b46"] {
+        --img: url(./assets/tienich/update/1.png);
+      }
+      .content .image-container[for="b47"] {
+        --img: url(./assets/tienich/update/2.png);
+      }
+      .content .image-container[for="b48"] {
+        --img: url(./assets/tienich/update/3.png);
+      }
+      .content .image-container[for="b49"] {
+        --img: url(./assets/tienich/update/4.png);
+      }
+
+      .content .image-container[for="b51"] {
+        --img: url(./assets/tienich/update/6.png);
+      }
+      .content .image-container[for="b52"] {
+        --img: url(./assets/tienich/update/7.png);
+      }
+      .content .image-container[for="b53"] {
+        --img: url(./assets/tienich/update/8.png);
+      }
+      .content .image-container[for="b54"] {
+        --img: url(./assets/tienich/update/9.png);
+      }
+      .content .image-container[for="b55"] {
+        --img: url(./assets/tienich/update/10.png);
+      }
+      .content .image-container[for="b56"] {
+        --img: url(./assets/tienich/update/11.png);
+      }
+      .content .image-container[for="b57"] {
+        --img: url(./assets/tienich/update/12.png);
+      }
+      .content .image-container[for="b58"] {
+        --img: url(./assets/tienich/update/13.png);
+      }
+      .content .image-container[for="b59"] {
+        --img: url(./assets/tienich/update/14.png);
+      }
+      .content .image-container[for="b60"] {
+        --img: url(./assets/tienich/update/15.png);
+      }
+      .content .image-container[for="b61"] {
+        --img: url(./assets/tienich/update/16.jpg);
+      }
+      .content .image-container[for="b62"] {
+        --img: url(./assets/tienich/update/17.jpg);
+      }
+
+      /* --- KẾT THÚC PHẦN CSS ĐÃ SỬA --- */
+
+      .content .image-container.video-container {
+        background-color: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .content .image-container video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 8px;
+        background-color: #000;
+        max-height: 100%;
+        max-width: 100%;
+      }
+      .content .image-container.video-container video {
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      }
+
+      @media (max-width: 768px) {
+        .content {
+          width: 97%;
+          height: 40%;
+          overflow: auto;
+          min-height: 150px;
+        }
+        .thumbnails {
+          width: 83%;
+          height: 60px;
+          margin: 6px;
+          margin-top: 5px;
+          padding: 5px;
+        }
+        .thumbnails .thumbnail-container {
+          height: 70px;
+        }
+        .thumbnails label {
+          width: calc((100% - 17px) / 2);
+          height: 100%;
+          left: 6px;
+          margin: 0 5px;
+          opacity: 0.6;
+          border-radius: 15px;
+        }
+        .thumbnails .nav-left {
+          left: -17px;
+          opacity: 1;
+          top: 40px;
+        }
+        .thumbnails .nav-right {
+          right: -20px;
+          top: 40px;
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Phần HTML giữ nguyên, chỉ cần sửa CSS và một chút Javascript -->
+    <input type="radio" name="control" id="b1" />
+    <input type="radio" name="control" id="b2" checked />
+    <input type="radio" name="control" id="b3" />
+    <input type="radio" name="control" id="b4" />
+    <input type="radio" name="control" id="b5" />
+    <input type="radio" name="control" id="b6" />
+    <input type="radio" name="control" id="b7" />
+    <input type="radio" name="control" id="b8" />
+    <input type="radio" name="control" id="b9" />
+    <input type="radio" name="control" id="b10" />
+    <input type="radio" name="control" id="b11" />
+    <input type="radio" name="control" id="b12" />
+    <input type="radio" name="control" id="b13" />
+    <input type="radio" name="control" id="b14" />
+    <input type="radio" name="control" id="b15" />
+    <input type="radio" name="control" id="b16" />
+    <input type="radio" name="control" id="b17" />
+    <input type="radio" name="control" id="b18" />
+    <input type="radio" name="control" id="b19" />
+    <input type="radio" name="control" id="b20" />
+    <input type="radio" name="control" id="b21" />
+    <input type="radio" name="control" id="b22" />
+    <input type="radio" name="control" id="b23" />
+    <input type="radio" name="control" id="b24" />
+    <input type="radio" name="control" id="b25" />
+    <input type="radio" name="control" id="b26" />
+    <!-- Thêm radio buttons cho 17 hình mới từ thư mục update -->
+    <input type="radio" name="control" id="b46" />
+    <input type="radio" name="control" id="b47" />
+    <input type="radio" name="control" id="b48" />
+    <input type="radio" name="control" id="b49" />
+
+    <input type="radio" name="control" id="b51" />
+    <input type="radio" name="control" id="b52" />
+    <input type="radio" name="control" id="b53" />
+    <input type="radio" name="control" id="b54" />
+    <input type="radio" name="control" id="b55" />
+    <input type="radio" name="control" id="b56" />
+    <input type="radio" name="control" id="b57" />
+    <input type="radio" name="control" id="b58" />
+    <input type="radio" name="control" id="b59" />
+    <input type="radio" name="control" id="b60" />
+    <input type="radio" name="control" id="b61" />
+    <input type="radio" name="control" id="b62" />
+
+    <div class="content">
+      <div class="image-container" for="b1"></div>
+      <div class="image-container" for="b2"></div>
+      <div class="image-container" for="b3"></div>
+      <div class="image-container" for="b4"></div>
+      <div class="image-container" for="b5"></div>
+      <div class="image-container" for="b6"></div>
+      <div class="image-container" for="b7"></div>
+      <div class="image-container" for="b8"></div>
+      <div class="image-container" for="b9"></div>
+      <div class="image-container" for="b10"></div>
+      <div class="image-container" for="b11"></div>
+      <div class="image-container" for="b12"></div>
+      <div class="image-container" for="b13"></div>
+      <div class="image-container" for="b14"></div>
+      <div class="image-container" for="b15"></div>
+      <div class="image-container" for="b16"></div>
+      <div class="image-container" for="b17"></div>
+      <div class="image-container" for="b18"></div>
+      <div class="image-container" for="b19"></div>
+      <div class="image-container" for="b20"></div>
+      <div class="image-container" for="b21"></div>
+      <div class="image-container" for="b22"></div>
+      <div class="image-container" for="b23"></div>
+      <div class="image-container" for="b24"></div>
+      <div class="image-container" for="b25"></div>
+      <div class="image-container" for="b26"></div>
+      <!-- Controls đã được ẩn đi bằng CSS, không cần thiết ở đây nữa -->
+      <!-- Thêm các image container cho 17 hình mới từ thư mục update -->
+      <div class="image-container" for="b46"></div>
+      <div class="image-container" for="b47"></div>
+      <div class="image-container" for="b48"></div>
+      <div class="image-container" for="b49"></div>
+
+      <div class="image-container" for="b51"></div>
+      <div class="image-container" for="b52"></div>
+      <div class="image-container" for="b53"></div>
+      <div class="image-container" for="b54"></div>
+      <div class="image-container" for="b55"></div>
+      <div class="image-container" for="b56"></div>
+      <div class="image-container" for="b57"></div>
+      <div class="image-container" for="b58"></div>
+      <div class="image-container" for="b59"></div>
+      <div class="image-container" for="b60"></div>
+      <div class="image-container" for="b61"></div>
+      <div class="image-container" for="b62"></div>
+    </div>
+
+    <div class="thumbnails">
+      <button class="nav-button nav-left">&#10094;</button>
+      <div class="thumbnail-container">
+        <label for="b2"></label>
+
+        <label for="b6"></label>
+        <label for="b7"></label>
+
+        <label for="b11"></label>
+        <label for="b12"></label>
+        <label for="b13"></label>
+        <label for="b14"></label>
+
+        <label for="b16"></label>
+        <label for="b17"></label>
+        <label for="b18"></label>
+        <label for="b19"></label>
+        <label for="b20"></label>
+
+        <label for="b22"></label>
+        <label for="b23"></label>
+        <label for="b24"></label>
+        <label for="b25"></label>
+        <label for="b26"></label>
+        <!-- Thêm các label cho 17 hình mới từ thư mục update -->
+        <label for="b46"></label>
+        <label for="b47"></label>
+        <label for="b48"></label>
+        <label for="b49"></label>
+
+        <label for="b51"></label>
+        <label for="b52"></label>
+        <label for="b53"></label>
+        <label for="b54"></label>
+        <label for="b55"></label>
+        <label for="b56"></label>
+
+        <label for="b58"></label>
+
+        <label for="b61"></label>
+        <label for="b62"></label>
+      </div>
+      <button class="nav-button nav-right">&#10095;</button>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // ----- PHẦN JAVASCRIPT ĐƯỢC CẬP NHẬT ĐỂ XỬ LÝ VIDEO -----
+
+        // Tìm container của video (chỉ có b2 trong trường hợp này)
+        const videoContainer = document.querySelector(
+          '.image-container[for="b2"]'
+        );
+
+        if (videoContainer) {
+          // Lấy URL video từ biến CSS --video-src
+          const style = getComputedStyle(videoContainer);
+          const videoUrl = style
+            .getPropertyValue("--video-src")
+            .trim()
+            .replace(/url\(['"]?|['"]?\)/g, "");
+
+          if (videoUrl) {
+            // Xóa hình nền (nếu có)
+            videoContainer.style.backgroundImage = "none";
+
+            // Tạo thẻ video
+            const video = document.createElement("video");
+            video.src = videoUrl;
+            video.controls = true;
+            video.autoplay = false;
+            video.muted = false; // Bật tiếng
+            video.loop = true;
+            video.style.width = "100%";
+            video.style.height = "100%";
+            video.style.objectFit = "contain";
+
+            // Thêm video vào container
+            videoContainer.appendChild(video);
+
+            // Khi click vào thumbnail của video
+            const videoThumbnail = document.querySelector(
+              '.thumbnails label[for="b2"]'
+            );
+            videoThumbnail.addEventListener("click", function () {
+              setTimeout(() => {
+                // Dừng tất cả các video khác (nếu có)
+                document
+                  .querySelectorAll(".content video")
+                  .forEach((v) => v.pause());
+                // Chạy video này
+                video.play();
+              }, 350); // Đợi hiệu ứng chuyển slide xong
+            });
+
+            // Dừng video khi chuyển sang slide khác
+            document
+              .querySelectorAll('input[name="control"]')
+              .forEach((input) => {
+                input.addEventListener("change", () => {
+                  if (input.id !== "b2" && !video.paused) {
+                    video.pause();
+                  }
+                });
+              });
+          }
+        }
+
+        // ----- PHẦN JAVASCRIPT GỐC GIỮ NGUYÊN -----
+
+        document.querySelectorAll('input[name="control"]').forEach((input) => {
+          input.addEventListener("change", () => {
+            const selectedId = input.id;
+            const thumbnailContainer = document.querySelector(
+              ".thumbnail-container"
+            );
+            const selectedThumbnail = document.querySelector(
+              `.thumbnails label[for="${selectedId}"]`
+            );
+            if (selectedThumbnail) {
+              selectedThumbnail.scrollIntoView({
+                behavior: "smooth",
+                inline: "center", // Cuộn vào giữa cho đẹp hơn
+                block: "nearest",
+              });
+            }
+          });
+        });
+
+        const thumbnailContainer = document.querySelector(
+          ".thumbnail-container"
+        );
+        const thumbnails = Array.from(
+          document.querySelectorAll(".thumbnail-container label")
+        );
+        const navLeft = document.querySelector(".nav-left");
+        const navRight = document.querySelector(".nav-right");
+
+        // Hàm để tìm index của thumbnail hiện tại
+        function getCurrentIndex() {
+          const checkedRadio = document.querySelector(
+            'input[name="control"]:checked'
+          );
+          if (!checkedRadio) return 0;
+          const currentId = checkedRadio.id;
+          return thumbnails.findIndex(
+            (label) => label.getAttribute("for") === currentId
+          );
+        }
+
+        function scrollAndSelect(index) {
+          if (thumbnails[index]) {
+            // Kích hoạt radio button tương ứng
+            const radioId = thumbnails[index].getAttribute("for");
+            const radioToSelect = document.getElementById(radioId);
+            if (radioToSelect) {
+              radioToSelect.checked = true;
+              // Kích hoạt sự kiện change để JS cuộn thumbnail vào view
+              radioToSelect.dispatchEvent(new Event("change"));
+            }
+          }
+        }
+
+        navLeft.addEventListener("click", () => {
+          let currentIndex = getCurrentIndex();
+          let newIndex =
+            (currentIndex - 1 + thumbnails.length) % thumbnails.length;
+          scrollAndSelect(newIndex);
+        });
+
+        navRight.addEventListener("click", () => {
+          let currentIndex = getCurrentIndex();
+          let newIndex = (currentIndex + 1) % thumbnails.length;
+          scrollAndSelect(newIndex);
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Biệt Thự Song Lập - Essensia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Giữ nguyên các container hiện tại -->
+    
+    <!-- Container mới cho mobile -->
+    <div class="mobile-unified-container">
+      <div class="mobile-image-section">
+        <img src="../images/songlap.png" alt="Biệt Thự Song Lập">
+        <button class="mobile-back">
+          <img src="../images/back.svg" alt="Quay lại">
+        </button>
+        <button class="mobile-close">×</button>
+      </div>
+      
+      <div class="mobile-content-section">
+        <div class="mobile-header">
+          <img src="../images/menu.png" alt="Cảm hứng thiết kế">
+        </div>
+        
+        <h1 class="mobile-title">NHÀ PHỐ THƯƠNG MẠI</h1>
+        
+        <hr class="mobile-divider">
+        
+        <div class="mobile-details">
+          <div class="mobile-detail-item">
+            <span class="mobile-detail-label">TỔNG DIỆN TÍCH:</span>
+            <span class="mobile-detail-value">325.40M²</span>
+          </div>
+          <div class="mobile-detail-item">
+            <span class="mobile-detail-label">SỐ LƯỢNG:</span>
+            <span class="mobile-detail-value">27</span>
+          </div>
+        </div>
+        
+        <div class="mobile-description">
+          Lấy cảm hứng từ "Sweety Bee" - những chú ong năng động và chăm chỉ, những căn nhà phố thương mại Essensia Parkway sở hữu thiết kế mở linh hoạt, nội thất sang trọng, vừa mang lại giá trị giao thương náo nhiệt, vừa đong đầy xúc cảm để là nhà.
+        </div>
+        
+        <button class="mobile-button" id="mobileVR360Button">
+          <img src="../images/iconvr360.png" alt="VR360 Icon">
+          Xem VR360
+        </button>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Kiểm tra nếu là thiết bị di động
+        const isMobile = window.innerWidth <= 767;
+        
+        if (isMobile) {
+          // Hiển thị container mobile
+          const mobileContainer = document.querySelector('.mobile-unified-container');
+          if (mobileContainer) {
+            mobileContainer.style.display = 'flex';
+          }
+          
+          // Xử lý nút đóng
+          const closeButton = document.querySelector('.mobile-close');
+          if (closeButton) {
+            closeButton.addEventListener('click', function() {
+              // Ẩn container mobile
+              mobileContainer.style.display = 'none';
+              
+              // Hiển thị lại các phần tử desktop
+              document.querySelectorAll('.main-container, .bottom-navigation, .sidebar-tools, .logo-container, .top-navigation').forEach(function(el) {
+                el.style.display = '';
+              });
+            });
+          }
+          
+          // Xử lý nút back
+          const backButton = document.querySelector('.mobile-back');
+          if (backButton) {
+            backButton.addEventListener('click', function() {
+              window.history.back();
+            });
+          }
+          
+          // Xử lý nút VR360
+          const vr360Button = document.getElementById('mobileVR360Button');
+          if (vr360Button) {
+            vr360Button.addEventListener('click', function() {
+              if (typeof loadScene2 === 'function') {
+                loadScene2();
+              } else {
+                // Fallback nếu không có hàm loadScene2
+                window.location.href = 'vr360.html';
+              }
+            });
+          }
+        }
+        
+        // Xử lý khi resize màn hình
+        window.addEventListener('resize', function() {
+          const isMobileNow = window.innerWidth <= 767;
+          const mobileContainer = document.querySelector('.mobile-unified-container');
+          
+          if (isMobileNow) {
+            // Chuyển sang mobile view
+            if (mobileContainer) {
+              mobileContainer.style.display = 'flex';
+            }
+            
+            // Ẩn các phần tử desktop
+            document.querySelectorAll('.main-container, .bottom-navigation, .sidebar-tools, .logo-container, .top-navigation').forEach(function(el) {
+              el.style.display = 'none';
+            });
+          } else {
+            // Chuyển sang desktop view
+            if (mobileContainer) {
+              mobileContainer.style.display = 'none';
+            }
+            
+            // Hiển thị lại các phần tử desktop
+            document.querySelectorAll('.main-container, .bottom-navigation, .sidebar-tools, .logo-container, .top-navigation').forEach(function(el) {
+              el.style.display = '';
+            });
+          }
+        });
+      });
+    </script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+

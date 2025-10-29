@@ -1,0 +1,173 @@
+{
+  "ground_floor": {
+    "title": "TẦNG 1",
+    "subtitle": "OSEN CLUBHOUSE",
+    "tongDienTich": "72M²",
+    "image": "../images/bocmai/SL TẦNG 1_4K.png",
+    "paths": [
+      {
+        "id": "ground_floor",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1897,
+          "y": 645
+        }
+      },
+      {
+        "id": "ground_floor",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1818,
+          "y": 683
+        }
+      },
+      {
+        "id": "ground_floor",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1763,
+          "y": 644
+        }
+      },
+      {
+        "id": "ground_floor",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1653,
+          "y": 663
+        }
+      }
+    ],
+    "link360": "https://example.com/vr360/bietthudonlap"
+  },
+  "floor1": {
+    "title": "TẦNG 2",
+    "subtitle": "OSEN CLUBHOUSE",
+    "tongDienTich": "81M²",
+    "image": "../images/bocmai/SL TẦNG 2_4K.png",
+    "paths": [
+      {
+        "id": "floor1",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1731,
+          "y": 675
+        }
+      },
+      {
+        "id": "floor1",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1671,
+          "y": 675
+        }
+      },
+      {
+        "id": "floor1",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1823,
+          "y": 671
+        }
+      },
+      {
+        "id": "floor1",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1893,
+          "y": 654
+        }
+      }
+    ],
+    "link360": "https://example.com/vr360/bietthusonglap"
+  },
+  "floor2": {
+    "title": "TẦNG 3",
+    "subtitle": "OSEN CLUBHOUSE",
+    "tongDienTich": "81M²",
+    "image": "../images/bocmai/SL TẦNG 3_4K.png",
+    "paths": [
+      {
+        "id": "floor2",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1753,
+          "y": 670
+        }
+      },
+      {
+        "id": "floor2",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1804,
+          "y": 627
+        }
+      },
+      {
+        "id": "floor2",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1815,
+          "y": 717
+        }
+      },
+      {
+        "id": "floor2",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1661,
+          "y": 667
+        }
+      }
+    ],
+    "link360": "https://example.com/vr360/nhaphothuongmai"
+  }
+}

@@ -1,0 +1,305 @@
+<krpano>
+    <!-- Floorplan -->
+    <layer name="floorplan_container" type="container" keep="true" enabled="true"
+        bgcolor="0x000000" bgalpha="0.0" alpha="1" 
+        width="290" height="200" zorder="225" bgcapture="true" state="maximized"
+        align="rightbottom" scalechildren="true" x="-5" y="5"
+        bgroundedge="10" scale="1"  
+        y.tablet="100"
+        align.mobile="righttop" x.mobile="-2000" y.mobile="0">
+
+        <!-- Sơ đồ mặt bằng cho TANG1_DL (Đơn Lập Tầng 1) -->
+        <layer name="floorplan_image_DL_FLOOR_1" type="image" url="map_floor_1_DL.png" align="center" enabled="true" bgroundedge="15" 
+            y.mobile="0" visible="false"
+            onclick="toggle_floor_plan_size();">    
+            <!-- Tầng 1 ĐƠN LẬP -->
+            <layer name="scene_pin_1_btdl" style="mapspot" x="31" y="105" onhover="showtext(Cửa chính,STYLE1);" onclick="skin_loadscene(scene_pin_1_btdl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_2_dl" style="mapspot" x="151" y="75" onhover="showtext(PIN 2,STYLE1);" onclick="skin_loadscene(scene_pin_2_dl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_3_dl" style="mapspot" x="172" y="90" onhover="showtext(PIN 3,STYLE1);" onclick="skin_loadscene(scene_pin_3_dl, get(skin_settings.loadscene_vertical));" />
+            
+        </layer>
+
+        <!-- Sơ đồ mặt bằng cho TANG2_DL (Đơn Lập Tầng 2) -->
+        <layer name="floorplan_image_DL_FLOOR_2" type="image" url="map_floor_2_DL.png" align="center" enabled="true" bgroundedge="15" 
+            y.mobile="0" visible="false"
+            onclick="toggle_floor_plan_size();">    
+            <!-- Tầng 2 ĐƠN LẬP -->
+						<layer name="scene_pin_4_dl" style="mapspot" x="161" y="63" onhover="showtext(PIN 4,STYLE1);" onclick="skin_loadscene(scene_pin_4_dl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_5_dl" style="mapspot" x="186" y="42" onhover="showtext(PIN 5,STYLE1);" onclick="skin_loadscene(scene_pin_5_dl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_6_dl" style="mapspot" x="186" y="105" onhover="showtext(PIN 6,STYLE1);" onclick="skin_loadscene(scene_pin_6_dl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_7_dl" style="mapspot" x="125" y="99" onhover="showtext(PIN 7,STYLE1);" onclick="skin_loadscene(scene_pin_7_dl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_8_dl" style="mapspot" x="106" y="62" onhover="showtext(PIN 8,STYLE1);" onclick="skin_loadscene(scene_pin_8_dl, get(skin_settings.loadscene_vertical));" />
+        </layer>
+
+        <!-- Sơ đồ mặt bằng cho TANG3_DL (Đơn Lập Tầng 3) -->
+        <layer name="floorplan_image_DL_FLOOR_3" type="image" url="map_floor_3_DL.png" align="center" enabled="true" bgroundedge="15" 
+            y.mobile="0" visible="false"
+            onclick="toggle_floor_plan_size();">    
+            <!-- Tầng 3 ĐƠN LẬP -->
+            <layer name="scene_pin_9_dl" style="mapspot" x="150" y="63" onhover="showtext(PIN 9,STYLE1);" onclick="skin_loadscene(scene_pin_9_dl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_10_dl" style="mapspot" x="177" y="46" onhover="showtext(PIN 10,STYLE1);" onclick="skin_loadscene(scene_pin_10_dl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_11_dl" style="mapspot" x="139" y="99" onhover="showtext(PIN 11,STYLE1);" onclick="skin_loadscene(scene_pin_11_dl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_12_dl" style="mapspot" x="87" y="59" onhover="showtext(PIN 12,STYLE1);" onclick="skin_loadscene(scene_pin_12_dl, get(skin_settings.loadscene_vertical));" />
+        </layer>
+
+        <!-- Sơ đồ mặt bằng cho TANG1_SL (Song Lập Tầng 1) -->
+        <layer name="floorplan_image_SL_FLOOR_1" type="image" url="map_floor_1_SL.png" align="center" enabled="true" bgroundedge="15" 
+            y.mobile="0" visible="false"
+            onclick="toggle_floor_plan_size();">    
+            <!-- Tầng 1 SONG LẬP -->
+            <layer name="scene_pin1_sl" style="mapspot" x="214" y="76" onhover="showtext(Lối vào biệt thự song lập,STYLE1);" onclick="skin_loadscene(scene_pin1_sl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_2_sl" style="mapspot" x="152" y="101" onhover="showtext(Phòng khách,STYLE1);" onclick="skin_loadscene(scene_pin_2_sl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_3_sl" style="mapspot" x="119" y="76" onhover="showtext(Khu vực bàn ăn,STYLE1);" onclick="skin_loadscene(scene_pin_3_sl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_4_sl" style="mapspot" x="52" y="90" onhover="showtext(Khu vực bếp,STYLE1);" onclick="skin_loadscene(scene_pin_4_sl, get(skin_settings.loadscene_vertical));" />
+        </layer>
+
+        <!-- Sơ đồ mặt bằng cho TANG2_SL (Song Lập Tầng 2) -->
+        <layer name="floorplan_image_SL_FLOOR_2" type="image" url="map_floor_2_SL.png" align="center" enabled="true" bgroundedge="15" 
+            y.mobile="0" visible="false"
+            onclick="toggle_floor_plan_size();">    
+            <!-- Tầng 2 SONG LẬP -->
+            <layer name="scene_pin_5_sl" style="mapspot" x="98" y="90" onhover="showtext(Lối lên tầng 2,STYLE1);" onclick="skin_loadscene(scene_pin_5_sl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_6_sl" style="mapspot" x="56" y="95" onhover="showtext(Phòng ngủ master,STYLE1);" onclick="skin_loadscene(scene_pin_6_sl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_7_sl" style="mapspot" x="158" y="90" onhover="showtext(Lối vào phòng ngủ master,STYLE1);" onclick="skin_loadscene(scene_pin_7_sl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_8_sl" style="mapspot" x="204" y="78" onhover="showtext(Ban công tầng 2,STYLE1);" onclick="skin_loadscene(scene_pin_8_sl, get(skin_settings.loadscene_vertical));" />
+        </layer>
+
+        <!-- Sơ đồ mặt bằng cho TANG3_SL (Song Lập Tầng 3) -->
+        <layer name="floorplan_image_SL_FLOOR_3" type="image" url="map_floor_3_SL.png" align="center" enabled="true" bgroundedge="15" 
+            y.mobile="0" visible="false"
+            onclick="toggle_floor_plan_size();">    
+            <!-- Tầng 3 SONG LẬP -->
+            <layer name="scene_pin_9_sl" style="mapspot" x="105" y="80" onhover="showtext(Lối lên tầng 3,STYLE1);" onclick="skin_loadscene(scene_pin_9_sl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_10_sl" style="mapspot" x="138" y="54" onhover="showtext(Phòng làm việc,STYLE1);" onclick="skin_loadscene(scene_pin_10_sl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_11_sl" style="mapspot" x="144" y="113" onhover="showtext(Phòng thư giãn,STYLE1);" onclick="skin_loadscene(scene_pin_11_sl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_12_sl" style="mapspot" x="49" y="88" onhover="showtext(Phòng ngủ tầng 3,STYLE1);" onclick="skin_loadscene(scene_pin_12_sl, get(skin_settings.loadscene_vertical));" />
+        </layer>
+
+        <!-- Sơ đồ mặt bằng cho TANG_SH (Shophouse) -->
+        <layer name="floorplan_image_SH_FLOOR_1" type="image" url="map_floor_1_SH.png" align="center" enabled="true" bgroundedge="15" 
+            y.mobile="0" visible="false"
+            onclick="toggle_floor_plan_size();">    
+            <!-- Tầng 1 SHOPHOUSE -->
+            <layer name="scene_pin1_sh" style="mapspot" x="7" y="95" onhover="showtext(Biệt thự đơn lập,STYLE1);" onclick="skin_loadscene(scene_pin1_sh, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin2_sh" style="mapspot" x="140" y="115" onhover="showtext(Khu vực chỗ ngồi,STYLE1);" onclick="skin_loadscene(scene_pin2_sh, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin3_sh" style="mapspot" x="207" y="111" onhover="showtext(Quầy pha chế và tủ lạnh,STYLE1);" onclick="skin_loadscene(scene_pin3_sh, get(skin_settings.loadscene_vertical));" />
+
+             <layer name="scene_pin4_sh_tang_2" style="mapspot" x="117" y="135" onhover="showtext(Lối lên tầng 2,STYLE1);" onclick="skin_loadscene(scene_pin4_sh, get(skin_settings.loadscene_vertical));" />
+
+        </layer>
+        <layer name="floorplan_image_SH_FLOOR_2" type="image" url="map_floor_2_SH.png" align="center" enabled="true" bgroundedge="15" 
+            y.mobile="0" visible="false"
+            onclick="toggle_floor_plan_size();">    
+            <!-- Tầng 2 SHOPHOUSE -->
+            <layer name="scene_pin4_sh" style="mapspot" x="142" y="112" onhover="showtext(Khu vực bếp,STYLE1);" onclick="skin_loadscene(scene_pin4_sh, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin5_sh" style="mapspot" x="105" y="80" onhover="showtext(Khu vực bếp và bàn ăn,STYLE1);" onclick="skin_loadscene(scene_pin5_sh, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin6_sh" style="mapspot" x="79" y="142" onhover="showtext(Phòng khách,STYLE1);" onclick="skin_loadscene(scene_pin6_sh, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin7_sh" style="mapspot" x="214" y="91" onhover="showtext(Phòng ngủ 2 tầng,STYLE1);" onclick="skin_loadscene(scene_pin7_sh, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin8_sh" style="mapspot" x="188" y="141" onhover="showtext(Khu vực phòng giặt,STYLE1);" onclick="skin_loadscene(scene_pin8_sh, get(skin_settings.loadscene_vertical));" />
+
+             <layer name="scene_pin9_sh_tang_3" style="mapspot" x="121" y="125" onhover="showtext(Lối lên tầng 3,STYLE1);" onclick="skin_loadscene(scene_pin9_sh, get(skin_settings.loadscene_vertical));" />
+        </layer>
+        <layer name="floorplan_image_SH_FLOOR_3" type="image" url="map_floor_3_SH.png" align="center" enabled="true" bgroundedge="15" 
+            y.mobile="0" visible="false"
+            onclick="toggle_floor_plan_size();">    
+            <!-- Tầng 3 SHOPHOUSE  -->
+            <layer name="scene_pin9_sh" style="mapspot" x="146" y="111" onhover="showtext(Lối lên tầng 3,STYLE1);" onclick="skin_loadscene(scene_pin9_sh, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin10_sh" style="mapspot" x="116" y="72" onhover="showtext(Phòng làm việc,STYLE1);" onclick="skin_loadscene(scene_pin10_sh, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin11_sh" style="mapspot" x="74" y="91" onhover="showtext(Phòng ngủ master,STYLE1);" onclick="skin_loadscene(scene_pin11_sh, get(skin_settings.loadscene_vertical));" />
+             <layer name="scene_pin12_sh" style="mapspot" x="193" y="92" onhover="showtext(Phòng ngủ phụ,STYLE1);" onclick="skin_loadscene(scene_pin12_sh, get(skin_settings.loadscene_vertical));" />
+        </layer>
+
+        <!-- Sơ đồ mặt bằng Tổng quan (VIEW_TONG) -->
+        <layer name="floorplan_image_VIEW_TONG" type="image" url="VIEW_TONG.png" align="center" enabled="true" bgroundedge="15" 
+            y.mobile="0" visible="false"
+            onclick="toggle_floor_plan_size();">    
+            <!-- Tổng quan -->
+            <layer name="scene_flycam_shophouse" style="mapspot" x="157" y="129" onhover="showtext(FLYCAM,STYLE1);" onclick="skin_loadscene(scene_flycam_shophouse, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin1_sh_view_tong" style="mapspot" x="168" y="98" onhover="showtext(SHOPHOUSE,STYLE1);" onclick="skin_loadscene(scene_pin1_sh, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_pin_1_btdl_view_tong" style="mapspot" x="240" y="78" onhover="showtext(Biệt thự đơn lập,STYLE1);" onclick="skin_loadscene(scene_pin_1_btdl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_flycam_bt_sl" style="mapspot" x="162" y="60" onhover="showtext(Biệt thự song lập,STYLE1);" onclick="skin_loadscene(scene_flycam_bt_sl, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_essensia_osen_360_pin02_view_tong" style="mapspot" x="109" y="59" onhover="showtext(Onsen Clubhouse,STYLE1);" onclick="skin_loadscene(scene_essensia_osen_360_pin02, get(skin_settings.loadscene_vertical));" />
+        </layer>
+				<!-- Sơ đồ mặt bằng Tổng quan (ONSENHOUSE) -->
+        <layer name="floorplan_image_ONSENHOUSE" type="image" url="map_floor_1_OH.png" align="center" enabled="true" bgroundedge="15" 
+            y.mobile="0" visible="false"
+            onclick="toggle_floor_plan_size();">    
+            <!-- Tổng quan -->
+            <layer name="scene_essensia_osen_360_pin01" style="mapspot" x="115" y="16" onhover="showtext(Lối đi bộ,STYLE1);" onclick="skin_loadscene(scene_essensia_osen_360_pin01, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_essensia_osen_360_pin02" style="mapspot" x="188" y="128" onhover="showtext(Lối vào Onsen,STYLE1);" onclick="skin_loadscene(scene_essensia_osen_360_pin02, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_essensia_osen_360_pin03" style="mapspot" x="172" y="15" onhover="showtext(Lối đi bộ,STYLE1);" onclick="skin_loadscene(scene_essensia_osen_360_pin03, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_essensia_osen_360_pin04" style="mapspot" x="139" y="69" onhover="showtext(Bể Onsen,STYLE1);" onclick="skin_loadscene(scene_essensia_osen_360_pin04, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_essensia_osen_360_pin05" style="mapspot" x="99" y="110" onhover="showtext(Bể Onsen,STYLE1);" onclick="skin_loadscene(scene_essensia_osen_360_pin05, get(skin_settings.loadscene_vertical));" />
+            <layer name="scene_essensia_osen_360_pin06" style="mapspot" x="23" y="99" onhover="showtext(Công viên Yamaki,STYLE1);" onclick="skin_loadscene(scene_essensia_osen_360_pin06, get(skin_settings.loadscene_vertical));" />
+			<layer name="scene_essensia_osen_360_pin07" style="mapspot" x="63" y="30" onhover="showtext(Khu vực Onsen ngoài trời,STYLE1);" onclick="skin_loadscene(scene_essensia_osen_360_pin07, get(skin_settings.loadscene_vertical));" />
+			<layer name="scene_essensia_osen_360_pin08" style="mapspot" x="39" y="159" onhover="showtext(Nhà vọng cảnh,STYLE1);" onclick="skin_loadscene(scene_essensia_osen_360_pin08, get(skin_settings.loadscene_vertical));" />
+        </layer>
+
+        <!-- Radar và Active Spot -->
+        <layer name="activespot" type="container"
+            width="12" height="12"
+            bgcolor="0xe92323" bgalpha="1" bgborder="1 0xFF0000 1" bgroundedge="12"
+            bgshadow="0 0 10 3 0x000000 0.25" align="center" edge="center" enabled="true" bgcapture="true" x="0" y="0" />
+
+        <plugin name="radar"
+            url.html5="%SWFPATH%/plugins/radar_source.js"
+            align="center"
+            edge="center"
+            x="0" y="0"
+            scale="0.2"
+            heading="0.0"
+            headingoffset="90.0"
+            fillcolor="0xe69b23"
+            fillalpha="0.5"
+            linewidth="0.0"
+            linecolor="0xFFFFFF"
+            linealpha="0.3"
+            invert="false"
+            enabled="false" />
+    </layer>
+    <!-- KẾT THÚC Sơ đồ mặt bằng -->
+
+    <!-- Hành động updateradar -->
+    <action name="updateradar">
+        trace('updateradar được gọi với các tham số: %1, %2, %3');
+        set(layer[activespot].parent, %1);
+        set(layer[radar].parent, %1);
+        tween(layer[radar].heading, %2);
+        set(layer[floorplan_image_DL_FLOOR_1].visible, false);
+        set(layer[floorplan_image_DL_FLOOR_2].visible, false);
+        set(layer[floorplan_image_DL_FLOOR_3].visible, false);
+        set(layer[floorplan_image_SL_FLOOR_1].visible, false);
+        set(layer[floorplan_image_SL_FLOOR_2].visible, false);
+        set(layer[floorplan_image_SL_FLOOR_3].visible, false);
+        set(layer[floorplan_image_SH_FLOOR_1].visible, false);
+        set(layer[floorplan_image_SH_FLOOR_2].visible, false);
+        set(layer[floorplan_image_SH_FLOOR_3].visible, false);
+        set(layer[floorplan_image_VIEW_TONG].visible, false);
+				set(layer[floorplan_image_ONSENHOUSE].visible, false);
+				
+        if(%3 == TANG1_SL,
+            set(layer[floorplan_image_SL_FLOOR_1].visible, true);
+            trace('Hiển thị floorplan_image_SL_FLOOR_1 (TANG1_SL)');
+        ,
+            if(%3 == TANG2_SL,
+                set(layer[floorplan_image_SL_FLOOR_2].visible, true);
+                trace('Hiển thị floorplan_image_SL_FLOOR_2 (TANG2_SL)');
+            ,
+                if(%3 == TANG3_SL,
+                    set(layer[floorplan_image_SL_FLOOR_3].visible, true);
+                    trace('Hiển thị floorplan_image_SL_FLOOR_3 (TANG3_SL)');
+                ,
+                    if(%3 == TANG1_DL,
+                        set(layer[floorplan_image_DL_FLOOR_1].visible, true);
+                        trace('Hiển thị floorplan_image_DL_FLOOR_1 (TANG1_DL)');
+                    ,
+                        if(%3 == TANG2_DL,
+                            set(layer[floorplan_image_DL_FLOOR_2].visible, true);
+                            trace('Hiển thị floorplan_image_DL_FLOOR_2 (TANG2_DL)');
+                        ,
+                            if(%3 == TANG3_DL,
+                                set(layer[floorplan_image_DL_FLOOR_3].visible, true);
+                                trace('Hiển thị floorplan_image_DL_FLOOR_3 (TANG3_DL)');
+                            ,
+                                if(%3 == TANG1_SH,
+                                    set(layer[floorplan_image_SH_FLOOR_1].visible, true);
+                                    trace('Hiển thị floorplan_image_SH_FLOOR_1 (TANG_SH)');
+                                ,
+                                    if(%3 == TANG2_SH,
+                                        set(layer[floorplan_image_SH_FLOOR_2].visible, true);
+                                        trace('Hiển thị floorplan_image_SH_FLOOR_2 (TANG_SH)');
+                                    , 
+                                    if(%3 == TANG3_SH,
+                                        set(layer[floorplan_image_SH_FLOOR_3].visible, true);
+                                        trace('Hiển thị floorplan_image_SH_FLOOR_3 (TANG_SH)');
+                                    ,   
+                                    if(%3 == VIEW_TONG,
+                                        set(layer[floorplan_image_VIEW_TONG].visible, true);
+                                        trace('Hiển thị floorplan_image_VIEW_TONG (VIEW_TONG)');
+                                    ,
+									if(%3 == TANG1_OH,
+									    set(layer[floorplan_image_ONSENHOUSE].visible, true);
+                                        trace('Hiển thị floorplan_image_VIEW_TONG (VIEW_TONG)');
+                                    ,
+                                        trace('Tham số TANG không hợp lệ: %3');
+																			);
+                                        );
+                                       );
+                                    );
+                                );
+                            );
+                        );
+                    );
+                );
+            );
+        );
+    </action>
+
+    <!-- Các hành động khác -->
+    <action name="toggle_floor_plan_size">
+        set(state, get(layer[floorplan_container].state));
+        if(state == minimized, 
+            <!-- if state là minimized -->
+            if(device.mobile,
+                tween(layer[floorplan_container].scale, 1);
+                ,
+                tween(layer[floorplan_container].scale, 1);
+            );
+            set(layer[floorplan_container].state, maximized);
+            ,
+            <!-- if state là maximized -->
+            if(device.mobile,
+                tween(layer[floorplan_container].scale, 1.2);
+                ,
+                tween(layer[floorplan_container].scale, 1.5);
+            );
+            set(layer[floorplan_container].state, minimized);
+        )
+    </action>
+
+    <action name="show_map_mobile">
+        tween(layer[floorplan_container].x, 0, 0.25);
+        tween(layer[floorplan_container].y, 100, 0.25);
+    </action>
+
+    <action name="hide_map_mobile">
+        tween(layer[floorplan_container].x, -2000,0.9);
+    </action>
+
+    <action name="show_map_desktop">
+        set(layer[floorplan_container].visible, false);
+    </action>
+
+    <action name="hide_map_desktop">
+        set(layer[floorplan_container].visible, true);
+    </action>
+
+    <action name="switch_zorder">
+        set(style[mapspot3].zorder, 3);
+    </action>
+
+    <!-- STYLE -->
+    <style name="mapspot" 
+        type="container" width="12" height="12" 
+        bgcolor="0xFFFFFF" bgalpha="1.0" bgborder="1 0xFF0000 1" bgroundedge="18" scale="0.8"	
+        bgshadow="0 0 10 3 0x000000 0.0" align="lefttop" edge="center" enabled="true" bgcapture="true" />
+    <style name="mapspot2" 
+        type="container" width="12" height="12" 
+        bgcolor="0xedd73a" bgalpha="1.0" bgborder="1 0xFF0000 1" bgroundedge="18"
+        bgshadow="0 0 10 3 0x000000 0.0" align="lefttop" edge="center" enabled="true" bgcapture="true" />
+
+    <textstyle name="STYLE1"
+        font="Montserrat" fontsize.no-mobile="14" fontsize.mobile="28" bold="true" italic="true"
+        background="true" backgroundcolor="0xFFFFFF" backgroundalpha="0.7"
+        bgborder="true" bordercolor="0xEEEECC"
+        textcolor="0x0050a0"
+        padding="2 4"
+        roundedge="3"
+        origin="cursor"
+        edge="bottom"
+        textalign="none"
+        xoffset="0"
+        yoffset.no-touch="-5"
+        yoffset.touch="-40" />
+    <!-- END STYLE -->
+</krpano>

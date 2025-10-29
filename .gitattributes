@@ -1,0 +1,11 @@
+# Bắt buộc dùng LF cho các file text
+* text=auto
+
+# Các file nhị phân không đổi gì
+*.png binary
+*.jpg binary
+*.exe binary
+*.zip binary
+
+# Giữ nguyên CRLF cho file shell script (nếu cần)
+*.sh text eol=lf

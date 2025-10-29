@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<krpano>
+
+<!-- ************************ -->
+<!--         Messages         -->
+<!-- ************************ -->
+
+  <data name="vi_project_title"><![CDATA[Waterpoint 2]]></data>
+  <data name="vi_project_author_name"><![CDATA[Megapixel Co.,Ltd]]></data>
+  <data name="vi_project_author_url"><![CDATA[http://megapixel.vn]]></data>
+
+
+  <data name="vi_panogroup8417_title"><![CDATA[Tổng quan dự án123]]></data>
+
+  <data name="vi_pano8448_title"><![CDATA[Cổng chào1]]></data>
+  
+  <!-- Content -->
+  <data name="vi_scene_hamnguyenvanLinh_tooltip"><![CDATA[[div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+    Hầm Nguyễn Văn Linh
+    [/div][/div]]]></data>
+
+  <data name="vi_scene_benhviennhabe_tooltip"><![CDATA[[div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+    Bệnh viện Nhà Bè
+    [/div][/div]]]></data>
+
+  <data name="vi_scene_truongtieuhocphuockien_tooltip"><![CDATA[[div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+    Trường tiểu học Phước Kiển
+    [/div][/div]]]></data>
+
+  <data name="vi_scene_nguyenhuutho_tooltip"><![CDATA[
+  [div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+  Nguyễn Hữu Thọ
+  [/div][/div]
+]]></data>
+
+  <data name="vi_scene_dinhthienly_tooltip"><![CDATA[[div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+    Trường Đinh Thiện Lý
+    [/div][/div]]]></data>
+
+  <data name="vi_scene_victoryschoolnamsg_tooltip"><![CDATA[[div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+    Trường Victoria School - Nam Sài Gòn
+    [/div][/div]]]></data>
+
+  <data name="vi_scene_huynhtanphat_tooltip"><![CDATA[[div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+    Huỳnh Tấn Phát
+    [/div][/div]]]></data>
+
+  <data name="vi_scene_phamhuulau_tooltip"><![CDATA[[div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+    Phạm Hữu Lầu
+    [/div][/div]]]></data>
+
+  <data name="vi_scene_saigonouthmarinaclub_tooltip"><![CDATA[[div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+    Saigon South Marina Club
+    [/div][/div]]]></data>
+
+  <data name="vi_scene_congvien_tooltip"><![CDATA[[div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+    Công viên ven sông
+    [/div][/div]]]></data>
+
+  <data name="vi_scene_levanluong_tooltip"><![CDATA[
+  [div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+  Lê Văn Lương
+  [/div][/div]
+]]></data>
+
+  <data name="vi_scene_sangolf36lo_tooltip"><![CDATA[
+  [div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+  Sân Golf 36 lỗ
+  [/div][/div]
+]]></data>
+
+  <data name="vi_scene_truongrmit_tooltip"><![CDATA[
+  [div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+  Trường QT RMIT
+  [/div][/div]
+]]></data>
+
+  <data name="vi_scene_truongqtnksg_tooltip"><![CDATA[
+  [div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+  Trường QT NSG
+  [/div][/div]
+]]></data>
+
+  <data name="vi_scene_truongqtvietuc_tooltip"><![CDATA[
+  [div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+  Trường QT Việt Úc
+  [/div][/div]
+]]></data>
+
+  <data name="vi_scene_benhvienphapviet_tooltip"><![CDATA[
+  [div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+  BV Pháp Việt
+  [/div][/div]
+]]></data>
+
+  <data name="vi_scene_benhvientamduc_tooltip"><![CDATA[
+  [div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+  BV Tâm Đức
+  [/div][/div]
+]]></data>
+
+  <data name="vi_scene_scvivocity_tooltip"><![CDATA[
+  [div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+  SC Vivo City,
+  [/div][/div]
+]]></data>
+
+  <data name="vi_scene_crescentmall_tooltip"><![CDATA[
+  [div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+  Crescent Mall
+  [/div][/div]
+]]></data>
+
+
+  <data name="vi_scene_bietthudonlap_tooltip"><![CDATA[
+  [div class='hotspot-tooltip2'][div class='title'][div class='spot_logo'][div][/div][/div]
+  Biệt thự đơn lập
+  [/div][/div]
+]]></data>
+  <data name="vi_scene_bietthusonglap_tooltip"><![CDATA[[div class='hotspot-tooltip2'][div class='title'][div class='spot_logo'][div][/div][/div]
+    Biệt thự song lập
+    [/div][/div]]]></data>
+     <data name="vi_scene_shophouse_tooltip"><![CDATA[[div class='hotspot-tooltip2'][div class='title'][div class='spot_logo'][div][/div][/div]
+    Shophouse
+    [/div][/div]]]></data>
+     <data name="vi_scene_onsen_tooltip"><![CDATA[[div class='hotspot-tooltip2'][div class='title'][div class='spot_logo'][div][/div][/div]
+    Onsen Clubhouse
+    [/div][/div]]]></data>
+    
+  <data name="vi_scene_flycam_onsen_tooltip"><![CDATA[[div class='hotspot-tooltip'][div class='title'][div class='spot_logo'][div][/div][/div]
+    Essensia Sky
+    [/div][/div]]]></data>
+
+  <data name="vi_scene_flycam_shophouse_tooltip"><![CDATA[[div class='hotspot-tooltip2'][div class='title'][div class='spot_logo'][div][/div][/div]
+    Tổng thể
+    [/div][/div]]]></data>
+  
+  <!-- End -->
+  <data name="vi_spotpoint8532_tooltip"><![CDATA[[div class='hotspot-tooltip pk'][div class='title'][div class='spot_logo'][div][/div][/div]Phân khu Aquaria[/div][/div]]]></data>
+  <data name="vi_pano8411_title"><![CDATA[Vòng xoay DT830]]></data>
+  <data name="vi_spotpoint11880_tooltip"><![CDATA[[div class='hotspot-tooltip streetview'][div class='title'][div class='spot_logo'][div][/div][/div]CLB ven sông[/div][/div]]]></data>
+  <data name="vi_spotpoint9466_tooltip"><![CDATA[[div class='hotspot-tooltip nm'][div class='title'][div class='spot_logo'][div][/div][/div]Biệt thự đơn lập[/div][/div]]]></data>
+
+  <data name="vi_spotpoint9466javascriptcalljsfunctioncall"><![CDATA[ShowIframe(1)]]></data>
+  
+  <data name="vi_spotpoint17029_tooltip"><![CDATA[[div class='hotspot-tooltip homeview arrow'][div class='title'][div class='spot_logo'][div][/div][/div]Mặt sau[/div][/div]]]></data>
+  <data name="vi_spotpoint17082_tooltip"><![CDATA[[div class='hotspot-tooltip homeview'][div class='title'][div class='spot_logo'][div][/div][/div]Phòng giải trí[/div][/div]]]></data>
+
+  <data name="vi_panotourmapskey"><![CDATA[AIzaSyAWXH4d76M9WHvvP60WwnD3F532SoToxkE]]></data>
+  <data name="vi_panotourmapsdisplay_close_text"><![CDATA[Close]]></data>
+  <data name="vi_contextmenuopenFsLabel"><![CDATA[Xem toàn màn hình]]></data>
+  <data name="vi_contextmenucloseFsLabel"><![CDATA[Thoát toàn màn hình]]></data>
+  <data name="vi_contextmenuopenVrLabel"><![CDATA[Xem trên kính thực tế ảo]]></data>
+
+  <data name="vi_vr_setup_hmd0"><![CDATA[SELECT YOUR HMD]]></data>
+  <data name="vi_vr_setup_advanced"><![CDATA[ADVANCED SETTINGS]]></data>
+  <data name="vi_vr_setup_title"><![CDATA[WEB VR SETTINGS]]></data>
+  <data name="vi_vr_setup_dvn1"><![CDATA[Device:]]></data>
+  <data name="vi_vr_setup_siz1"><![CDATA[Screen size:]]></data>
+  <data name="vi_vr_setup_ipd1"><![CDATA[IPD:]]></data>
+  <data name="vi_vr_setup_hmd1"><![CDATA[HMD:]]></data>
+  <data name="vi_vr_setup_hmd3"><![CDATA[Customize]]></data>
+  <data name="vi_vr_setup_cal"><![CDATA[Calibrate gyroscope]]></data>
+  <data name="vi_vr_setup_sav"><![CDATA[SAVE]]></data>
+  <data name="vi_vr_setup_rst"><![CDATA[RESET]]></data>
+  <data name="vi_vr_setup_simple"><![CDATA[SIMPLE]]></data>
+  <data name="vi_vr_setup_cls"><![CDATA[CLOSE]]></data>
+  <data name="vi_vr_setup_m31"><![CDATA[HMD SETTINGS]]></data>
+  <data name="vi_vr_setup_fov1"><![CDATA[FOV:]]></data>
+  <data name="vi_vr_setup_dst1"><![CDATA[Distortion:]]></data>
+  <data name="vi_vr_setup_d2tx"><![CDATA[Distortion 2:]]></data>
+  <data name="vi_vr_setup_vig1"><![CDATA[Vignette:]]></data>
+  <data name="vi_vr_setup_cac1"><![CDATA[Chromatic aberration:]]></data>
+  <data name="vi_vr_setup_olp1"><![CDATA[Overlap:]]></data>
+  <data name="vi_vr_setup_m35"><![CDATA[RETURN]]></data>
+  <data name="vi_vr_setup_cb1"><![CDATA[GYROSCOPE]]></data>
+  <data name="vi_vr_setup_cb2"><![CDATA[Place the device on a flat and[br]stable surface and tab CALIBRATE[br]to correct a gyroscope drifting.]]></data>
+  <data name="vi_vr_setup_cb3"><![CDATA[CALIBRATE]]></data>
+  <data name="vi_vr_setup_cb4"><![CDATA[RESET]]></data>
+  <data name="vi_vr_setup_cb5"><![CDATA[RETURN]]></data>
+  <data name="vi_vr_setup_cb6"><![CDATA[Calibrating...]]></data>
+  <data name="vi_vr_setup_cb7"><![CDATA[Successful calibration]]></data>
+  <data name="vi_vr_setup_cb8"><![CDATA[Calibration failed]]></data>
+  <data name="vi_vr_setup_unavailable"><![CDATA[VR mode[br]is unavailable on your device]]></data>
+
+
+
+</krpano>

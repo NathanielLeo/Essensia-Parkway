@@ -1,0 +1,12 @@
+@font-face {
+    font-family: 'SVN-Futura';
+    src: url('subset-SVN-Futura.eot');
+    src: url('subset-SVN-Futura.eot?#iefix') format('embedded-opentype'),
+        url('subset-SVN-Futura.woff2') format('woff2'),
+        url('subset-SVN-Futura.woff') format('woff'),
+        url('subset-SVN-Futura.ttf') format('truetype'),
+        url('subset-SVN-Futura.svg#SVN-Futura') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+

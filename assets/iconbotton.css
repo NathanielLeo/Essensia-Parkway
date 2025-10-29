@@ -1,0 +1,271 @@
+
+#top-left-icons {
+  position: fixed;
+  top: 20px; /* Consistent spacing */
+  left: 20px; /* Consistent spacing */
+  display: flex;
+  flex-direction: row;
+  gap: 15px; /* Slightly more space */
+  z-index: 1002;
+}
+
+#searchContainer {
+  position: fixed; /* Changed from absolute */
+  top: 20px;
+  right: 20px;
+  display: flex; /* Keep flex */
+  align-items: center;
+  z-index: 1000;
+}
+
+#icon-container {
+  border-radius: 20px;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  z-index: 1001;
+  padding: 15px;
+}
+
+/* --- GENERAL ICON STYLING --- */
+
+/* Style for icons in top-left */
+#top-left-icons .icon {
+  width: 45px;
+  height: 45px;
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out;
+  display: block; /* Prevent extra space below image */
+}
+
+#top-left-icons .icon:hover {
+  transform: scale(1.2);
+}
+
+/* Style for icons in bottom-right */
+#icon-container .control_btn img {
+    width: 35px;
+    height: 35px;
+    display: block;
+    background-color: #091D36;
+    border-radius: 50%;
+    vertical-align: middle;
+}
+
+#icon-container .control_btn {
+   display: flex; /* Ensure the link itself is a flex container */
+   align-items: center;
+   justify-content: center;
+   transition: transform 0.3s ease-in-out;
+   cursor: pointer;
+   /* Add background/border if needed */
+}
+#icon-container .control_btn:hover {
+  transform: scale(1.15); /* Consistent hover effect */
+}
+
+/* --- SEARCH/MIC ICON STYLING --- */
+
+#searchContainer .search-inner-container { /* Target the inner div */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#searchContainer .search-button,
+#searchContainer .mic-button {
+  width: 45px;  /* Increased size slightly */
+  height: 45px; /* Increased size slightly */
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.8); /* Added background for visibility */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  overflow: hidden; /* Ensure image doesn't overflow rounded corners */
+}
+/* Make images inside search/mic buttons slightly smaller */
+#searchContainer .search-icon,
+#searchContainer .mic-icon {
+  width: 22px;
+  height: 22px;
+}
+
+
+#searchContainer .search-button:hover,
+#searchContainer .mic-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  background-color: white; /* Brighter on hover */
+}
+
+#searchContainer .search-button:active,
+#searchContainer .mic-button:active {
+  transform: scale(0.95);
+}
+
+/* --- REMOVED REDUNDANT/UNUSED CSS --- */
+/*
+.icon_fullscreen {
+  // Removed as it wasn't used and conflicted
+}
+*/
+
+/* --- ACTIVE STATE EXAMPLE --- */
+/* Add specific styling for when a button is active (optional) */
+.control_btn.active {
+/* Example: Add a border or change background */
+/* background-color: rgba(0, 0, 0, 0.1); */
+/* border: 1px solid blue; */
+ filter: brightness(1.2); /* Slightly brighten active icon */
+}
+
+
+@media (max-width: 768px) {
+  #icon-container {
+    border-radius: 20px;
+    position: fixed;
+    bottom: 52%;
+    right: 1%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 1001;
+    padding: 10px;
+}
+
+}
+
+#mobile-toggle-btn {
+  position: fixed;
+  right: 10px;
+  bottom: 0;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: none; 
+}
+
+
+#mobile-toggle-btn:active {
+  transform: translateY(-50%) scale(0.9);
+}
+
+#mobile-toggle-btn.active {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+#mobile-toggle-btn.active svg {
+  animation: spin 1.5s ease;
+}
+
+#mobile-toggle-btn svg {
+  transition: transform 0.3s ease;
+} 
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+#mobile-toggle-btn:not(.active) {
+  animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+  0% { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+  100% { box-shadow: 0 0 12px rgba(255, 255, 255, 0.7); }
+}
+@media screen and (max-width: 768px) {
+  #mobile-toggle-btn {
+    display: flex;
+  }
+  
+  #icon-container {
+    border-radius: 20px;
+    position: fixed;
+    bottom: 10%;
+    right: -100px; /* Start off-screen */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 1001;
+    padding: 10px;
+    opacity: 0; /* Start fully transparent */
+    visibility: hidden; /* Completely hidden initially */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Smooth bounce effect */
+    transform: translateX(30px); /* Slight movement for animation */
+  }
+  
+  /* When visible class is added */
+  #icon-container.visible {
+    right: 1%; /* Move to final position */
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+  }
+  
+  /* Individual icon animation delay for a cascade effect */
+  #icon-container.visible .control_btn {
+    animation: fadeInScale 0.3s forwards;
+  }
+  
+  #icon-container .control_btn {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  
+  #icon-container.visible .control_btn:nth-child(1) { animation-delay: 0.05s; }
+  #icon-container.visible .control_btn:nth-child(2) { animation-delay: 0.1s; }
+  #icon-container.visible .control_btn:nth-child(3) { animation-delay: 0.15s; }
+  #icon-container.visible .control_btn:nth-child(4) { animation-delay: 0.2s; }
+  #icon-container.visible .control_btn:nth-child(5) { animation-delay: 0.25s; }
+  #icon-container.visible .control_btn:nth-child(6) { animation-delay: 0.3s; }
+  #icon-container.visible .control_btn:nth-child(7) { animation-delay: 0.35s; }
+}
+
+/* Add this animation for the icons appearing */
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Add this animation for the toggle button */
+@keyframes pulse {
+  0% { transform: translateY(-50%) scale(1); }
+  50% { transform: translateY(-50%) scale(1.1); }
+  100% { transform: translateY(-50%) scale(1); }
+}
+
+/* Make the toggle button pulse when the menu is hidden */
+#mobile-toggle-btn:not(.active) {
+  /* animation: pulse 2s infinite; */
+}
+
+/* Stop the animation when active */
+#mobile-toggle-btn.active {
+  animation: none;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* More dramatic rotation */
+#mobile-toggle-btn.active svg {
+  transform: rotate(180deg);
+}

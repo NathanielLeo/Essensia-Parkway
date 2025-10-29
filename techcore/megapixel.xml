@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<krpano version="1.19">
+	
+	<action name="showPermanentTooltip">
+		if (tooltip !== null,
+		getmessage(currentTooltipText, get(tooltip));
+
+		ifnot (currentTooltipText == "",
+		txtadd(permanentTooltipForSpot, get(tooltip), '_permanent');
+		set(activateUsePermanentTooltip, false);
+
+		if(%1 == "std",
+		if(device.desktop,
+		set(activateUsePermanentTooltip, true);
+		);
+		,
+		if(%1 == "touch",
+		if(device.tablet OR device.mobile,
+		set(activateUsePermanentTooltip, true);
+		);
+		,
+		set(activateUsePermanentTooltip, true);
+		);
+		);
+		if(activateUsePermanentTooltip,
+		addlayer(get(permanentTooltipForSpot));
+		txtadd(layer[get(permanentTooltipForSpot)].parent, 'hotspot[', get(name), ']');
+
+		if(rotate,
+		sub(newRotate, 0, get(rotate));
+
+		if(rotate GE 0 AND rotate LT 45 OR rotate GE 315 AND rotate LT 360,
+		set(layer[get(permanentTooltipForSpot)].rotate,get(newRotate));
+		if (%2 == null,
+		set(layer[get(permanentTooltipForSpot)].align,bottom);
+		,
+		set(layer[get(permanentTooltipForSpot)].align,top);
+		);
+		,
+
+		if(rotate GE 45 AND rotate LT 135,
+		set(layer[get(permanentTooltipForSpot)].rotate,get(newRotate));
+		if (%2 == null,
+		set(layer[get(permanentTooltipForSpot)].align,right);
+		,
+		set(layer[get(permanentTooltipForSpot)].align,left);
+		);
+		,
+		if(rotate GE 135 AND rotate LT 225,
+		set(layer[get(permanentTooltipForSpot)].rotate,get(newRotate));
+		if (%2 == null,
+		set(layer[get(permanentTooltipForSpot)].align,top);
+		,
+		set(layer[get(permanentTooltipForSpot)].align,bottom);
+		);
+		,
+		set(layer[get(permanentTooltipForSpot)].rotate,get(newRotate));
+		if (%2 == null,
+		set(layer[get(permanentTooltipForSpot)].align,left);
+		,
+		set(layer[get(permanentTooltipForSpot)].align,right);
+		);
+		);
+		);
+		);
+		,
+		if (%2 == null,
+		set(layer[get(permanentTooltipForSpot)].align,bottom);
+		,
+		set(layer[get(permanentTooltipForSpot)].align,top);
+		);
+		);
+		if (%2 == null,
+		set(layer[get(permanentTooltipForSpot)].edge,top);
+		,
+		set(layer[get(permanentTooltipForSpot)].edge,bottom);
+		);
+		set(layer[get(permanentTooltipForSpot)].enabled,true);
+		set(layer[get(permanentTooltipForSpot)].capture,true);
+		set(layer[get(permanentTooltipForSpot)].visible, true);
+		set(layer[get(permanentTooltipForSpot)].tag,"tooltip");
+		set(layer[get(permanentTooltipForSpot)].type,text);
+		set(layer[get(permanentTooltipForSpot)].bg,false);
+		set(layer[get(permanentTooltipForSpot)].backgroundcolor, transparent);
+		set(layer[get(permanentTooltipForSpot)].backgroundalpha, 0);
+		set(layer[get(permanentTooltipForSpot)].roundedge, 0);
+		set(layer[get(permanentTooltipForSpot)].bgborder, 0);
+		set(layer[get(permanentTooltipForSpot)].txtshadow,'0');
+		set(layer[get(permanentTooltipForSpot)].css,'color:#ffffff;');
+		set(layer[get(permanentTooltipForSpot)].mergedalpha, true);
+		set(layer[get(permanentTooltipForSpot)].interactivecontent, false);
+		set(layer[get(permanentTooltipForSpot)].vcenter,true);
+		set(layer[get(permanentTooltipForSpot)].wordwrap,false);
+		set(layer[get(permanentTooltipForSpot)].x,0);
+		set(layer[get(permanentTooltipForSpot)].padding, 0 0 0 0);
+		set(tooltipHtmlText, get(currentTooltipText));
+		escape(tooltipHtmlText);
+		set(layer[get(permanentTooltipForSpot)].html, get(tooltipHtmlText));
+		);
+		);
+		);
+	</action>
+	<style name="H25" y="86" onloaded.addevent="setLayerID('h25');"/>
+	<style name="H50" y="111" onloaded.addevent="setLayerID('h50');"/>
+	<style name="H75" y="136" onloaded.addevent="setLayerID('h75');"/>
+	<style name="H100" y="161" onloaded.addevent="setLayerID('h100');"/>
+	<style name="H125" y="186" onloaded.addevent="setLayerID('h125');"/>
+	<style name="H150" y="211" onloaded.addevent="setLayerID('h150');"/>
+	<style name="H175" y="236" onloaded.addevent="setLayerID('h175');"/>
+	<style name="H200" y="261" onloaded.addevent="setLayerID('h200');"/>
+	<style name="H225" y="286" onloaded.addevent="setLayerID('h225');"/>
+	<style name="H250" y="311" onloaded.addevent="setLayerID('h250');"/>
+	<style name="H275" y="336" onloaded.addevent="setLayerID('h275');"/>
+	<style name="H300" y="361" onloaded.addevent="setLayerID('h300');"/>
+	<style name="H350" y="411" onloaded.addevent="setLayerID('h350');"/>
+	<style name="H400" y="461" onloaded.addevent="setLayerID('h400');"/>
+
+	<action name="setLayerID" type="Javascript">
+		caller.sprite.id = args[1];
+	</action>
+
+	<!-- Click text -->
+	<action name="tooltipClick">
+		<!-- Mặt trước -->
+		if( scene[get(xml.scene)].name == scene_flycam_shophouse,
+
+			set(layer[scene_hamnguyenvanlinh_tooltip_permanent].onclick, 'toPin1');
+			layer[scene_hamnguyenvanlinh_tooltip_permanent].loadstyle('H200');
+			set(hotspot[scene_hamnguyenvanlinh].zorder, 99);
+
+			set(layer[scene_benhviennhabe_tooltip_permanent].onclick, 'toPin2');
+			layer[scene_benhviennhabe_tooltip_permanent].loadstyle('H250');
+			set(hotspot[scene_benhviennhabe].zorder, 99);
+
+			set(layer[scene_truongtieuhocphuockien_tooltip_permanent].onclick, 'toPin3');
+			layer[scene_truongtieuhocphuockien_tooltip_permanent].loadstyle('H125');
+			set(hotspot[scene_truongtieuhocphuockien].zorder, 99);
+
+			set(layer[scene_nguyenhuutho_tooltip_permanent].onclick, 'toPin4');
+			layer[scene_nguyenhuutho_tooltip_permanent].loadstyle('H125');
+			set(hotspot[scene_nguyenhuutho].zorder, 99);
+
+			set(layer[scene_dinhthienly_tooltip_permanent].onclick, 'toPin5');
+			layer[scene_dinhthienly_tooltip_permanent].loadstyle('H150');
+			set(hotspot[scene_dinhthienly].zorder, 99);
+
+			set(layer[scene_victoryschoolnamsg_tooltip_permanent].onclick, 'toPin6');
+			layer[scene_victoryschoolnamsg_tooltip_permanent].loadstyle('H200');
+			set(hotspot[scene_victoryschoolnamsg].zorder, 99);
+
+			set(layer[scene_huynhtanphat_tooltip_permanent].onclick, 'toPin7');
+			layer[scene_huynhtanphat_tooltip_permanent].loadstyle('H100');
+			set(hotspot[scene_huynhtanphat].zorder, 99);
+
+			set(layer[scene_phamhuulau_tooltip_permanent].onclick, 'toPin8');
+			layer[scene_phamhuulau_tooltip_permanent].loadstyle('H200');
+			set(hotspot[scene_phamhuulau].zorder, 99);
+
+			set(layer[scene_saigonouthmarinaclub_tooltip_permanent].onclick, 'toPin9');
+			layer[scene_saigonouthmarinaclub_tooltip_permanent].loadstyle('H200');
+			set(hotspot[scene_saigonouthmarinaclub].zorder, 99);
+
+			set(layer[scene_congvien_tooltip_permanent].onclick, 'toPin10');
+			layer[scene_congvien_tooltip_permanent].loadstyle('H150');
+			set(hotspot[scene_congvien].zorder, 99);
+
+set(layer[scene_levanluong_tooltip_permanent].onclick, 'toPin11');
+layer[scene_levanluong_tooltip_permanent].loadstyle('H200');
+set(hotspot[scene_levanluong].zorder, 99);
+
+set(layer[scene_sangolf36lo_tooltip_permanent].onclick, 'toPin11');
+layer[scene_sangolf36lo_tooltip_permanent].loadstyle('H100');
+set(hotspot[scene_sangolf36lo].zorder, 99);
+
+set(layer[scene_truongrmit_tooltip_permanent].onclick, 'toPin11');
+layer[scene_truongrmit_tooltip_permanent].loadstyle('H200');
+set(hotspot[scene_truongrmit].zorder, 99);
+
+set(layer[scene_truongqtnksg_tooltip_permanent].onclick, 'toPin11');
+layer[scene_truongqtnksg_tooltip_permanent].loadstyle('H100');
+set(hotspot[scene_truongqtnksg].zorder, 99);
+
+set(layer[scene_truongqtvietuc_tooltip_permanent].onclick, 'toPin11');
+layer[scene_truongqtvietuc_tooltip_permanent].loadstyle('H100');
+set(hotspot[scene_truongqtvietuc].zorder, 99);
+
+set(layer[scene_benhvienphapviet_tooltip_permanent].onclick, 'toPin11');
+layer[scene_benhvienphapviet_tooltip_permanent].loadstyle('H200');
+set(hotspot[scene_benhvienphapviet].zorder, 99);
+
+set(layer[scene_benhvientamduc_tooltip_permanent].onclick, 'toPin11');
+layer[scene_benhvientamduc_tooltip_permanent].loadstyle('H175');
+set(hotspot[scene_benhvientamduc].zorder, 99);
+
+set(layer[scene_scvivocity_tooltip_permanent].onclick, 'toPin11');
+layer[scene_scvivocity_tooltip_permanent].loadstyle('H250');
+set(hotspot[scene_scvivocity].zorder, 99);
+
+set(layer[scene_crescentmall_tooltip_permanent].onclick, 'toPin11');
+layer[scene_crescentmall_tooltip_permanent].loadstyle('H150');
+set(hotspot[scene_crescentmall].zorder, 99);
+
+
+
+			set(layer[scene_bietthudonlap_tooltip_permanent].onclick, 'toPin12');
+layer[scene_bietthudonlap_tooltip_permanent].loadstyle('H75');
+set(hotspot[scene_bietthudonlap].zorder, 99);
+			set(layer[scene_bietthusonglap_tooltip_permanent].onclick, 'toPin13');
+layer[scene_bietthusonglap_tooltip_permanent].loadstyle('H75');
+set(hotspot[scene_bietthusonglap].zorder, 99);
+			set(layer[scene_onsen_tooltip_permanent].onclick, 'toPin14');
+layer[scene_onsen_tooltip_permanent].loadstyle('H75');
+set(hotspot[scene_onsen].zorder, 99);
+			set(layer[scene_shophouse_tooltip_permanent].onclick, 'toPin15');
+layer[scene_shophouse_tooltip_permanent].loadstyle('H75');
+set(hotspot[scene_shophouse].zorder, 99);
+
+set(layer[scene_flycam_onsen_tooltip_permanent].onclick, 'toPin16');
+			layer[scene_flycam_onsen_tooltip_permanent].loadstyle('H75');
+			set(hotspot[scene_flycam_onsen].zorder, 99);
+		
+			set(layer[scene_flycam_shophouse_tooltip_permanent].onclick, 'toPin17');
+			layer[scene_flycam_shophouse_tooltip_permanent].loadstyle('H75');
+			set(hotspot[scene_flycam_shophouse].zorder, 99);
+		
+		);
+
+		
+
+
+	</action>
+		<action name="toPin13">
+		onout();
+		zoomto(100,smooth(400,30,200));
+		mainloadscene(scene_pin1_sl);lookat(get(panoview.h), get(panoview.v), get(panoview.fov));
+	</action>
+		<action name="toPin14">
+		onout();
+		zoomto(100,smooth(400,30,200));
+		mainloadscene(scene_essensia_osen_360_pin02);lookat(get(panoview.h), get(panoview.v), get(panoview.fov));
+	</action>
+		<action name="toPin15">
+		onout();
+		zoomto(100,smooth(400,30,200));
+		mainloadscene(scene_pin1_sh);lookat(get(panoview.h), get(panoview.v), get(panoview.fov));
+	</action>
+		<action name="toPin16">
+		onout();
+		zoomto(100,smooth(400,30,200));
+		mainloadscene(scene_flycam_onsen);lookat(get(panoview.h), get(panoview.v), get(panoview.fov));
+	</action>
+		<action name="toPin17">
+    onout();
+    zoomto(100,smooth(400,30,200));
+    mainloadscene(scene_flycam_shophouse);lookat(get(panoview.h), get(panoview.v), get(panoview.fov));
+</action>
+
+	<action name="toBTDL">
+		js(ShowIframe(1));
+		viewControlZoomIn(true);
+	</action>
+	<action name="toBTSL">
+		js(ShowIframe(2));
+		viewControlZoomIn(true);
+	</action>
+	<action name="toNPTM">
+		js(ShowIframe(3));
+		viewControlZoomIn(true);
+	</action>
+	<action name="toNPV">
+		js(ShowIframe(4));
+		viewControlZoomIn(true);
+	</action>
+	<action name="openKolorArea_panotourmapsArea">
+		ifnot(ptplugin[panotourmapsArea].isOpen,
+		if(ptplugin[panotourmapsArea].doNotDeleteMe,
+		set(ptplugin[panotourmapsArea].currentCall, false);
+		set(ptplugin[panotourmapsArea].doNotDeleteMe, false);
+		set(ptplugin[panotourmapsArea].isOpen, true);
+		js(showKolorArea(panotourmapsArea, &lt;div id="panotourmapsArea_mapDIV"&gt;&lt;/div&gt;));
+		js(invokePluginFunction(panotourmaps, forceResizeMapLayer, panotourmapsArea_mapDIV));
+		,
+		set(ptplugin[panotourmapsArea].currentCall, true);
+		set(ptplugin[panotourmapsArea].doNotDeleteMe, true);
+		events.dispatch(onremovedisplayedobject);
+		delayedcall(0.3,openKolorArea_panotourmapsArea(););
+		);
+		js(MapsStyle());
+		);
+	</action>
+	<action name="closeKolorAreaCallback_panotourmapsArea">
+		set(ptplugin[panotourmapsArea].doNotDeleteMe, false);
+		set(ptplugin[panotourmapsArea].isOpen, false);hideMap();
+		js(CloseMap());
+	</action>
+	<action name="hideTooltip">
+		set(layer[get(tooltipCurrentTextfieldLayer)].visible, false);
+		set(layer[get(tooltipCurrentTextfieldLayer)].html, '');
+		js(onTourFocus());
+	</action>
+
+	<plugin name="soundinterface" preload="true" url="%SWFPATH%/plugins/soundinterface.swf" alturl="%SWFPATH%/plugins/soundinterface.js" rootpath="%FIRSTXML%/pano" backgroundsound="" volume="0.6" backgroundsoundloops="1" started="true" keep="true"/>
+	<action name="playBgSound">
+		playsound(bgSound, "sound.mp3", 0);
+	</action>
+	<action name="stopBgSound">
+		stopsound(bgSound);
+	</action>
+	<events onnewscene="js(setTitle());tooltipClick();"/>
+</krpano>

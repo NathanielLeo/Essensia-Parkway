@@ -1,0 +1,25 @@
+/* Font Declarations */
+@font-face {
+    font-family: 'UTM Optima';
+    src: url('Fonts/optima/OPTIMA.TTF') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'UTM Optima';
+    src: url('Fonts/optima/OPTIMA_B.TTF') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'UTM Optima';
+    src: url('Fonts/optima/Optima_Italic.ttf') format('truetype');
+    font-weight: normal;
+    font-style: italic;
+}
+
+body {
+    font-family: 'UTM Optima', 'samsungsharpsans', sans-serif !important;
+} 

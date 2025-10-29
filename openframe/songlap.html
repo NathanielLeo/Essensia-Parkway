@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+  <meta http-equiv="x-ua-compatible" content="IE=edge">
+  <meta name="description" content="Essensia Biệt Thự Song Lập - Không gian sống đẳng cấp">
+  <meta name="theme-color" content="#f5f1e6">
+  <link rel="icon" type="image/svg+xml" href="../openframe/images/logo.svg">
+  <title>Essensia Biệt Thự Song Lập</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="main-container">
+    <div class="center-image-container">
+      <svg id="floorSvg" class="floor-svg" width="100%" height="100%" viewBox="0 0 1920 1024" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g id="tongthesl">
+          <image id="image0_0_1" width="100%" height="100%" href="./images/tongthesl.png"/>
+          <path id="1" d="M757 883H1293.5V729H1089L1078 698H969H782L766 729H746.5V883H757Z" stroke="#a97c50" stroke-width="1" fill="transparent" class="hover-path"></path>
+          <path id="2" d="M713 569H747V572.5H757V585H767L781 569H1091.5V575H1096.5V567H1100.5V563.5H1295.5V703H1091.5L1080.5 673.5H784.5L767 703H757V706.5L748 705.5L747 713.5H695L713 688.5V569Z" stroke="#a97c50" stroke-width="1" fill="transparent" class="hover-path"></path>
+          <path id="3" d="M704 413L804.5 414L805 426.5H818.5L829 421V412H1077.89V430H1205H1211V406H1295V545H1211H1195.5H1107H1036H955.5H805V547H747.696V541.5L695.5 544.5L704 538.5V413Z" stroke="#a97c50" stroke-width="1" fill="transparent" class="hover-path"></path>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Menu Container -->
+  <div id="menuContainer" class="menu-container active">
+    <button class="back-button" aria-label="Quay lại">
+      <img src="../openframe/images/back.svg" alt="Back" class="back-icon">
+    </button>
+    <button class="close-button" aria-label="Đóng">×</button>
+
+    <div class="menu-content-wrapper">
+      <div class="menu-header">
+        <img src="../openframe/images/menu.png" alt="Cảm hứng thiết kế" class="menu-title-img">
+      </div>
+
+      <!-- Default content container -->
+      <div id="defaultContent" class="default-content">
+        <h1 class="title">BIỆT THỰ SONG LẬP</h1>
+        <hr class="divider">
+        <div class="detail-section">
+          <div class="detail-item">
+            <span class="detail-label">TỔNG DIỆN TÍCH:</span>
+            <span data-detail-key="tongDienTich">325.40M²</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">SỐ LƯỢNG:</span>
+            <span data-detail-key="soLuong">44</span>
+          </div>
+        </div>
+        <div class="description-text">
+        </div>
+      </div>
+
+      <!-- Floor image container (hidden by default) -->
+      <div class="floor-image-container" style="display: none">
+        <img src="" alt="" class="floor-plan-img">
+        <!-- Pins will be dynamically added here -->
+      </div>
+
+      <div class="button-section">
+        <button class="action-button" onclick="loadScene2('scene_essensia_osen_360_pin02')">
+          <img src="../openframe/images/iconvr360.png" alt="VR360 Icon">
+          Xem VR360
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="songlap.js"></script>
+  <!-- Thêm script để xử lý viewport trên thiết bị di động -->
+  <script>
+    // Fix viewport height cho thiết bị di động
+    function setVH() {
+      let vh = window.innerHeight * 0.01;
+      document.documentElement.style.setProperty('--vh', `${vh}px`);
+    }
+    
+    // Thiết lập ban đầu
+    setVH();
+    
+    // Thiết lập lại khi thay đổi kích thước hoặc xoay màn hình
+    window.addEventListener('resize', setVH);
+    window.addEventListener('orientationchange', setVH);
+  </script>
+</body>
+</html>

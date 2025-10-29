@@ -1,0 +1,8 @@
+<svg id="floorSvg" class="floor-svg" width="100%" height="100%" viewBox="0 0 1920 1024" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+  <g id="tongthesl" clip-path="url(#clip0_0_1)">
+    <image id="image0_0_1" width="1920" height="1024" href="./images/songlap.png" preserveAspectRatio="xMidYMid slice"/>
+    <path id="1" d="M742 789L760.5 753.5L1099.5 754L1111 789.5H1345V959.5H731.5V789H742Z" stroke="#a97c50" stroke-width="1" fill="transparent" class="hover-path"></path>
+    <path id="2" d="M741.5 623L756 607L1110.5 606V612H1116V603.5H1122.5V600.5H1344.5V758.5H1110.5L1097 726.5H760.5L740 758.5H731V623H741.5Z" stroke="#a97c50" stroke-width="1" fill="transparent" class="hover-path"></path>
+    <path id="3" d="M807 420.5V425.5H1094.5V446H1248V418H1344V579L783 577.5V581H717L720.5 577.5L668.5 575V430H783V443H796L801.5 438.5L796 430V420.5H807Z" stroke="#a97c50" stroke-width="1" fill="transparent" class="hover-path"></path>
+  </g>
+</svg>

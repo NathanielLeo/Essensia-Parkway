@@ -1,0 +1,235 @@
+	/*
+  	HotelIcon icon font: HotelIcon
+  	Creation date: 31/05/2019 15:34
+  	*/
+
+@font-face {
+  font-family: "HotelIcon";
+  src: url("./HotelIcon.eot");
+  src: url("./HotelIcon.eot?#iefix") format("embedded-opentype"),
+       url("./HotelIcon.woff2") format("woff2"),
+       url("./HotelIcon.woff") format("woff"),
+       url("./HotelIcon.ttf") format("truetype"),
+       url("./HotelIcon.svg#HotelIcon") format("svg");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+  @font-face {
+    font-family: "HotelIcon";
+    src: url("./HotelIcon.svg#HotelIcon") format("svg");
+  }
+}
+
+[class^="hotelicon-"]:before, [class*=" hotelicon-"]:before,
+[class^="hotelicon-"]:after, [class*=" hotelicon-"]:after {   
+  font-family: HotelIcon;
+font-style: normal;
+}
+
+.hotelicon-bed:before { content: "\f100"; }
+.hotelicon-bedroom:before { content: "\f101"; }
+.hotelicon-bed-1:before { content: "\f102"; }
+.hotelicon-hanger:before { content: "\f103"; }
+.hotelicon-bed-2:before { content: "\f104"; }
+.hotelicon-bed-3:before { content: "\f105"; }
+.hotelicon-bed-4:before { content: "\f106"; }
+.hotelicon-bedroom-1:before { content: "\f107"; }
+.hotelicon-bed-5:before { content: "\f108"; }
+.hotelicon-bed-6:before { content: "\f109"; }
+.hotelicon-bed-7:before { content: "\f10a"; }
+.hotelicon-bathtub:before { content: "\f10b"; }
+.hotelicon-bathtub-1:before { content: "\f10c"; }
+.hotelicon-bathtub-2:before { content: "\f10d"; }
+.hotelicon-restroom:before { content: "\f10e"; }
+.hotelicon-wc:before { content: "\f10f"; }
+.hotelicon-bathroom:before { content: "\f110"; }
+.hotelicon-bathroom-1:before { content: "\f111"; }
+.hotelicon-soap:before { content: "\f112"; }
+.hotelicon-toothbrush:before { content: "\f113"; }
+.hotelicon-bathroom-2:before { content: "\f114"; }
+.hotelicon-spa:before { content: "\f115"; }
+.hotelicon-towel:before { content: "\f116"; }
+.hotelicon-balls:before { content: "\f117"; }
+.hotelicon-balls-1:before { content: "\f118"; }
+.hotelicon-sunbed:before { content: "\f119"; }
+.hotelicon-swimming-pool:before { content: "\f11a"; }
+.hotelicon-sauna:before { content: "\f11b"; }
+.hotelicon-beach:before { content: "\f11c"; }
+.hotelicon-sauna-1:before { content: "\f11d"; }
+.hotelicon-swimming-pool-1:before { content: "\f11e"; }
+.hotelicon-pool:before { content: "\f11f"; }
+.hotelicon-swim:before { content: "\f120"; }
+.hotelicon-swim-1:before { content: "\f121"; }
+.hotelicon-pool-1:before { content: "\f122"; }
+.hotelicon-pool-2:before { content: "\f123"; }
+.hotelicon-swimming:before { content: "\f124"; }
+.hotelicon-beach-1:before { content: "\f125"; }
+.hotelicon-swimmer:before { content: "\f126"; }
+.hotelicon-beach-2:before { content: "\f127"; }
+.hotelicon-swimmer-swimming-in-an-interior-covered-swimming-pool:before { content: "\f128"; }
+.hotelicon-swimming-pool-2:before { content: "\f129"; }
+.hotelicon-parking-sign:before { content: "\f12a"; }
+.hotelicon-parking:before { content: "\f12b"; }
+.hotelicon-parking-1:before { content: "\f12c"; }
+.hotelicon-park:before { content: "\f12d"; }
+.hotelicon-parking-2:before { content: "\f12e"; }
+.hotelicon-weightlifting:before { content: "\f12f"; }
+.hotelicon-barbell:before { content: "\f130"; }
+.hotelicon-treadmill:before { content: "\f131"; }
+.hotelicon-gym:before { content: "\f132"; }
+.hotelicon-exercise:before { content: "\f133"; }
+.hotelicon-dumbbell:before { content: "\f134"; }
+.hotelicon-meditation:before { content: "\f135"; }
+.hotelicon-meditation-1:before { content: "\f136"; }
+.hotelicon-woman-stretching-her-body-on-the-floor:before { content: "\f137"; }
+.hotelicon-lotus-position:before { content: "\f138"; }
+.hotelicon-wifi:before { content: "\f139"; }
+.hotelicon-wifi-connection-signal-symbol:before { content: "\f13a"; }
+.hotelicon-wifi-1:before { content: "\f13b"; }
+.hotelicon-wifi-2:before { content: "\f13c"; }
+.hotelicon-hall:before { content: "\f13d"; }
+.hotelicon-coffee-cup:before { content: "\f13e"; }
+.hotelicon-dinner:before { content: "\f13f"; }
+.hotelicon-champagne-glass:before { content: "\f140"; }
+.hotelicon-beer:before { content: "\f141"; }
+.hotelicon-coffee-cup-1:before { content: "\f142"; }
+.hotelicon-milkshake:before { content: "\f143"; }
+.hotelicon-cutlery:before { content: "\f144"; }
+.hotelicon-chair:before { content: "\f145"; }
+.hotelicon-oven:before { content: "\f146"; }
+.hotelicon-order:before { content: "\f147"; }
+.hotelicon-fork:before { content: "\f148"; }
+.hotelicon-food:before { content: "\f149"; }
+.hotelicon-cake:before { content: "\f14a"; }
+.hotelicon-cocktail:before { content: "\f14b"; }
+.hotelicon-meal:before { content: "\f14c"; }
+.hotelicon-breakfast:before { content: "\f14d"; }
+.hotelicon-dinner-1:before { content: "\f14e"; }
+.hotelicon-glass-with-wine:before { content: "\f14f"; }
+.hotelicon-wine:before { content: "\f150"; }
+.hotelicon-wine-1:before { content: "\f151"; }
+.hotelicon-printer:before { content: "\f152"; }
+.hotelicon-print:before { content: "\f153"; }
+.hotelicon-printer-1:before { content: "\f154"; }
+.hotelicon-fashion:before { content: "\f155"; }
+.hotelicon-tshirt:before { content: "\f156"; }
+.hotelicon-washing-machine:before { content: "\f157"; }
+.hotelicon-washing-machine-1:before { content: "\f158"; }
+.hotelicon-washing-machine-2:before { content: "\f159"; }
+.hotelicon-hanger-1:before { content: "\f15a"; }
+.hotelicon-shirt:before { content: "\f15b"; }
+.hotelicon-cloth:before { content: "\f15c"; }
+.hotelicon-iron:before { content: "\f15d"; }
+.hotelicon-household:before { content: "\f15e"; }
+.hotelicon-iron-1:before { content: "\f15f"; }
+.hotelicon-bbq:before { content: "\f160"; }
+.hotelicon-grill:before { content: "\f161"; }
+.hotelicon-grill-1:before { content: "\f162"; }
+.hotelicon-barbecue:before { content: "\f163"; }
+.hotelicon-barbecue-1:before { content: "\f164"; }
+.hotelicon-air-conditioner:before { content: "\f165"; }
+.hotelicon-air-conditioner-1:before { content: "\f166"; }
+.hotelicon-air-conditioner-2:before { content: "\f167"; }
+.hotelicon-air-conditioner-3:before { content: "\f168"; }
+.hotelicon-air-conditioner-4:before { content: "\f169"; }
+.hotelicon-group:before { content: "\f16a"; }
+.hotelicon-workers:before { content: "\f16b"; }
+.hotelicon-group-1:before { content: "\f16c"; }
+.hotelicon-child:before { content: "\f16d"; }
+.hotelicon-group-2:before { content: "\f16e"; }
+.hotelicon-team:before { content: "\f16f"; }
+.hotelicon-team-1:before { content: "\f170"; }
+.hotelicon-teamwork:before { content: "\f171"; }
+.hotelicon-team-2:before { content: "\f172"; }
+.hotelicon-user:before { content: "\f173"; }
+.hotelicon-group-3:before { content: "\f174"; }
+.hotelicon-team-3:before { content: "\f175"; }
+.hotelicon-team-4:before { content: "\f176"; }
+.hotelicon-kids-couple:before { content: "\f177"; }
+.hotelicon-baby-boy:before { content: "\f178"; }
+.hotelicon-no-smoking:before { content: "\f179"; }
+.hotelicon-no-smoking-sign:before { content: "\f17a"; }
+.hotelicon-no-smoking-1:before { content: "\f17b"; }
+.hotelicon-no-smoking-2:before { content: "\f17c"; }
+.hotelicon-no-smoking-3:before { content: "\f17d"; }
+.hotelicon-no-smoking-sign-1:before { content: "\f17e"; }
+.hotelicon-restaurant-eating-tools-set-of-three-pieces:before { content: "\f17f"; }
+.hotelicon-stove:before { content: "\f180"; }
+.hotelicon-stove-1:before { content: "\f181"; }
+.hotelicon-stove-2:before { content: "\f182"; }
+.hotelicon-fridge:before { content: "\f183"; }
+.hotelicon-stove-top-view:before { content: "\f184"; }
+.hotelicon-fridge-1:before { content: "\f185"; }
+.hotelicon-big-refrigerator:before { content: "\f186"; }
+.hotelicon-fridge-2:before { content: "\f187"; }
+.hotelicon-fridge-3:before { content: "\f188"; }
+.hotelicon-area:before { content: "\f189"; }
+.hotelicon-villa:before { content: "\f18a"; }
+.hotelicon-villa-1:before { content: "\f18b"; }
+.hotelicon-villa-2:before { content: "\f18c"; }
+.hotelicon-villa-3:before { content: "\f18d"; }
+.hotelicon-antique-balcony:before { content: "\f18e"; }
+.hotelicon-apartment:before { content: "\f18f"; }
+.hotelicon-apartment-1:before { content: "\f190"; }
+.hotelicon-loft-with-windows:before { content: "\f191"; }
+.hotelicon-apartment-2:before { content: "\f192"; }
+.hotelicon-apartment-3:before { content: "\f193"; }
+.hotelicon-flat:before { content: "\f194"; }
+.hotelicon-three-stars:before { content: "\f195"; }
+.hotelicon-five-stars:before { content: "\f196"; }
+.hotelicon-water:before { content: "\f197"; }
+.hotelicon-bottle:before { content: "\f198"; }
+.hotelicon-water-1:before { content: "\f199"; }
+.hotelicon-bottle-1:before { content: "\f19a"; }
+.hotelicon-water-2:before { content: "\f19b"; }
+.hotelicon-minibar:before { content: "\f19c"; }
+.hotelicon-minibar-1:before { content: "\f19d"; }
+.hotelicon-minibar-2:before { content: "\f19e"; }
+.hotelicon-minibar-3:before { content: "\f19f"; }
+.hotelicon-minibar-4:before { content: "\f1a0"; }
+.hotelicon-minibar-5:before { content: "\f1a1"; }
+.hotelicon-sun:before { content: "\f1a2"; }
+.hotelicon-mountain:before { content: "\f1a3"; }
+.hotelicon-river:before { content: "\f1a4"; }
+.hotelicon-wave:before { content: "\f1a5"; }
+.hotelicon-pyramid:before { content: "\f1a6"; }
+.hotelicon-sunset:before { content: "\f1a7"; }
+.hotelicon-sun-umbrella:before { content: "\f1a8"; }
+.hotelicon-sun-umbrella-1:before { content: "\f1a9"; }
+.hotelicon-sunrise:before { content: "\f1aa"; }
+.hotelicon-beach-3:before { content: "\f1ab"; }
+.hotelicon-island:before { content: "\f1ac"; }
+.hotelicon-beach-4:before { content: "\f1ad"; }
+.hotelicon-beach-5:before { content: "\f1ae"; }
+.hotelicon-beach-chair:before { content: "\f1af"; }
+.hotelicon-beach-chair-1:before { content: "\f1b0"; }
+.hotelicon-sandals:before { content: "\f1b1"; }
+.hotelicon-sunbed-1:before { content: "\f1b2"; }
+.hotelicon-swim-2:before { content: "\f1b3"; }
+.hotelicon-flat-plan:before { content: "\f1b4"; }
+.hotelicon-real-estate:before { content: "\f1b5"; }
+.hotelicon-home:before { content: "\f1b6"; }
+.hotelicon-address:before { content: "\f1b7"; }
+.hotelicon-plans:before { content: "\f1b8"; }
+.hotelicon-interior-design:before { content: "\f1b9"; }
+.hotelicon-house-plan-scale:before { content: "\f1ba"; }
+.hotelicon-flat-plan-1:before { content: "\f1bb"; }
+.hotelicon-sofa:before { content: "\f1bc"; }
+.hotelicon-sofa-1:before { content: "\f1bd"; }
+.hotelicon-tv:before { content: "\f1be"; }
+.hotelicon-tv-1:before { content: "\f1bf"; }
+.hotelicon-tag:before { content: "\f1c0"; }
+.hotelicon-price-tag:before { content: "\f1c1"; }
+.hotelicon-sale:before { content: "\f1c2"; }
+.hotelicon-percentage:before { content: "\f1c3"; }
+.hotelicon-discount:before { content: "\f1c4"; }
+.hotelicon-price-tag-1:before { content: "\f1c5"; }
+.hotelicon-sale-1:before { content: "\f1c6"; }
+.hotelicon-free:before { content: "\f1c7"; }
+.hotelicon-free-1:before { content: "\f1c8"; }
+.hotelicon-price:before { content: "\f1c9"; }
+.hotelicon-price-1:before { content: "\f1ca"; }
+.hotelicon-sale-2:before { content: "\f1cb"; }
+.hotelicon-price-2:before { content: "\f1cc"; }

@@ -1,0 +1,187 @@
+
+.over-huong_dan, .over-vi_tri, .over-video {
+	background: rgba(6,41,67,.98) url(../media/bg.png) left bottom no-repeat !important;
+    z-index: -1;
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    overflow: hidden;
+    width: auto;
+    height: auto;
+    display: block;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+}
+.huong-dan {
+	width: 100%;
+    text-align: center;
+    margin-top: 20px;
+}
+.huong-dan img {
+	max-width: 100%;
+}
+.close-huong_dan, .close-vi_tri{
+	background-image: url("../Images/btn-close.jpg");
+	position: absolute;
+    top: calc(5%);
+    right: calc(5%);
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    z-index: 8051;
+}
+
+.vi_tri {
+	width: 100%;
+	height: 100%;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video_tour {
+	width: 100%;
+	height: 100%;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.active-huong-dan,  .active-vi_tri, .active-video{
+	z-index: 9999 !important;
+	visibility: visible;
+}
+
+/*Tiện ích nội thất*/
+.card_noithat {
+    display: table;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.block_noithat {
+    position: absolute;
+    width: 1080px;
+    padding: 20px 20px;
+    right: 0;
+    left: 260px;
+    top: -400%;
+    opacity: 1;
+    display: none;
+    background: #ffffffde;
+}
+
+
+.show_noithat {
+    z-index: 9999;
+    display: block;
+    opacity: 1;
+}
+
+.name_pin {
+    color: #0050a0;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+.card_item:hover .name_pin {
+    font-weight: 500;
+    color: #026dd9;
+}
+.elemnt_noithat {
+    /*display: inline-block;*/
+    width: 200px;
+    display: table-cell;
+    padding: 10px;
+    text-align: center;
+}
+.elemnt_noithat img {
+    max-width: 100%;
+    border-radius: 10px;
+}
+.elemnt_noithat:hover {
+    box-shadow: 0px 2px 5px #878787;
+    border-radius: 15px;
+}
+
+.block_noithat {
+  max-height: 600px;
+  visibility: visible;
+    overflow: hidden;
+    overflow-y: scroll;
+    -webkit-transition: all 0.5s ease-out;
+    transition: all 0.5s ease-out;
+    z-index: 9999;
+    background-color: #fff;
+}
+
+
+.title_sub {
+    color: #0050a0;
+    font-weight: 600;
+    text-transform: uppercase;
+    background-color: #f7f7f7;
+    padding: 10px;
+    margin-bottom: 10px;
+    margin-top: 15px;
+}
+
+.over_shadow {
+    /*box-shadow: 1px 2px 5px #333333c7;*/
+   /* padding: 5px;
+    border-radius: 10px;*/
+    
+}
+.cover_img {
+    width: 100%;max-width: 100%;overflow: hidden;
+}
+.cover_img img{
+    -webkit-transition: all .75s ease;
+   -moz-transition: all .75s ease;
+   -ms-transition: all .75s ease;
+   transition: all .75s ease;
+}
+
+.over_shadow img:hover{
+    transform: scale(1.25);
+}
+
+.noithat_moblie {
+    padding: 0;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    max-height: 350px;
+    display: block;
+}
+.elemnt_noithat_mobile {
+    width: 100%;
+    display: inline-block;
+}
+
+/* width */
+.block_noithat::-webkit-scrollbar {
+  width: 6px;
+}
+
+/* Track */
+.block_noithat::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px #0050a0; 
+  border-radius: 10px;
+}
+ 
+/* Handle */
+.block_noithat::-webkit-scrollbar-thumb {
+  background: #d8a003; 
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+.block_noithat::-webkit-scrollbar-thumb:hover {
+  background: #b30000; 
+} 

@@ -1,0 +1,18 @@
+<svg width="1920" height="1024" viewBox="0 0 1920 1024" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect width="1920" height="1024" fill="#F5F5F5"/>
+<g id="tongthesl" clip-path="url(#clip0_0_1)">
+<rect width="1920" height="1024" fill="white"/>
+<rect id="songlap 1" y="-28" width="1920" height="1080" fill="url(#pattern0_0_1)"/>
+<path id="tang1" d="M757 883H1293.5V729H1089L1078 698H969H782L766 729H746.5V883H757Z" fill="#D9D9D9" fill-opacity="0.49" stroke="#FF0000"/>
+<path id="tang2"  d="M713 569H747V572.5H757V585H767L781 569H1091.5V575H1096.5V567H1100.5V563.5H1295.5V703H1091.5L1080.5 673.5H784.5L767 703H757V706.5L748 705.5L747 713.5H695L713 688.5V569Z" fill="white" fill-opacity="0.29" stroke="#FF0000"/>
+<path id="tang3" d="M704 413L804.5 414L805 426.5H818.5L829 421V412H1077.89V430H1205H1211V406H1295V545H1211H1195.5H1107H1036H955.5H805V547H747.696V541.5L695.5 544.5L704 538.5V413Z" fill="white" fill-opacity="0.29" stroke="#FF0000"/>
+</g>
+<defs>
+<pattern id="pattern0_0_1" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_0_1" transform="scale(0.000520833 0.000925926)"/>
+</pattern>
+<clipPath id="clip0_0_1">
+<rect width="1920" height="1024" fill="white"/>
+</clipPath>
+</defs>
+</svg>

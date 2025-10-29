@@ -1,0 +1,586 @@
+const mainMenuItems = [
+  "TỔNG QUAN ", "SA BÀN 3D", "THƯ VIỆN ", "MẶT BẰNG ", "CĂN HỘ MẪU"
+];
+
+const mainMenuButton = document.getElementById('mainMenuButton');
+const mainMenuIcon = document.getElementById('mainMenuIcon');
+const mainMenuCloseIcon = document.getElementById('mainMenuCloseIcon');
+const mainMenuPanel = document.getElementById('mainMenuPanel');
+const mainMenuContent = document.getElementById('mainMenuContent');
+
+// --- Constants ---
+// Duration for menu item slide in/out animation (matches CSS)
+const MENU_ITEM_ANIMATION_DURATION = 800; // 0.8s
+// Stagger delay between menu items
+const MENU_ITEM_STAGGER_DELAY = 100; // 0.1s
+// Duration for the body fade-out effect (matches CSS transition)
+const PAGE_FADE_DURATION = 500; // 0.5s
+
+// Định nghĩa cấu trúc menu
+const menuStructure = [
+  {
+    name: "TỔNG QUAN",
+    url: "/ThePrive_Complete"
+  },
+  {
+    name: "SA BÀN 3D",
+    url: "/ThePrive_Complete/rotate/saban3d.html"
+  },
+  {
+    name: "TIỆN ÍCH",
+    submenu: [
+      {
+        name: "Tiện ích nội thất",
+        isUtilitySection: true,
+        utilities: [
+          { name: "Bi-a", image: "images/no-image.jpg" },
+          { name: "Quyền anh", image: "images/no-image.jpg" },
+          { name: "Karaoke", image: "images/no-image.jpg" },
+          { name: "Golf 3D", image: "images/no-image.jpg" },
+          { name: "Gym", image: "images/no-image.jpg" },
+          { name: "Tiệc Ý", image: "images/no-image.jpg" },
+          { name: "Tiệc cao cấp", image: "images/no-image.jpg" },
+          { name: "Bóng bàn", image: "images/no-image.jpg" },
+          { name: "Thư viện", image: "images/no-image.jpg" }
+        ]
+      },
+      {
+        name: "Tiện ích ngoại thất",
+        isUtilitySection: true,
+        utilities: [
+          { name: "Bảng hiệu", image: "images/no-image.jpg" },
+          { name: "CV ven sông", image: "images/no-image.jpg" },
+          { name: "Du thuyền", image: "images/no-image.jpg" },
+          { name: "Sạc điện", image: "images/no-image.jpg" },
+          { name: "Vườn hoa", image: "images/no-image.jpg" },
+          { name: "Hồ Ruby", image: "images/no-image.jpg" },
+          { name: "Tennis", image: "images/no-image.jpg" },
+          { name: "Hồ Sapphire", image: "images/no-image.jpg" },
+          { name: "Hồ Diamond", image: "images/no-image.jpg" }
+        ]
+      }
+    ]
+  },
+  {
+    name: "THƯ VIỆN",
+    url: "/gallery"
+  },
+  {
+    name: "CĂN HỘ MẪU",
+    submenu: [
+      {
+        name: "Căn hộ 2 PN",
+        url: "https://techvr360.com/demo/vr360canho2pn/",
+        target: "_blank"
+      },
+      {
+        name: "Căn hộ 3 PN",
+        url: "https://techvr360.com/demo/vr360canho3pn/",
+        target: "_blank"
+      }
+    ]
+  }
+];
+
+// --- Menu Open/Close Logic ---
+mainMenuButton.addEventListener('click', () => {
+  const isOpening = !mainMenuPanel.classList.contains('open');
+  mainMenuPanel.classList.toggle('open');
+  mainMenuIcon.style.opacity = isOpening ? '0' : '1';
+  mainMenuCloseIcon.style.opacity = isOpening ? '1' : '0';
+
+  if (isOpening) {
+    // Clear previous animations if re-opening quickly
+    Array.from(mainMenuContent.children).forEach(item => {
+        item.style.animation = '';
+        item.style.opacity = '0'; // Ensure starts hidden
+    });
+    updateMainMenuContent(); // Builds and animates items IN
+  } else {
+    animateMenuItemsOut(); // Animate items OUT
+  }
+});
+
+function animateMenuItemsOut(callback) {
+    const menuItems = Array.from(mainMenuContent.children);
+    if (menuItems.length === 0) {
+        if (callback) callback();
+        return; // Nothing to animate
+    }
+
+    // Calculate the total time needed for staggered animation + base duration
+    const totalAnimationTime = (menuItems.length - 1) * MENU_ITEM_STAGGER_DELAY + MENU_ITEM_ANIMATION_DURATION;
+
+    menuItems.reverse().forEach((menuItem, index) => {
+        // Ensure animation plays correctly
+        menuItem.style.animation = `mainMenuSlideOut ${MENU_ITEM_ANIMATION_DURATION / 1000}s ease-out ${index * (MENU_ITEM_STAGGER_DELAY / 1000)}s forwards`;
+    });
+
+    // Clear content *after* the animation completes
+    setTimeout(() => {
+        // Only clear if the panel is still closed (user might have reopened it quickly)
+        if (!mainMenuPanel.classList.contains('open')) {
+            mainMenuContent.innerHTML = '';
+        }
+        if (callback) callback(); // Execute callback after animation and clearing
+    }, totalAnimationTime + 50); // Add a small buffer
+}
+
+function updateMainMenuContent() {
+  mainMenuContent.innerHTML = ''; // Clear existing content first
+  
+  // Tạo cấu trúc menu chính
+  const mainMenu = document.createElement('ul');
+  mainMenu.className = 'main-menu-list';
+  
+  // Thêm logo vào menu
+  const logoContainer = document.createElement('div');
+  logoContainer.className = 'menu-logo';
+  logoContainer.innerHTML = `<img src="images/logo.png" alt="Logo">`;
+  mainMenuContent.appendChild(logoContainer);
+  
+  // Tạo các menu items
+  menuStructure.forEach((item, index) => {
+    const menuItem = document.createElement('li');
+    menuItem.className = 'main-menu-item';
+    menuItem.style.opacity = '0';
+    menuItem.style.animation = `mainMenuSlideIn ${MENU_ITEM_ANIMATION_DURATION / 1000}s ease-out ${index * (MENU_ITEM_STAGGER_DELAY / 1000)}s forwards`;
+    
+    // Tạo link cho menu item
+    const menuLink = document.createElement('a');
+    menuLink.href = item.url || '#';
+    menuLink.textContent = item.name;
+    
+    // Nếu có submenu, thêm class và tạo submenu
+    if (item.submenu) {
+      menuItem.classList.add('has-submenu');
+      
+      // Tạo submenu
+      const submenu = document.createElement('ul');
+      submenu.className = 'submenu';
+      
+      // Thêm các items vào submenu
+      item.submenu.forEach(subItem => {
+        if (subItem.isUtilitySection) {
+          // Tạo section tiện ích
+          const utilitySection = document.createElement('li');
+          utilitySection.className = 'utility-section';
+          
+          const sectionTitle = document.createElement('div');
+          sectionTitle.className = 'section-title';
+          sectionTitle.textContent = subItem.name;
+          utilitySection.appendChild(sectionTitle);
+          
+          const utilitiesRow = document.createElement('div');
+          utilitiesRow.className = 'utilities-row';
+          
+          subItem.utilities.forEach(utility => {
+            const utilityBox = document.createElement('div');
+            utilityBox.className = 'utility-box';
+            
+            // Tạo placeholder cho hình ảnh
+            const imgPlaceholder = document.createElement('div');
+            imgPlaceholder.className = 'img-placeholder';
+            imgPlaceholder.setAttribute('data-src', utility.image);
+            imgPlaceholder.setAttribute('data-alt', utility.name);
+            
+            // Thêm class để hiển thị loading
+            imgPlaceholder.classList.add('loading');
+            
+            const utilityName = document.createElement('div');
+            utilityName.className = 'utility-name';
+            utilityName.textContent = utility.name;
+            
+            // Thêm mô tả ngắn cho tiện ích
+            const utilityDesc = document.createElement('div');
+            utilityDesc.className = 'utility-desc';
+            utilityDesc.textContent = getUtilityDescription(utility.name);
+            
+            utilityBox.appendChild(imgPlaceholder);
+            utilityBox.appendChild(utilityName);
+            utilityBox.appendChild(utilityDesc);
+            utilitiesRow.appendChild(utilityBox);
+          });
+          
+          utilitySection.appendChild(utilitiesRow);
+          submenu.appendChild(utilitySection);
+        } else {
+          // Tạo submenu item thông thường
+          const submenuItem = document.createElement('li');
+          const submenuLink = document.createElement('a');
+          submenuLink.href = subItem.url;
+          submenuLink.textContent = subItem.name;
+          
+          if (subItem.target) {
+            submenuLink.target = subItem.target;
+          }
+          
+          submenuItem.appendChild(submenuLink);
+          submenu.appendChild(submenuItem);
+        }
+      });
+      
+      // Thêm submenu vào menu item
+      menuItem.appendChild(menuLink);
+      menuItem.appendChild(submenu);
+      
+      // Thêm event listener để lazy load hình ảnh khi submenu được mở
+      menuItem.addEventListener('mouseenter', () => {
+        // Lazy load tất cả hình ảnh trong submenu
+        const placeholders = submenu.querySelectorAll('.img-placeholder');
+        placeholders.forEach(placeholder => {
+          if (!placeholder.classList.contains('loaded')) {
+            loadImage(placeholder);
+          }
+        });
+      });
+    } else {
+      // Nếu không có submenu, chỉ thêm link
+      menuItem.appendChild(menuLink);
+      
+      // Thêm event listener cho các menu items thông thường
+      menuLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        if (item.url) {
+          closeMenuPanelOnly();
+          animateMenuItemsOut(() => {
+            navigateTo(item.url);
+          });
+        }
+      });
+    }
+    
+    mainMenu.appendChild(menuItem);
+  });
+  
+  mainMenuContent.appendChild(mainMenu);
+}
+
+// Helper function to only close the panel/icons without triggering item animation/clearing
+function closeMenuPanelOnly() {
+    if (mainMenuPanel.classList.contains('open')) {
+        mainMenuPanel.classList.remove('open');
+        mainMenuIcon.style.opacity = '1';
+        mainMenuCloseIcon.style.opacity = '0';
+    }
+}
+
+// Helper function for navigation (used by menu items)
+// This creates a temporary link and clicks it to trigger the generic handler
+function navigateTo(url) {
+    const link = document.createElement('a');
+    link.href = url;
+    link.style.display = 'block'; // Hide it
+    document.body.appendChild(link); // Needs to be in the DOM to be clicked
+    link.click(); // Trigger the click event
+    document.body.removeChild(link); // Clean up
+}
+
+// --- Generic Page Transition Handlers ---
+document.addEventListener('DOMContentLoaded', function() {
+  // Handle internal link clicks for page transitions
+  document.body.addEventListener('click', function(e) {
+    // Check if the clicked element is an <a> tag or inside one
+    const link = e.target.closest('a');
+
+    if (link) {
+        const href = link.getAttribute('href');
+        const target = link.getAttribute('target');
+
+        // Check if it's a valid internal link for transition:
+        // - Has an href
+        // - Isn't an anchor link (#...)
+        // - Isn't javascript:, mailto:, tel:
+        // - Doesn't open in a new tab (_blank)
+        // - Is relative (starts with /) or absolute internal (starts with origin)
+        const isInternalNav = href &&
+                              !href.startsWith('#') &&
+                              !href.startsWith('javascript:') &&
+                              !href.startsWith('mailto:') &&
+                              !href.startsWith('tel:') &&
+                              target !== '_blank' &&
+                              (href.startsWith('/') || href.startsWith(window.location.origin));
+
+        if (isInternalNav) {
+            e.preventDefault(); // Stop default navigation
+            document.body.classList.add('fade-out'); // Start fade effect
+
+            setTimeout(() => {
+                window.location.href = href; // Navigate after fade duration
+            }, PAGE_FADE_DURATION);
+        }
+        // Allow default behavior for external links, _blank links, anchors, etc.
+    }
+  });
+
+  // Handle form submissions for page transitions
+  document.body.addEventListener('submit', function(e) {
+    // Check if the submitted element is a <form>
+    const form = e.target.closest('form');
+
+    if (form) {
+      const target = form.getAttribute('target');
+      const action = form.getAttribute('action'); // Get form action URL
+
+      // Check if the form submission should trigger a fade:
+      // - Doesn't submit to a new tab (_blank)
+      // - Has an action URL (or implies submitting to the current page)
+      //   (We assume most forms navigate or refresh)
+      const shouldFade = target !== '_blank';
+
+      // More specific check: Avoid fade if action is just "#" or empty,
+      // which might indicate client-side handling only.
+      // const isNavigatingAction = action && action !== '#' && action !== window.location.href + '#';
+      // const shouldFade = target !== '_blank' && isNavigatingAction;
+
+      if (shouldFade) {
+        // Check if the form submission is handled by JS that prevents default.
+        // If `e.defaultPrevented` is true *before* our listener, we shouldn't interfere.
+        if (e.defaultPrevented) return;
+
+        e.preventDefault(); // Stop default submission temporarily
+        document.body.classList.add('fade-out'); // Start fade effect
+
+        setTimeout(() => {
+            form.submit(); // Resubmit the form natively after the fade
+        }, PAGE_FADE_DURATION);
+      }
+      // Allow default behavior for forms targeting _blank etc.
+    }
+  });
+
+  // Optional: Remove fade-out class if the user navigates back quickly
+  window.addEventListener('pageshow', function(event) {
+      // event.persisted is true if page is from back/forward cache
+      if (event.persisted) {
+          document.body.classList.remove('fade-out');
+      }
+  });
+
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('section');
+  
+  // Function to add the logo to the menu
+  function addMenuLogo() {
+    // Kiểm tra nếu logo đã tồn tại, tránh thêm nhiều lần
+    if (document.querySelector('.menu-logo')) return;
+
+    // Tạo phần tử logo
+    const logo = document.createElement('div');
+    logo.className = 'menu-logo';
+    logo.innerHTML = `<img src="images/logo.png" alt="Logo">`; // Thay đường dẫn logo tại đây
+
+    // Thêm logo vào menu panel
+    mainMenuPanel.appendChild(logo);
+  }
+
+  // Gọi hàm thêm logo khi menu được mở
+  mainMenuButton.addEventListener('click', () => {
+    const isOpening = !mainMenuPanel.classList.contains('closed');
+    if (isOpening) {
+        addMenuLogo(); // Thêm logo khi menu mở
+    }
+  });
+  
+  function showSection(targetId) {
+      // Kiểm tra xem sections có tồn tại không
+      if (!sections || sections.length === 0) {
+          console.warn('No sections found in the document');
+          return;
+      }
+
+      sections.forEach(section => {
+          if (section) {
+              section.classList.remove('active');
+              section.style.opacity = '0';
+              section.style.visibility = 'hidden';
+              section.style.clipPath = 'circle(0% at 0% 0%)';
+              const content = section.querySelector('.content');
+              if (content) {
+                  content.style.opacity = '0';
+                  content.style.transform = 'translateY(20px)';
+              }
+          }
+      });
+
+      const targetSection = document.getElementById(targetId);
+      if (!targetSection) {
+          console.warn(`Target section with id "${targetId}" not found`);
+          return;
+      }
+
+      setTimeout(() => {
+          targetSection.classList.add('active');
+          targetSection.style.opacity = '1';
+          targetSection.style.visibility = 'visible';
+          targetSection.style.clipPath = 'circle(150% at 0% 0%)';
+          const content = targetSection.querySelector('.content');
+          if (content) {
+              content.style.opacity = '1';
+              content.style.transform = 'translateY(0)';
+          }
+      }, 50);
+
+      // Kiểm tra navLinks có tồn tại không
+      if (!navLinks || navLinks.length === 0) {
+          console.warn('No navigation links found');
+          return;
+      }
+
+      navLinks.forEach(link => {
+          if (link) {
+              link.classList.remove('active');
+              if (link.getAttribute('href') === `#${targetId}`) {
+                  link.classList.add('active');
+              }
+          }
+      });
+  }
+
+  navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href').substring(1);
+          if (!document.getElementById(targetId).classList.contains('active')) {
+              showSection(targetId);
+          }
+      });
+  });
+
+  // Hiển thị section đầu tiên khi tải trang
+  showSection('home');
+}); // End DOMContentLoaded
+
+window.addEventListener('load', () => {
+    // Khi trang đã tải xong, thêm class 'loaded' và xóa class 'loading'
+    if (document.body) {
+        document.body.classList.remove('loading');
+        document.body.classList.add('loaded');
+    } else {
+        console.warn('document.body is not available');
+    }
+    
+    // Thêm hiệu ứng fade-out cho loader
+    const loaderContainer = document.querySelector('.loader-container');
+    if (loaderContainer) {
+        setTimeout(() => {
+            loaderContainer.classList.add('fade-out');
+        }, 3000); // Ẩn loader sau 3 giây
+    } else {
+        console.warn('Loader container not found');
+    }
+});
+
+// Fallback nếu sự kiện 'load' không hoạt động
+setTimeout(() => {
+    if (document.body && !document.body.classList.contains('loaded')) {
+        document.body.classList.remove('loading');
+        document.body.classList.add('loaded');
+    }
+}, 5000); // Fallback sau 5 giây
+
+window.addEventListener('load', () => {
+    const startTime = performance.now();
+    const simulatedLoadTime = Math.random() * 5000 + 1000;
+
+    setTimeout(() => {
+        const endTime = performance.now();
+        const loadTime = (endTime - startTime) / 1000;
+
+        const minSpeed = 0.4;
+        const maxSpeed = 1.2;
+        const minLoad = 2;
+        const maxLoad = 4;
+        let animSpeed;
+
+        if (loadTime <= minLoad) {
+            animSpeed = minSpeed;
+        } else if (loadTime >= maxLoad) {
+            animSpeed = maxSpeed;
+        } else {
+            animSpeed = minSpeed + (maxSpeed - minSpeed) * ((loadTime - minLoad) / (maxLoad - minLoad));
+        }
+
+        // Kiểm tra loader element có tồn tại không
+        const loader = document.querySelector('.loader');
+        if (loader) {
+            loader.style.setProperty('--anim-speed', `${animSpeed}s`);
+        }
+
+        setTimeout(() => {
+            const loaderContainer = document.querySelector('.loader-container');
+            if (loaderContainer) {
+                loaderContainer.classList.add('fade-out');
+            }
+        }, 1000);
+    }, simulatedLoadTime);
+});
+
+// Thêm kiểm tra cho các elements trước khi sử dụng
+document.addEventListener('DOMContentLoaded', function() {
+    // Kiểm tra và khởi tạo các elements
+    const mainMenuButton = document.getElementById('mainMenuButton');
+    const mainMenuIcon = document.getElementById('mainMenuIcon');
+    const mainMenuCloseIcon = document.getElementById('mainMenuCloseIcon');
+    const mainMenuPanel = document.getElementById('mainMenuPanel');
+    const mainMenuContent = document.getElementById('mainMenuContent');
+
+    if (!mainMenuButton || !mainMenuIcon || !mainMenuCloseIcon || !mainMenuPanel || !mainMenuContent) {
+        console.warn('Some menu elements are missing');
+        return;
+    }
+
+    // ... rest of the initialization code ...
+});
+
+// Hàm để lazy load hình ảnh
+function loadImage(placeholder) {
+  const src = placeholder.getAttribute('data-src');
+  const alt = placeholder.getAttribute('data-alt');
+  
+  // Tạo hình ảnh mới
+  const img = new Image();
+  img.src = src;
+  img.alt = alt;
+  
+  // Khi hình ảnh đã tải xong
+  img.onload = function() {
+    // Thay thế placeholder bằng hình ảnh thật
+    placeholder.parentNode.replaceChild(img, placeholder);
+    img.classList.add('loaded');
+  };
+  
+  // Nếu hình ảnh không tải được
+  img.onerror = function() {
+    placeholder.classList.remove('loading');
+    placeholder.classList.add('error');
+    placeholder.innerHTML = '<span class="error-icon">!</span>';
+  };
+}
+
+// Hàm để lấy mô tả ngắn cho tiện ích
+function getUtilityDescription(utilityName) {
+  const descriptions = {
+    'Bi-a': 'Phòng chơi bi-a chuyên nghiệp',
+    'Quyền anh': 'Phòng tập boxing với trang thiết bị hiện đại',
+    'Karaoke': 'Phòng hát karaoke cao cấp',
+    'Golf 3D': 'Sân golf 3D trong nhà',
+    'Gym': 'Phòng tập gym đầy đủ thiết bị',
+    'Tiệc Ý': 'Nhà hàng ẩm thực Ý',
+    'Tiệc cao cấp': 'Không gian tổ chức tiệc sang trọng',
+    'Bóng bàn': 'Bàn bóng bàn chuyên nghiệp',
+    'Thư viện': 'Không gian đọc sách yên tĩnh',
+    'Bảng hiệu': 'Bảng hiệu thương hiệu nổi bật',
+    'CV ven sông': 'Công viên ven sông rộng lớn',
+    'Du thuyền': 'Bến du thuyền sang trọng',
+    'Sạc điện': 'Trạm sạc xe điện',
+    'Vườn hoa': 'Vườn hoa đa dạng chủng loại',
+    'Hồ Ruby': 'Hồ bơi Ruby với view đẹp',
+    'Tennis': 'Sân tennis chuyên nghiệp',
+    'Hồ Sapphire': 'Hồ bơi Sapphire cao cấp',
+    'Hồ Diamond': 'Hồ bơi Diamond sang trọng'
+  };
+  
+  return descriptions[utilityName] || 'Tiện ích cao cấp';
+} 

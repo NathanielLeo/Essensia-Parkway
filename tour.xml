@@ -1,0 +1,1140 @@
+﻿<krpano version="1.22.4" title="Virtual Tour" onnewscene="init_hotspot_tooltips();">
+	<set name="previous_scene" value="" />
+
+	<include url="skin/vtourskin.xml" />
+	<include url="skin/action_file.xml" />
+	<include url="skin/Tour360_skin.xml"/>
+
+	<include url="techcore/Tour360_skin.xml"/>
+	<include url="techcore/Tour360_core.xml"/>
+	<include url="techcore/Tour360_messages_vi.xml"/>
+	<include url="techcore/megapixel.xml"/>
+
+	<include url="floor_plan/floor_plan2.xml"/>
+	<include url="plugins/circle_hotspots.xml"/>
+	<include url="plugins/showtext.xml" />	
+	<include url="skin/vtourskin_design_ultra_light.xml" />
+	
+
+	<autorotate enabled="false" keep="true" waittime="5.5" accel="2.5" speed="6.0" horizon="0.0" tofov="off"/>
+
+	<action name="pl_resume_route">
+		set(state,on);autorotate.start();
+	</action>
+	<action name="pl_pause_route">
+			set(state,off);autorotate.stop();
+	</action>
+
+	<action name="startup" autorun="onstart">
+		playsound(bgSound, "nhacnen.mp3", 0);
+	</action>
+	<!-- Chức năng active Bạn vừa ở đây -->
+	<action name="custom_loadscene">
+        trace('Calling custom_loadscene with scene: ', get(name));
+        copy(previous_scene, scene[get(xml.scene)].name);
+        trace('Transitioning to scene: ', get(name), ', setting previous_scene to: ', get(previous_scene));
+        loadscene(get(linkedscene), null, MERGE, BLEND(1));
+				
+    </action>
+
+    <!-- Action to initialize tooltips -->
+    <action name="init_hotspot_tooltips">
+        trace('Initializing tooltips for scene: ', get(scene[get(xml.scene)].name), ', previous_scene: ', get(previous_scene));
+        for(set(i,0), i LT hotspot.count, inc(i),
+            if(hotspot[get(i)].linkedscene,
+                callwith(hotspot[get(i)], add_all_the_time_tooltip2());
+            );
+        );
+    </action>
+	<plugin name="soundinterface"
+	        url.flash="%VIEWER%/plugins/soundinterface.swf"
+	        url.html5="%VIEWER%/plugins/soundinterface.js"
+	        rootpath=""
+	        volume="0.1"
+	        preload="true"
+	        keep="true"
+	        autopause="true"
+	        />
+	<action name="playBgSound">
+		pausesound(bgSound);
+	</action>
+	<action name="stopBgSound">
+		resumesound(bgSound);
+	</action>
+
+	<!-- HOA BẮC GIÓ -->
+	<layer name="compress" type="container" keep="true" bgcolor="0x333333" bgalpha="0.0" align="topright" width="100" height="100" x="5" y="0"
+		x.mobile="0" >
+			<!-- <layer name="text_b" url="skin/chub.png" align="center" scale="0.45" scale.mobile="0.35" y="0" x.mobile="10" y.mobile="40"/> -->
+			<layer name="bac_hoa_gio" url="skin/bac-hoa-gio_old.png" align="center" scale="0.8" scale.mobile="0.7" y="0" y.mobile="-10" x.mobile="15"/>
+	</layer>
+	<events name="compass_events" keep="true" onviewchange="compass_update_rotate();" />
+	<action name="compass_update_rotate">
+		set(global_heading, 180);
+		set(global_heading2, 0);
+		<!-- xoay kim -->
+		calc(plugin[compass2_pointer].rotate, view.hlookat - global_heading);
+		calc(plugin[bac_hoa_gio].rotate, view.hlookat - global_heading2);
+	</action>
+	<!-- Poly hotspot-->
+	<style name="letter"
+	       capture="false" handcursor="true"
+	       fillcolor="0xffff00" fillalpha="0.0"
+	       bordercolor="0xfbcb00" borderalpha="0.0"
+	       onover="tween(alpha, 0.6, 0.25);"
+	       onout="tween(alpha, 1.0, 0.25);"
+	       ondown.touch="onover(); asyncloop(pressed, onhover(); );"
+	       onup.touch="onout();"
+
+	       />
+	<style name="letter_content"
+	       capture="false" handcursor="true"
+	       fillcolor="0xffff00" fillalpha="0.0"
+	       bordercolor="0x271756" borderalpha="1.0" borderwidth="3"
+	       onover="tween(alpha, 0.6, 0.25);"
+	       onout="tween(alpha, 1.0, 0.25);"
+	       ondown.touch="onover(); asyncloop(pressed, onhover(); );"
+	       onup.touch="onout();"
+
+	       />
+
+	<style name="infospot"
+		renderer="webgl"
+		type="text"
+		css="text-align:center; color:#0050a0; font-family:Montserrat; font-weight:500; font-size:25px;text-shadow: -1px 0 rgb(255 255 255 / 50%), 0 1px rgb(255 255 255 / 50%), 1px 0 rgb(255 255 255 / 50%), 0 -1px rgb(255 255 255 / 50%);"
+		width="400" height="auto"
+		bgroundedge="0"
+		bgalpha="0.0"
+		bgcolor="0x555555"
+		bgborder="0 0xFFFFFF 0"
+		handcursor="false"
+		/>
+
+	<style name="info_pin"
+		renderer="webgl"
+		type="text"
+		css.html5="text-align:center; color:#fff; font-family: Montserrat; font-weight:400; font-size:20px;text-shadow: 0px 2px 5px #0050a0;"
+		width="400" height="auto"
+		bgroundedge="0"
+		alpha="1"
+		bgalpha="0.0"
+		bgcolor="0x555555"
+		bgborder="0 0xFFFFFF 0"
+		handcursor="false"
+		/>
+
+	<style name="infosanh"
+		type="text"
+		css.html5="text-align:center; color:#FFFFFF; font-family:Montserrat; font-weight:300; font-size:13px;"
+		width="auto" height="auto"
+		bgroundedge="10"
+		alpha="1"
+		bgalpha="0.8"
+		bgcolor="0x814a36"
+		bgborder="1 0xFFFFFF 1"
+		padding="8"
+		/>
+
+	<style name="info_note"
+		renderer="webgl"
+		type="text"
+		css="text-align:center; color:#fde74c; font-family:Montserrat; font-weight:500; font-size:24px;text-shadow: -1px 0 #9d9a9a, 0 1px #9d9a9a, 1px 0 #9d9a9a, 0 -1px #9d9a9a;"
+		width="400" height="auto"
+		bgroundedge="0"
+		bgalpha="0.0"
+		bgcolor="0x555555"
+		bgborder="0 0xFFFFFF 0"
+		/>
+
+
+	<textstyle name="STYLE8"
+	           font="Arial" bold="false" fontsize="14"
+	            padding="4"
+	           origin="cursor" edge="bottom" yoffset.no-touch="-10" yoffset.touch="-40"
+	           textcolor="0xFFFFFF"
+	           background="true"
+           		backgroundcolor="0x54e3dc"
+           		backgroundalpha=".4"
+           		border="false"
+           	bordercolor="0x000000"
+           	borderalpha="1.0"
+           	borderwidth="1.0"
+           	roundedge="10"
+	           />
+	<textstyle name="STYLE8_content"
+	           font="Arial" bold="false" fontsize="14"
+	            padding="4"
+	           origin="cursor" edge="bottom" yoffset.no-touch="-10" yoffset.touch="-40"
+	           textcolor="0xFFFFFF"
+	           background="true"
+           		backgroundcolor="0x0050a0"
+           		backgroundalpha=".7"
+           		border="false"
+           	bordercolor="0x000000"
+           	borderalpha="1.0"
+           	borderwidth="1.0"
+           	roundedge="10"
+	           />
+
+	           <style name="text"
+	       type="text"
+	       background="false"
+	       css="color:#FFFFFF;"
+	       enabled="false"
+	       />
+	<!-- END -->
+	<action name="mainload">
+		onout();
+		looktohotspot(%1,90, smooth(400,30,200));
+		zoomto(90);
+		mainloadscene(%1);
+	</action>
+	<style name="text_tongthe"
+		renderer="webgl"
+		type="text"
+		css="background-color:#f0ead8; text-align:center; color:#fff; font-family:UTM Aptima; font-weight:500; font-size:12px;border-radius:20px;padding:5px 10px;"
+		width="auto" height="auto"
+		bgroundedge="0"
+		bgalpha="0.0"
+		bgcolor="0x555555"
+		bgborder="0 0x#8e5926 0"
+		/>
+	
+	<style name="hotspot_ani_black"
+	       url="skin/hotspot_ani_black_64x64x20.png"
+	       crop="0|0|64|64"
+	       frames="20" framewidth="64" frameheight="64" frame="0"
+	       onloaded="hotspot_animate();"
+	       />
+
+	<style name="hotspot_ani_white"
+	       url="skin/hotspot_ani_white_64x64x20.png"
+	       crop="0|0|64|64"
+	       frames="20" framewidth="64" frameheight="64" frame="0"
+	       onloaded="hotspot_animate();"
+	       />
+    <action name="custom_loadscene">
+        trace('Calling custom_loadscene with scene: ', get(name));
+        copy(previous_scene, scene[get(xml.scene)].name);
+        trace('Transitioning to scene: ', get(name), ', setting previous_scene to: ', get(previous_scene));
+        loadscene(get(linkedscene), null, MERGE, BLEND(1));
+				
+    </action>
+	<action name="startup" autorun="onstart">
+	playsound(bgSound, "./skin/nhacnen.mp3", 0);
+	</action>
+
+	<plugin name="soundinterface"
+			url.flash="%VIEWER%/plugins/soundinterface.swf"
+			url.html5="%VIEWER%/plugins/soundinterface.js"
+			rootpath=""
+			volume="0.5"
+			preload="true"
+			keep="true"
+			autopause="true"
+			/>
+
+	<action name="playBgSound">
+	resumesound(bgSound);
+	</action>
+
+	<action name="stopBgSound">
+	pausesound(bgSound);
+	</action>
+<layer name="thumbs_tourvr" type="container" enabled="true" alpha="1" width="320" height="70" align="topcenter" keep="true" x="0" y="0" bgcapture="true" zorder="350" bgroundedge="32"
+       css="display:flex; justify-content:center; align-items:center; gap:20px;"
+       css.mobile="display:flex; justify-content:center; align-items:center; gap:15px;"
+			 width.mobile="250"
+       y.mobile="0">
+	  <!-- Icon Previous -->
+    <layer name="prev_icon" type="image" url="skin/icon_previous_title.png" align="center" edge="center" zorder="50" enabled="true" bg="true" backgroundcolor="0x000000" bgalpha="0.3"
+           width="30" height="30" width.mobile="24" height.mobile="24"
+           css="padding:5px; border-radius:50%; border:1px solid #fff;"
+           css.mobile="padding:3px; border-radius:50%; border:1px solid #fff;"
+           onclick="skin_nextscene_loop(-1);" 
+           handcursor="true" x="-120" y="0" x.mobile="-100"/>
+
+    <!-- Show Name -->
+    <layer name="show_name" type="text" align="center" edge="center" zorder="4" enabled="false" bg="false" 
+           width="200" width.mobile="160"
+					 y.mobile="20"
+           css="font-family:UTM Optima; color:#fff; font-size:18px; text-align:center; background:rgba(0,0,0,0.3); padding:8px 12px; border-radius:15px; border:1px solid #fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"
+           css.mobile="font-family:UTM Optima; color:#fff; font-size:14px; text-align:center; background:rgba(0,0,0,0.3); padding:6px 10px; border-radius:12px; border:1px solid #fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"
+           textshadow="get:skin_settings.design_text_shadow" onautosized="skin_video_updateseekbarwidth();" x="0" y="0" />
+
+   
+    <!-- Icon Next -->
+    <layer name="next_icon" type="image" url="skin/next_title.png" align="center" edge="center" zorder="4" enabled="true" bg="true" backgroundcolor="0x000000" bgalpha="0.3"
+           width="30" height="30" width.mobile="24" height.mobile="24"
+           css="padding:5px; border-radius:50%; border:1px solid #fff;"
+           css.mobile="padding:3px; border-radius:50%; border:1px solid #fff;"
+           onclick="skin_nextscene_loop(+1);" 
+           handcursor="true" x="120" y="0" x.mobile="100"/>
+</layer>
+
+
+
+	
+	<action name="show_polygon_infocard">
+  copy(hs_name, %1);
+
+  copy(hs_title, get(hotspot[get(hs_name)].title));
+  copy(hs_floors, get(hotspot[get(hs_name)].floors));
+  copy(hs_area, get(hotspot[get(hs_name)].area));
+
+  trace('Polygon Info:', get(hs_title), get(hs_floors), get(hs_area));
+
+  removelayer('polygon_infocard');
+  addlayer('polygon_infocard');
+  set(layer[polygon_infocard].type, text);
+
+  set(layer_html, '');  
+  txtadd(layer_html, '<div class="info" style="min-width:200px; pointer-events: none; padding:5px; solid #A97C50; background:#fff; color:#A97C50;font-family:Montserrat; font-size:16px;">');
+  txtadd(layer_html, '<div class="tieude" style="font-size:20px;font-weight:bold;margin-bottom:6px;">');
+  txtadd(layer_html, get(title));
+  txtadd(layer_html, '</div>');
+  txtadd(layer_html, '<div class="sotang" style="font-size:15px;margin-bottom:4px;">Số tầng: ');
+  txtadd(layer_html, get(floors));
+  txtadd(layer_html, '</div>');
+  txtadd(layer_html, '<div class="dientich" style="font-size:15px;">Diện tích xây dựng: ');
+  txtadd(layer_html, get(area));
+  txtadd(layer_html, '</div></div>');
+
+  set(layer[polygon_infocard].html, get(layer_html));
+  set(layer[polygon_infocard].align, 'center');
+  set(layer[polygon_infocard].edge, 'center');
+  set(layer[polygon_infocard].zorder, 9999);
+  set(layer[polygon_infocard].visible, true);
+  set(layer[polygon_infocard].bg, true);
+  set(layer[polygon_infocard].bgalpha, 0.95);
+  set(layer[polygon_infocard].bgcolor, 0xFFFFFF);
+  set(layer[polygon_infocard].roundedge, 8);
+  set(layer[polygon_infocard].capture, false);
+</action>
+
+
+<action name="ondown_pl_hs">
+    trace('ondown_pl_hs', get(name), get(title));
+    // Thêm xử lý khác nếu cần
+</action>
+<action name="hide_polygon_infocard">
+    removelayer('polygon_infocard');
+</action>
+<action name="move_polygon_infocard">
+    if(layer[polygon_infocard],
+        set(layer[polygon_infocard].x, mouse.x + 20);
+        set(layer[polygon_infocard].y, mouse.y - 40);
+    );
+</action>.
+
+<style name="pl_hs_infocard"
+    type="text"
+    css="background:rgba(0,80,160,0.95); color:#fff; font-family:Montserrat; font-size:18px; border-radius:14px; padding:16px 24px; box-shadow:0 4px 24px rgba(0,0,0,0.25);"
+    bgroundedge="10"
+    bgalpha="0.95"
+    bgcolor="0x0050a0"
+    bgborder="1 0xffffff 1"
+    padding="10"
+    width="auto"
+    height="auto"
+/>
+<style name="pl_hs_add_hs"
+    keep="false"
+    enabled2="true"
+    visible2="true"
+    visible="true"
+    alpha="1"
+    alpha2="1"
+    capture="false"
+    handcursor="true"
+    zorder="0"
+    install_onclick="14"
+    fov_EL="90"
+    fillcolor="0xFFFFFF"        
+    fillcolor2="0xFFFFFF"
+    fillalpha="0.0"              
+    fillalpha2="0.7"             
+    borderwidth="1"
+    borderwidth2="2"
+    bordercolor="0x000000"       
+    bordercolor2="0xA97C50"      
+    borderalpha="0.0"            
+    borderalpha2="1.0"         
+    onover="tween(fillalpha,0.7,0.2); tween(borderalpha,1,0.2); tween(bordercolor,0xA97C50,0.2); show_polygon_infocard();"
+    onout="tween(fillalpha,0.0,0.2); tween(borderalpha,0,0.2); tween(bordercolor,0x000000,0.2); hide_polygon_infocard();"
+    onmousemove="move_polygon_infocard();"
+	ondown="ondown_pl_hs();"
+    blendmode="normal"
+    group=""
+/>
+<action name="move_polygon_infocard">
+    if(layer[polygon_infocard],
+        tween(layer[polygon_infocard].x, mouse.x + 20, 0.1);
+        tween(layer[polygon_infocard].y, mouse.y - 40, 0.1);
+    );
+</action>
+	<action name="hide_my_skin">
+    set(layer[skin_layer].visible, false);
+</action>
+<action autorun="onstart">
+    hide_my_skin();
+</action>
+
+	
+	<scene name="scene_flycam_shophouse" title="Tổng thể" onstart="set(previous_scene, scene_flycam_shophouse); trace('Loaded scene: scene_flycam_shophouse, previous_scene set to: ', get(previous_scene)); updateradar(scene_flycam_shophouse, 270, VIEW_TONG);" thumburl="panos/FLYCAM_SHOP_HOUSE.tiles/thumb.jpg" lat="" lng="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="-0.392" vlookat="28.471" fovtype="MFOV" fov="149.536" maxpixelzoom="2.0" fovmin="90" fovmax="170" limitview="auto" />
+
+		<preview url="panos/FLYCAM_SHOP_HOUSE.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/FLYCAM_SHOP_HOUSE.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024" />
+		</image>
+		<include url="mt_time.xml" />
+		
+		<hotspot name="scene_bietthudonlap" style="IconBirdview2" tooltip="scene_bietthudonlap_tooltip"  ath="-73.58" atv="10.29" depth="1000.0" />
+		<hotspot name="scene_bietthusonglap" style="IconBirdview2" tooltip="scene_bietthusonglap_tooltip"  ath="-44.07" atv="14.70" depth="1000.0" />
+		<hotspot name="scene_onsen" style="IconBirdview2" tooltip="scene_onsen_tooltip" ath="-66.00" atv="13.62" depth="1000.0"  />
+		<hotspot name="scene_shophouse" style="IconBirdview2" tooltip="scene_shophouse_tooltip" ath="-69.14" atv="26.85" depth="1000.0" /> 
+		<hotspot name="scene_flycam_onsen" style="IconBirdview" tooltip="scene_flycam_onsen_tooltip" ath="-76.94" atv="-17.27" depth="1000.0" /> 
+
+		<hotspot name="scene_hamnguyenvanlinh" style="IconBirdview" tooltip="scene_hamnguyenvanlinh_tooltip" ath="-90.412" atv="0.489" />
+		<hotspot name="scene_benhviennhabe" style="IconBirdview" tooltip="scene_benhviennhabe_tooltip" ath="-114.681" atv="2.640" />
+		<hotspot name="scene_truongtieuhocphuockien" style="IconBirdview" tooltip="scene_truongtieuhocphuockien_tooltip" ath="-122.719" atv="3.286" />
+		<hotspot name="scene_nguyenhuutho" style="IconBirdview" tooltip="scene_nguyenhuutho_tooltip" ath="-155.89" atv="34.99" />
+		<hotspot name="scene_dinhthienly" style="IconBirdview" tooltip="scene_dinhthienly_tooltip" ath="-29.936" atv="0.92" />
+		<hotspot name="scene_victoryschool" style="IconBirdview" tooltip="scene_victoryschoolnamsg_tooltip" ath="84.818" atv="1.063" />
+		<hotspot name="scene_huynhtanphat" style="IconBirdview" tooltip="scene_huynhtanphat_tooltip" ath="-9.70" atv="0.15" />
+		<hotspot name="scene_phamhuulau" style="IconBirdview" tooltip="scene_phamhuulau_tooltip" ath="67.75" atv="1.39" />
+		<hotspot name="scene_saigonouthmarinaclub" style="IconBirdview" tooltip="scene_saigonouthmarinaclub_tooltip" ath="-45.776" atv="0.820" />
+		<hotspot name="scene_congvien" style="IconBirdview" tooltip="scene_congvien_tooltip" ath="-58.562" atv="1.066" />
+		<hotspot name="scene_levanluong" style="IconBirdview" tooltip="scene_levanluong_tooltip" ath="-164.479" atv="2.476" /> 
+		<hotspot name="scene_sangolf36lo" style="IconBirdview" tooltip="scene_sangolf36lo_tooltip" ath="-65.06" atv="1.00" /> 
+		<hotspot name="scene_truongrmit" style="IconBirdview" tooltip="scene_truongrmit_tooltip" ath="-105.89" atv="0.10" /> 
+		<hotspot name="scene_truongqtnksg" style="IconBirdview" tooltip="scene_truongqtnksg_tooltip" ath="-51.42" atv="0.02" />
+		<hotspot name="scene_truongqtvietuc" style="IconBirdview" tooltip="scene_truongqtvietuc_tooltip" ath="-91.92" atv="-2.33" />
+		<hotspot name="scene_benhvienphapviet" style="IconBirdview" tooltip="scene_benhvienphapviet_tooltip" ath="-62.18" atv="-1.09" />
+		<hotspot name="scene_benhvientamduc" style="IconBirdview" tooltip="scene_benhvientamduc_tooltip" ath="-66.79" atv="-0.23" />
+		<hotspot name="scene_crescentmall" style="IconBirdview" tooltip="scene_crescentmall_tooltip" ath="-40.89" atv="-0.64" />
+		<hotspot name="scene_scvivocity" style="IconBirdview" tooltip="scene_scvivocity_tooltip" ath="-68.70" atv="-0.14" />
+		
+		 <!-- polygonal hotspot -->
+
+		<include url="overlays.xml" />
+	</scene>
+
+	<scene name="scene_flycam_onsen" title="Essensia Sky" onstart="" thumburl="panos/FLYCAM_ONSEN.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/FLYCAM_ONSEN.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/FLYCAM_ONSEN.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024" />
+		</image>
+		<hotspot name="spot1705213507" 
+         style="style_arrow" 
+         onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()"  
+         ath="105.03" 
+         atv="10.38" 
+         depth="1000.0"
+         linkedscene="scene_flycam_shophouse" linkedscene_hoffset="0.0" use3dtransition="true"/>
+	</scene>  
+
+	<scene name="scene_essensia_osen_360_pin02" title="Lối vào Onsen Clubhouse" onstart="set(previous_scene, scene_essensia_osen_360_pin02); trace('Loaded scene: scene_essensia_osen_360_pin02, previous_scene set to: ', get(previous_scene)); updateradar(scene_essensia_osen_360_pin02, 280, TANG1_OH);" thumburl="panos/ESSENSIA_OSEN__360_Pin02.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="5.893" vlookat="-7.463" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/ESSENSIA_OSEN__360_Pin02.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/ESSENSIA_OSEN__360_Pin02.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+		<hotspot name="spot1705213501" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-5.77" atv="21.28" depth="1000.0" linkedscene="scene_essensia_osen_360_pin03" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+
+	<scene name="scene_essensia_osen_360_pin03" title="Lối dạo bộ" onstart="updateradar(scene_essensia_osen_360_pin03, 180, TANG1_OH);" thumburl="panos/ESSENSIA_OSEN_360_Pin03.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="0.995" vlookat="-4.976" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/ESSENSIA_OSEN_360_Pin03.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/ESSENSIA_OSEN_360_Pin03.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+				<hotspot name="spot1705217923" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="179.912" atv="23.451" depth="1000.0" linkedscene="scene_essensia_osen_360_pin02" linkedscene_hoffset="0.0" use3dtransition="true" />
+				<hotspot name="spot1705218997" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-2.094" atv="24.195" depth="1000.0" linkedscene="scene_essensia_osen_360_pin01" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+	<scene name="scene_essensia_osen_360_pin01" title="Lối dạo bộ" onstart="updateradar(scene_essensia_osen_360_pin01, 90, TANG1_OH);" thumburl="panos/ESSENSIA_OSEN__360_Pin01.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/ESSENSIA_OSEN__360_Pin01.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/ESSENSIA_OSEN__360_Pin01.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+
+		<hotspot name="spot1710364355" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="89.058" atv="40.975" depth="1000.0" linkedscene="scene_essensia_osen_360_pin07" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1710404403" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-91.658" atv="40.956" depth="1000.0" linkedscene="scene_essensia_osen_360_pin03" linkedscene_hoffset="0.0" use3dtransition="true" />
+
+	</scene>
+
+	<scene name="scene_essensia_osen_360_pin04" title="Bể Onsen Iwa-Buro" onstart="updateradar(scene_essensia_osen_360_pin04, 180, TANG1_OH);" thumburl="panos/ESSENSIA_OSEN_360_Pin04.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="-89.890" vlookat="2.728" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/ESSENSIA_OSEN_360_Pin04.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/ESSENSIA_OSEN_360_Pin04.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+     <hotspot name="spot1705214321" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-54.86" atv="20.42" depth="1000.0" linkedscene="scene_essensia_osen_360_pin05" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705217155" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-112.92" atv="10.12" depth="1000.0" linkedscene="scene_essensia_osen_360_pin02" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+
+	<scene name="scene_essensia_osen_360_pin05" title="Bể Onsen Iwa-Buro" onstart="updateradar(scene_essensia_osen_360_pin05, 180, TANG1_OH);" thumburl="panos/ESSENSIA_OSEN_360_Pin05.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="60.055" vlookat="12.236" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/ESSENSIA_OSEN_360_Pin05.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/ESSENSIA_OSEN_360_Pin05.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+		<hotspot name="spot1705214451" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="121.51" atv="26.21" depth="1000.0" linkedscene="scene_essensia_osen_360_pin04" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705214622" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-42.88" atv="10.59" depth="1000.0" linkedscene="scene_essensia_osen_360_pin08" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+
+	<scene name="scene_essensia_osen_360_pin06" title="Công viên Yamaki" onstart="updateradar(scene_essensia_osen_360_pin06, 360, TANG1_OH);" thumburl="panos/ESSENSIA_OSEN_360_Pin06.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="8.458" vlookat="4.312" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/ESSENSIA_OSEN_360_Pin06.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/ESSENSIA_OSEN_360_Pin06.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+		<hotspot name="spot1705214962" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-52.75" atv="15.88" depth="1000.0" linkedscene="scene_essensia_osen_360_pin07" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705215663" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="59.68" atv="15.18" depth="1000.0" linkedscene="scene_essensia_osen_360_pin08" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+
+	<scene name="scene_essensia_osen_360_pin07" title="Khu Onsen ngoài trời" onstart="updateradar(scene_essensia_osen_360_pin07, 300, TANG1_OH);" thumburl="panos/ESSENSIA_OSEN_360_Pin07.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="45.278" vlookat="10.447" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/ESSENSIA_OSEN_360_Pin07.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/ESSENSIA_OSEN_360_Pin07.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+		<hotspot name="spot1705219423" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-158.00" atv="13.97" depth="1000.0" linkedscene="scene_essensia_osen_360_pin01" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1706780848" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="53.56" atv="14.00" depth="1000.0" linkedscene="scene_essensia_osen_360_pin06" linkedscene_hoffset="0.0" use3dtransition="true" />
+
+	</scene>
+
+	<scene name="scene_essensia_osen_360_pin08" title="Nhà vọng cảnh" onstart="updateradar(scene_essensia_osen_360_pin08, 300, TANG1_OH);" thumburl="panos/ESSENSIA_OSEN_360_Pin08.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="33.990" vlookat="4.643" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/ESSENSIA_OSEN_360_Pin08.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/ESSENSIA_OSEN_360_Pin08.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+		<hotspot name="spot1705215893" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-25.55" atv="16.65" depth="1000.0" linkedscene="scene_essensia_osen_360_pin06" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705215892" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="48.65" atv="11.48" depth="1000.0" linkedscene="scene_essensia_osen_360_pin05" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+	          
+	<!-- ===================================================== SONG LAP ============================================== -->
+	<scene name="scene_flycam_bt_sl" title="FLYCAM BT SL" onstart="set(previous_scene, scene_flycam_bt_sl); trace('Loaded scene: scene_flycam_bt_sl, previous_scene set to: ', get(previous_scene)); updateradar(scene_flycam_bt_sl, 120, TANG1_SL);" thumburl="panos/FLYCAM_BT_SL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/FLYCAM_BT_SL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/FLYCAM_BT_SL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,512" />
+		</image>
+
+	</scene>
+<scene name="scene_pin1_sl" title="Lối vào biệt thự song lập" onstart="set(previous_scene, scene_pin1_sl);updateradar(scene_pin1_sl, 120, TANG1_SL);" thumburl="panos/pin1_SL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />	
+
+		<view hlookat="12.261" vlookat="5.967" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin1_SL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin1_SL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+	<hotspot name="spot1705198606" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="55.654" atv="22.277" depth="1000.0" linkedscene="scene_pin_2_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+	<scene name="scene_pin_2_sl" title="Phòng khách" onstart="updateradar(scene_pin_2_sl, 200, TANG1_SL);" thumburl="panos/pin_2_SL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="30.626" vlookat="11.578" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin_2_SL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin_2_SL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+	<hotspot name="spot1705198995" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-175.373" atv="55.257" depth="1000.0" linkedscene="scene_pin1_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705199161" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="12.342" atv="22.017" depth="1000.0" linkedscene="scene_pin_3_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	<hotspot name="spot1705199164" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-30.38" atv="-7.30" depth="1000.0" linkedscene="scene_pin_3_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+	<scene name="scene_pin_3_sl" title="Khu vực bàn ăn" onstart="updateradar(scene_pin_3_sl, 200, TANG1_SL);" thumburl="panos/pin_3_SL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="-51.393" vlookat="0.837" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin_3_SL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin_3_SL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+	<hotspot name="spot1705199286" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-130.835" atv="19.922"  depth="1000.0" linkedscene="scene_pin_2_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705199495" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-13.195" atv="10.109" depth="1000.0" linkedscene="scene_pin_4_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705200045" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-82.372" atv="14.402" depth="1000.0" linkedscene="scene_pin_5_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+	<scene name="scene_pin_4_sl" title="Khu vực bếp" onstart="updateradar(scene_pin_4_sl, 200, TANG1_SL);" thumburl="panos/pin_4_SL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.383" vlookat="5.120" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin_4_SL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin_4_SL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+		<hotspot name="spot1705199745" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-179.002" atv="18.519"  depth="1000.0" linkedscene="scene_pin_3_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+	<scene name="scene_pin_5_sl" title="Lối lên tầng 2" onstart="updateradar(scene_pin_5_sl, 200, TANG2_SL);" thumburl="panos/pin_5_SL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="-52.196" vlookat="6.410" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin_5_SL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin_5_SL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+    <hotspot name="spot1705200347" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="4.30" atv="12.77" depth="1000.0" linkedscene="scene_pin_6_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705200416" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="179.62" atv="18.78" depth="1000.0" linkedscene="scene_pin_7_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705201007" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-11.322" atv="31.098" depth="1000.0" linkedscene="scene_pin_3_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705201192" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-97.29" atv="-8.59" depth="1000.0" linkedscene="scene_pin_9_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+
+	<scene name="scene_pin_6_sl" title="Phòng ngủ master" onstart="updateradar(scene_pin_6_sl, 200, TANG2_SL);" thumburl="panos/pin_6_SL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="91.501" vlookat="3.192" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin_6_SL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin_6_SL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+<hotspot name="spot1705200713" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="179.479" atv="39.27" depth="1000.0" linkedscene="scene_pin_5_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+
+	</scene>
+	<scene name="scene_pin_7_sl" title="Lối vào phòng ngủ master" onstart="updateradar(scene_pin_7_sl, 200, TANG2_SL);" thumburl="panos/pin_7_SL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="-99.974" vlookat="-2.499" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin_7_SL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin_7_SL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>	
+			<hotspot name="spot1705200579" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="2.403" atv="55.355" depth="1000.0" linkedscene="scene_pin_5_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+			<hotspot name="spot1705200578" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="164.08" atv="15.67" depth="1000.0" linkedscene="scene_pin_8_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+	<scene name="scene_pin_8_sl" title="Ban công tầng 2" onstart="updateradar(scene_pin_8_sl, 200, TANG2_SL);" thumburl="panos/pin_8_SL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="-31.000" vlookat="-1.658" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin_8_SL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin_8_SL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+		<hotspot name="spot1705200578" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-28.19" atv="19.02" depth="1000.0" linkedscene="scene_pin_7_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+	<scene name="scene_pin_9_sl" title="Lối lên tầng 3" onstart="updateradar(scene_pin_9_sl, 200, TANG3_SL);" thumburl="panos/pin_9_SL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="-189.133" vlookat="5.009" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin_9_SL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin_9_SL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+   <hotspot name="spot1705201424" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-34.816" atv="37.765" depth="1000.0" linkedscene="scene_pin_5_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705201756" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="166.55" atv="25.83" depth="1000.0" linkedscene="scene_pin_10_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705202092" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-6.88" atv="29.00" depth="1000.0" linkedscene="scene_pin_12_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705203047" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-156.30" atv="22.85" depth="1000.0" linkedscene="scene_pin_11_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+	<scene name="scene_pin_10_sl" title="Phòng làm việc" onstart="updateradar(scene_pin_10_sl, 160, TANG3_SL);" thumburl="panos/pin_10_SL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="-99.289" vlookat="2.067" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin_10_SL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin_10_SL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+		<hotspot name="spot1705202008" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-30.823" atv="36.453" depth="1000.0" linkedscene="scene_pin_9_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+	<scene name="scene_pin_11_sl" title="Phòng thư giãn" onstart="updateradar(scene_pin_11_sl, 200, TANG3_SL);" thumburl="panos/pin_11_SL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="152.880" vlookat="5.481" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin_11_SL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin_11_SL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+  <hotspot name="spot1705203326" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="19.191" atv="41.856" depth="1000.0" linkedscene="scene_pin_9_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+	<scene name="scene_pin_12_sl" title="Phòng ngủ tầng 3" onstart="updateradar(scene_pin_12_sl, 200, TANG3_SL);" thumburl="panos/pin_12_SL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="67.490" vlookat="8.097" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin_12_SL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin_12_SL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+		<hotspot name="spot1705202285" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="179.615" atv="36.946" depth="1000.0" linkedscene="scene_pin_9_sl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+
+	<scene name="scene_pin1_sh" title="Lối vào shophouse" onstart="set(previous_scene, scene_pin1_sh); trace('Loaded scene: scene_pin1_sh, previous_scene set to: ', get(previous_scene));updateradar(scene_pin1_sh, 0, TANG1_SH);" thumburl="panos/pin1_SH.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="1.493" vlookat="3.148" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin1_SH.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin1_SH.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+<hotspot name="spot1705210783" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="1.036" atv="43.235" depth="1000.0" linkedscene="scene_pin2_sh" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+
+	
+
+	<scene name="scene_pin_1_btdl" title="Biệt thự đơn lập" onstart="set(previous_scene, scene_pin_1_btdl); trace('Loaded scene: scene_pin_1, previous_scene set to: ', get(previous_scene)); updateradar(scene_pin_1_btdl, 360, TANG1_DL);" thumburl="panos/PIN_1_BTDL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">	
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="5.823" vlookat="-5.421" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/PIN_1_BTDL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/PIN_1_BTDL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024" />
+		</image>
+		<!-- <hotspot name="spot1705174404" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="5.88" atv="19.19" depth="1000.0" linkedscene="scene_pin_2_dl" linkedscene_hoffset="0.0" use3dtransition="true" /> -->
+	</scene>
+
+	<!-- <scene name="scene_pin_2_dl" title="PIN 2_DL" onstart="updateradar(scene_pin_2_dl, 120 ,TANG1_DL);show_pins_for_floor(1);" thumburl="panos/PIN_2_DL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/PIN_2_DL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/PIN_2_DL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024" />
+		</image>
+	<hotspot name="spot1705174595" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="80.886" atv="25.533" depth="1000.0" linkedscene="scene_pin_1_btdl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705175027" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="2.444" atv="30.498" depth="1000.0" linkedscene="scene_pin_3_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705175540" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-59.347" atv="31.696" depth="1000.0" linkedscene="scene_pin_4_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+
+	<scene name="scene_pin_3_dl" title="PIN 3_DL" onstart="updateradar(scene_pin_3_dl, 120, TANG1_DL);show_pins_for_floor(1);" thumburl="panos/PIN_3_DL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/PIN_3_DL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/PIN_3_DL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024" />
+		</image>
+		<hotspot name="spot1705175215" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-173.221" atv="43.203" depth="1000.0" linkedscene="scene_pin_2_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+
+	</scene> -->
+	<scene name="scene_pin2_sh" title="Khu vực chỗ ngồi" onstart="updateradar(scene_pin2_sh, 200, TANG1_SH);" thumburl="panos/pin2_SH.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="36.306" vlookat="6.966" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin2_SH.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin2_SH.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+    <hotspot name="spot1705210966" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="85.568" atv="36.713" depth="1000.0" linkedscene="scene_pin3_sh" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705211217" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-80.900" atv="39.131" depth="1000.0" linkedscene="scene_pin1_sh" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705211219" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-179.639" atv="61.767" depth="1000.0" linkedscene="scene_pin4_sh" linkedscene_hoffset="0.0" use3dtransition="true"/>
+	</scene>
+
+	<scene name="scene_pin3_sh" title="Quầy pha chế và tủ bánh" onstart="updateradar(scene_pin3_sh, 270, TANG1_SH);" thumburl="panos/pin3_SH.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="-47.604" vlookat="23.374" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin3_SH.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin3_SH.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+		<hotspot name="spot1705211112" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-89.838" atv="61.0" depth="1000.0" linkedscene="scene_pin2_sh" linkedscene_hoffset="0.0" use3dtransition="true" />	
+	</scene>
+
+	<scene name="scene_pin4_SH" title="Khu vực bếp" onstart="updateradar(scene_pin4_sh, 270, TANG2_SH);" thumburl="panos/pin4_SH.tiles/thumb.jpg" lat="" lng="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="0.000" vlookat="0.000" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin4_SH.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin4_SH.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+
+		<hotspot name="spot1705211220" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="69.824" atv="24.339" depth="1000.0" linkedscene="scene_pin7_sh"  linkedscene_hoffset="0.0" use3dtransition="true"  />
+		<hotspot name="spot1705211112" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-115.936" atv="37.062" depth="1000.0" linkedscene="scene_pin9_sh"  linkedscene_hoffset="0.0" use3dtransition="true"  />
+		<hotspot name="spot1705211218" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-57.751" atv="23.046" depth="1000.0" linkedscene="scene_pin5_sh"  linkedscene_hoffset="0.0" use3dtransition="true"  />
+		<hotspot name="spot1705211217" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-102.195" atv="21.635" depth="1000.0" linkedscene="scene_pin6_sh" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705211219" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="97.438" atv="25.086" depth="1000.0" linkedscene="scene_pin8_sh" linkedscene_hoffset="0.0" use3dtransition="true"/>
+<hotspot name="spot1705211221" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="107.438" atv="40.086" depth="1000.0" linkedscene="scene_pin2_sh" linkedscene_hoffset="0.0" use3dtransition="true"/>
+	</scene>
+
+	<scene name="scene_pin5_SH" title="Khu vực bếp và bàn ăn" onstart="updateradar(scene_pin5_SH, 120, TANG2_SH);" thumburl="panos/pin5_SH.tiles/thumb.jpg" lat="" lng="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.940" vlookat="11.215" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin5_SH.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin5_SH.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+		<hotspot name="spot1705211112" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-20.869" atv="31.892" depth="1000.0" linkedscene="scene_pin4_sh" linkedscene_hoffset="0.0" use3dtransition="true"  />
+		<hotspot name="spot1705211217" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="21.068" atv="18.754" depth="1000.0" linkedscene="scene_pin6_sh" linkedscene_hoffset="0.0" use3dtransition="true"  />
+
+	</scene>
+
+	<scene name="scene_pin6_SH" title="Phòng khách" onstart="updateradar(scene_pin6_SH, 270, TANG2_SH);" thumburl="panos/pin6_SH.tiles/thumb.jpg" lat="" lng="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="-329.719" vlookat="-2.967" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin6_SH.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin6_SH.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+		<hotspot name="spot1705211112" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="21.877" atv="14.981" depth="1000.0" linkedscene="scene_pin5_sh" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705211217" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="55.561" atv="17.379" depth="1000.0" linkedscene="scene_pin4_sh" linkedscene_hoffset="0.0" use3dtransition="true" />
+
+	</scene>
+
+	<scene name="scene_pin7_SH" title="Phòng ngủ tầng 2" onstart="updateradar(scene_pin7_SH, 120, TANG2_SH);" thumburl="panos/pin7_SH.tiles/thumb.jpg" lat="" lng="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="-2.158" vlookat="7.120" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin7_SH.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin7_SH.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+		<hotspot name="spot1705211112" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-97.229" atv="24.446" depth="1000.0" linkedscene="scene_pin4_sh" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705211217" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-112.610" atv="36.086" depth="1000.0" linkedscene="scene_pin8_sh" linkedscene_hoffset="0.0" use3dtransition="true"  />
+
+	</scene>
+
+	<scene name="scene_pin8_SH" title="Khu vực phòng giặt" onstart="updateradar(scene_pin8_SH, 120, TANG2_SH);" thumburl="panos/pin8_SH.tiles/thumb.jpg" lat="" lng="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="38.976" vlookat="-1.825" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin8_SH.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin8_SH.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+		<hotspot name="spot1705211112" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-117.412" atv="32.446" depth="1000.0" linkedscene="scene_pin7_sh" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705211217" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-153.076" atv="35.821" depth="1000.0" linkedscene="scene_pin4_sh" linkedscene_hoffset="0.0" use3dtransition="true" />
+
+	</scene>
+
+	<scene name="scene_pin9_SH" title="Lối lên tầng 3" onstart="updateradar(scene_pin9_SH, 120, TANG3_SH);" thumburl="panos/pin9_SH.tiles/thumb.jpg" lat="" lng="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="-380.699" vlookat="7.371" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin9_SH.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin9_SH.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+		<hotspot name="spot1705211217" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-81.619" atv="35.226" depth="1000.0" linkedscene="scene_pin12_sh" linkedscene_hoffset="0.0" use3dtransition="true"  />
+		<hotspot name="spot1705211112" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-43.589" atv="49.198" depth="1000.0" linkedscene="scene_pin4_sh" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705211216" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="115.108" atv="49.561" depth="1000.0" linkedscene="scene_pin10_sh" linkedscene_hoffset="0.0" use3dtransition="true"/>
+
+	</scene>
+
+	<scene name="scene_pin10_SH" title="Phòng làm việc" onstart="updateradar(scene_pin10_SH, 120, TANG3_SH);" thumburl="panos/pin10_SH.tiles/thumb.jpg" lat="" lng="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="23.283" vlookat="24.469" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin10_SH.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin10_SH.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+		<hotspot name="spot1705211112" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="155.171" atv="30.305" depth="1000.0" linkedscene="scene_pin11_sh" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705211217" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="79.342" atv="37.437" depth="1000.0" linkedscene="scene_pin9_sh" linkedscene_hoffset="0.0" use3dtransition="true" />
+
+	</scene>
+
+	<scene name="scene_pin11_SH" title="Phòng ngủ master" onstart="updateradar(scene_pin11_SH, 120, TANG3_SH);" thumburl="panos/pin11_SH.tiles/thumb.jpg" lat="" lng="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="17.364" vlookat="19.130" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin11_SH.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin11_SH.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+		<hotspot name="spot1705211112" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="67.601" atv="26.052" depth="1000.0" linkedscene="scene_pin10_sh" linkedscene_hoffset="0.0" use3dtransition="true" />
+
+	</scene>
+
+	<scene name="scene_pin12_SH" title="Phòng ngủ phụ" onstart="updateradar(scene_pin12_SH, 120, TANG3_SH);" thumburl="panos/pin12_SH.tiles/thumb.jpg" lat="" lng="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="-1.705" vlookat="17.284" fovtype="MFOV" fov="140.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/pin12_SH.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/pin12_SH.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,2048" />
+		</image>
+	
+		<hotspot name="spot1705211112" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="178.881" atv="40.573" depth="1000.0" linkedscene="scene_pin9_sh" linkedscene_hoffset="0.0" use3dtransition="true"  />
+
+	</scene>
+
+	<!-- <scene name="scene_pin_4_dl" title="PIN 4_DL" onstart="updateradar(scene_pin_4_dl, 120, TANG2_DL);" thumburl="panos/PIN_4_DL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/PIN_4_DL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/PIN_4_DL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024" />
+		</image>
+  <hotspot name="spot1705175812" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-24.383" atv="44.56" depth="1000.0" linkedscene="scene_pin_5_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705176207" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="30.011" atv="38.199" depth="1000.0" linkedscene="scene_pin_6_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705179136" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="176.367" atv="39.501" depth="1000.0" linkedscene="scene_pin_8_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705181344" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-87.675" atv="29.893" depth="1000.0" linkedscene="scene_pin_9_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705183784" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-158.976" atv="44.246" depth="1000.0" linkedscene="scene_pin_2_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+
+
+
+	<scene name="scene_pin_5_dl" title="PIN 5_DL" onstart="updateradar(scene_pin_4_dl, 120, TANG2_DL);" thumburl="panos/PIN_5_DL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/PIN_5_DL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/PIN_5_DL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024" />
+		</image>
+
+	</scene>
+
+	
+
+	<scene name="scene_pin_6_dl" title="PIN 6_DL" onstart="updateradar(scene_pin_4_dl, 120, TANG2_DL);" thumburl="panos/PIN_6_DL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/PIN_6_DL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/PIN_6_DL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024" />
+		</image>
+  <hotspot name="spot1705176414" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-84.37" atv="36.189" depth="1000.0" linkedscene="scene_pin_4_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705176783" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-169.0" atv="69.688" depth="1000.0" linkedscene="scene_pin_7_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+
+
+
+	<scene name="scene_pin_7_dl" title="PIN 7_DL" onstart="updateradar(scene_pin_7_dl, 120, TANG2_DL);" thumburl="panos/PIN_7_DL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/PIN_7_DL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/PIN_7_DL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024" />
+		</image>
+	<hotspot name="spot1705178815" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="6.247" atv="53.463" depth="1000.0" linkedscene="scene_pin_6_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+
+	
+
+	<scene name="scene_pin_8_dl" title="PIN 8_DL" onstart="updateradar(scene_pin_8_dl, 120, TANG2_DL);" thumburl="panos/PIN_8_DL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/PIN_8_DL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/PIN_8_DL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024" />
+		</image>
+  <hotspot name="spot1705179315" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="6.656" atv="29.704" depth="1000.0" linkedscene="scene_pin_4_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+
+
+	<scene name="scene_pin_9_dl" title="PIN 9_DL" onstart="updateradar(scene_pin_9_dl, 120, TANG3_DL);" thumburl="panos/PIN_9_DL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/PIN_9_DL.tiles/preview.jpg" />	
+
+		<image>
+			<cube url="panos/PIN_9_DL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024" />
+		</image>
+<hotspot name="spot1705181708" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-24.06" atv="47.943" depth="1000.0" linkedscene="scene_pin_10_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705182284" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="111.612" atv="50.571" depth="1000.0" linkedscene="scene_pin_11_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705182534" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="178.875" atv="34.639" depth="1000.0" linkedscene="scene_pin_12_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+		<hotspot name="spot1705183145" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-155.766" atv="50.425" depth="1000.0" linkedscene="scene_pin_4_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+
+	<scene name="scene_pin_10_dl" title="PIN 10_DL" onstart="updateradar(scene_pin_10_dl, 120, TANG3_DL);" thumburl="panos/PIN_10_DL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/PIN_10_DL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/PIN_10_DL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024" />
+		</image>
+<hotspot name="spot1705182058" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="121.179" atv="44.592" depth="1000.0" linkedscene="scene_pin_9_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+
+	</scene>
+
+	
+
+	<scene name="scene_pin_11_dl" title="PIN 11_DL" onstart="updateradar(scene_pin_11_dl, 120, TANG3_DL);" thumburl="panos/PIN_11_DL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/PIN_11_DL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/PIN_11_DL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024" />
+		</image>
+<hotspot name="spot1705182431" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="-26.977" atv="27.058" depth="1000.0" linkedscene="scene_pin_9_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+	</scene>
+	
+	<scene name="scene_pin_12_dl" title="PIN 12_DL" onstart="updateradar(scene_pin_12_dl, 120, TANG3_DL);" thumburl="panos/PIN_12_DL.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/PIN_12_DL.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/PIN_12_DL.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024" />
+		</image>
+	<hotspot name="spot1705182631" style="style_arrow" onloaded="do_crop_animation(128,128, 60);add_all_the_time_tooltip2()" ath="4.25" atv="29.465" depth="1000.0" linkedscene="scene_pin_9_dl" linkedscene_hoffset="0.0" use3dtransition="true" />
+
+	</scene> -->
+
+	
+
+</krpano>

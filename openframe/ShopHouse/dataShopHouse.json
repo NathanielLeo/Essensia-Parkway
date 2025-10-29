@@ -1,0 +1,173 @@
+{
+  "ground_floor": {
+    "title": "TẦNG 1",
+    "subtitle": "SHOP HOUSE",
+    "tongDienTich": "94.50M²",
+    "image": "../images/bocmai/SHOPHOUSE TẦNG 1_4K.png",
+    "paths": [
+      {
+        "id": "ground_floor",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1600,
+          "y": 713
+        }
+      },
+      {
+        "id": "ground_floor",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1817,
+          "y": 741
+        }
+      },
+      {
+        "id": "ground_floor",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1926,
+          "y": 731
+        }
+      }
+    ],
+    "link360": "https://example.com/vr360/bietthudonlap"
+  },
+  "floor1": {
+    "title": "TẦNG 2",
+    "subtitle": "SHOP HOUSE",
+    "tongDienTich": "94.50M²",
+    "image": "../images/bocmai/SHOPHOUSE TẦNG 2_4K.png",
+    "paths": [
+      {
+        "id": "floor1",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1803,
+          "y": 725
+        }
+      },
+      {
+        "id": "floor1",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1750,
+          "y": 674
+        }
+      },
+      {
+        "id": "floor1",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1704,
+          "y": 761
+        }
+      },
+      {
+        "id": "floor1",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1923,
+          "y": 699
+        }
+      },
+      {
+        "id": "floor1",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1884,
+          "y": 778
+        }
+      }
+    ],
+    "link360": "#"
+  },
+  "floor2": {
+    "title": "TẦNG 3",
+    "subtitle": "SHOP HOUSE",
+    "tongDienTich": "94.50M²",
+    "image": "../images/bocmai/SHOPHOUSE TẦNG 3_4K.png",
+    "paths": [
+      {
+        "id": "floor2",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1814,
+          "y": 727
+        }
+      },
+      {
+        "id": "floor2",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1773,
+          "y": 664
+        }
+      },
+      {
+        "id": "floor2",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1689,
+          "y": 704
+        }
+      },
+      {
+        "id": "floor2",
+        "d": "M100 100L200 100L200 200L100 200Z",
+        "title": "Phòng 01",
+        "dtTimTuong": "50 m²",
+        "dtThongThuy": "45 m²",
+        "dtSanVuon": "0 m²",
+        "point": {
+          "x": 1898,
+          "y": 691
+        }
+      }
+    ],
+    "link360": "https://example.com/vr360/nhaphothuongmai"
+  }
+}

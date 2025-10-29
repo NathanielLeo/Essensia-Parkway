@@ -1,0 +1,1281 @@
+<krpano>
+	 <!--  hotspot -->
+<style name="songlapModal"
+    keep="false"
+    enabled="true"
+    visible="true"
+    alpha="1.0"
+    capture="false"
+    handcursor="true"
+    zorder="0"
+    fillcolor="0xFFFFFF"
+    fillalpha="0.0"
+    borderwidth="0.0"
+    bordercolor="0xA97C50"
+    borderalpha="0.0"
+    onover="tween(fillalpha,0.7,0.2); tween(borderalpha,1,0.2); tween(bordercolor,0xA97C50,0.2); show_polygon_infocard();"
+    onout="tween(fillalpha,0.0,0.2); tween(borderalpha,0,0.2); tween(bordercolor,0x000000,0.2); hide_polygon_infocard();"
+    blendmode="normal"
+    onclick="js(krpanoShowModal('donLapModal'));" scene_EL="scene_pin_flycam_bt_sl"
+/>
+<style name="onsenModal"
+    keep="false"
+    enabled="true"
+    visible="true"
+    alpha="1.0"
+    capture="false"
+    handcursor="true"
+    zorder="0"
+    fillcolor="0xFFFFFF"
+    fillalpha="0.0"
+    borderwidth="0.0"
+    bordercolor="0xA97C50"
+    borderalpha="0.0"
+    onover="tween(fillalpha,0.7,0.2); tween(borderalpha,1,0.2); tween(bordercolor,0xA97C50,0.2); show_polygon_infocard();"
+    onout="tween(fillalpha,0.0,0.2); tween(borderalpha,0,0.2); tween(bordercolor,0x000000,0.2); hide_polygon_infocard();"
+    blendmode="normal"
+    onclick="js(krpanoShowModal('onsenModal'));" scene_EL="scene_pin_flycam_bt_sl"
+/>
+<style name="shopHouseModal"
+    keep="false"
+    enabled="true"
+    visible="true"
+    alpha="1.0"
+    capture="false"
+    handcursor="true"
+    zorder="0"
+    fillcolor="0xFFFFFF"
+    fillalpha="0.0"
+    borderwidth="0.0"
+    bordercolor="0xA97C50"
+    borderalpha="0.0"
+    onout="tween(fillalpha,0.0,0.2); tween(borderalpha,0,0.2); tween(bordercolor,0x000000,0.2); hide_polygon_infocard();"
+    blendmode="normal"
+	onover="tween(fillalpha,0.7,0.2); tween(borderalpha,1,0.2); tween(bordercolor,0xA97C50,0.2); show_polygon_infocard();"
+	
+    onclick="js(krpanoShowModal('shopHouseModal'));" scene_EL="scene_pin_flycam_bt_sl"
+/>
+
+<!-- SONG LAP -->
+
+<hotspot name="SL_25" style="songlapModal"
+          title="SL-C4" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="-57.256" atv="10.578" />
+          <point ath="-55.83" atv="11.1" />
+          <point ath="-58.294" atv="12.662" />
+          <point ath="-58.87" atv="17.052" />
+          <point ath="-60.536" atv="16.336" />
+          <point ath="-59.864" atv="12.528" />
+ </hotspot>
+
+ <hotspot name="SL_19" style="songlapModal"
+          title="SL-C8" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="-47.942" atv="13.054" />
+          <point ath="-45.602" atv="13.679" />
+          <point ath="-47.965" atv="15.509" />
+          <point ath="-48.232" atv="16.257" />
+          <point ath="-48.854" atv="16.921" />
+          <point ath="-49.047" atv="21.512" />
+          <point ath="-51.413" atv="20.579" />
+          <point ath="-50.812" atv="15.135" />
+ </hotspot>
+
+ <hotspot name="SL_10" style="songlapModal"
+         title="SL-C15" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="-19.765" atv="18.065" />
+          <point ath="-15.773" atv="18.402" />
+          <point ath="-15.202" atv="18.713" />
+          <point ath="-14.593" atv="19.018" />
+          <point ath="-14.574" atv="20.045" />
+          <point ath="-14.42" atv="20.303" />
+          <point ath="-14.471" atv="24.584" />
+          <point ath="-14.923" atv="24.938" />
+          <point ath="-15.067" atv="25.605" />
+          <point ath="-14.836" atv="25.824" />
+          <point ath="-14.561" atv="26.173" />
+          <point ath="-17.138" atv="29.939" />
+          <point ath="-22.126" atv="29.367" />
+          <point ath="-21.526" atv="22.259" />
+          <point ath="-21.359" atv="21.127" />
+ </hotspot>
+
+ <hotspot name="SL_1" style="songlapModal"
+          title="SL-C22" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="22.363" atv="18.277" />
+          <point ath="23.722" atv="17.64" />
+          <point ath="27.548" atv="17.108" />
+          <point ath="29.866" atv="20.035" />
+          <point ath="30.331" atv="21.207" />
+          <point ath="30.68" atv="27.363" />
+          <point ath="25.807" atv="28.51" />
+          <point ath="23.825" atv="27.142" />
+          <point ath="23.88" atv="26.461" />
+          <point ath="23.612" atv="25.604" />
+          <point ath="23.732" atv="24.762" />
+          <point ath="23.988" atv="24.384" />
+          <point ath="23.585" atv="23.782" />
+          <point ath="23.397" atv="23.401" />
+          <point ath="23.484" atv="22.323" />
+          <point ath="22.994" atv="21.414" />
+          <point ath="22.464" atv="20.637" />
+          <point ath="22.071" atv="19.887" />
+ </hotspot>
+
+ <hotspot name="SL_3" style="songlapModal"
+          title="SL-C23" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="31.073" atv="16.54" />
+          <point ath="27.83" atv="17.123" />
+          <point ath="30.086" atv="20.243" />
+          <point ath="30.377" atv="21.187" />
+          <point ath="30.479" atv="22.46" />
+          <point ath="30.723" atv="27.402" />
+          <point ath="34.066" atv="26.456" />
+          <point ath="33.893" atv="24.991" />
+          <point ath="34.417" atv="24.852" />
+          <point ath="34.269" atv="24.421" />
+          <point ath="34.86" atv="24.186" />
+          <point ath="34.838" atv="23.772" />
+          <point ath="33.935" atv="23.235" />
+          <point ath="33.924" atv="22.958" />
+          <point ath="34.22" atv="22.899" />
+          <point ath="34.28" atv="22.597" />
+          <point ath="34.797" atv="22.066" />
+          <point ath="34.244" atv="21.375" />
+          <point ath="33.728" atv="21.418" />
+          <point ath="33.848" atv="20.814" />
+          <point ath="34.261" atv="20.729" />
+          <point ath="34.073" atv="20.39" />
+          <point ath="33.823" atv="20.261" />
+          <point ath="33.791" atv="19.571" />
+          <point ath="33.34" atv="19.264" />
+ </hotspot>
+
+ <hotspot name="SL_2" style="songlapModal"
+          title="SL-C21" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="16.734" atv="18.238" />
+          <point ath="21.093" atv="17.941" />
+          <point ath="22.183" atv="20.236" />
+          <point ath="22.715" atv="21.212" />
+          <point ath="23.077" atv="21.488" />
+          <point ath="23.156" atv="22.17" />
+          <point ath="23.447" atv="22.746" />
+          <point ath="23.171" atv="22.971" />
+          <point ath="23.225" atv="23.632" />
+          <point ath="23.756" atv="24.351" />
+          <point ath="23.643" atv="24.772" />
+          <point ath="23.547" atv="25.398" />
+          <point ath="23.623" atv="25.988" />
+          <point ath="23.83" atv="26.612" />
+          <point ath="23.724" atv="27.124" />
+          <point ath="22.929" atv="27.344" />
+          <point ath="23.04" atv="28.982" />
+          <point ath="18.914" atv="29.786" />
+          <point ath="18.882" atv="28.64" />
+          <point ath="18.571" atv="23.183" />
+ </hotspot>
+
+ <hotspot name="SL_6" style="songlapModal"
+          title="SL-C20" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="16.66" atv="18.405" />
+          <point ath="12.383" atv="18.71" />
+          <point ath="11.383" atv="19.218" />
+          <point ath="11.416" atv="26.29" />
+          <point ath="13.575" atv="30.43" />
+          <point ath="18.897" atv="29.788" />
+          <point ath="18.369" atv="22.776" />
+ </hotspot>
+
+ <hotspot name="SL_8" style="songlapModal"
+          title="SL-C19" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="9.18" atv="18.953" />
+          <point ath="4.772" atv="19.13" />
+          <point ath="5.017" atv="23.049" />
+          <point ath="5.196" atv="31.156" />
+          <point ath="10.251" atv="30.956" />
+          <point ath="10.41" atv="22.616" />
+          <point ath="10.036" atv="22.391" />
+ </hotspot>
+
+ <hotspot name="SL_7" style="songlapModal"
+          title="SL-C18" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="-0.017" atv="19.069" />
+          <point ath="4.635" atv="19.204" />
+          <point ath="5.207" atv="31.213" />
+          <point ath="-0.048" atv="31.15" />
+          <point ath="-0.257" atv="23.072" />
+          <point ath="0.1" atv="22.704" />
+ </hotspot>
+
+ <hotspot name="SL_9" style="songlapModal"
+          title="SL-C17" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="-3.415" atv="19.129" />
+          <point ath="-2.991" atv="20.667" />
+          <point ath="-2.977" atv="21.089" />
+          <point ath="-3.019" atv="25.422" />
+          <point ath="-2.834" atv="26.248" />
+          <point ath="-3.246" atv="26.901" />
+          <point ath="-2.966" atv="27.745" />
+          <point ath="-2.946" atv="28.266" />
+          <point ath="-3.118" atv="28.739" />
+          <point ath="-3.534" atv="29.328" />
+          <point ath="-3.475" atv="31.051" />
+          <point ath="-9.105" atv="30.884" />
+          <point ath="-8.718" atv="22.43" />
+          <point ath="-7.983" atv="19.04" />
+ </hotspot>
+
+ <hotspot name="SL_11" style="songlapModal"
+          title="SL-C16" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="-12.672" atv="18.716" />
+          <point ath="-8.028" atv="19.114" />
+          <point ath="-8.789" atv="22.567" />
+          <point ath="-9.173" atv="30.892" />
+          <point ath="-13.946" atv="30.322" />
+          <point ath="-13.954" atv="28.552" />
+          <point ath="-14.59" atv="28.169" />
+          <point ath="-15.021" atv="27.827" />
+          <point ath="-14.845" atv="27.347" />
+          <point ath="-14.424" atv="27.074" />
+          <point ath="-14.03" atv="26.848" />
+          <point ath="-14.02" atv="26.348" />
+          <point ath="-14.343" atv="26.214" />
+          <point ath="-14.617" atv="25.911" />
+          <point ath="-14.704" atv="25.65" />
+          <point ath="-14.968" atv="25.68" />
+          <point ath="-15.001" atv="25.418" />
+          <point ath="-14.753" atv="24.829" />
+          <point ath="-14.153" atv="24.598" />
+          <point ath="-13.97" atv="24.569" />
+          <point ath="-14.149" atv="23.88" />
+          <point ath="-14.004" atv="23.517" />
+          <point ath="-14.105" atv="22.779" />
+          <point ath="-13.991" atv="22.321" />
+          <point ath="-13.692" atv="22.002" />
+ </hotspot>
+
+ <hotspot name="SL_12" style="songlapModal"
+          title="SL-C14" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="-23.898" atv="17.524" />
+          <point ath="-19.875" atv="18.035" />
+          <point ath="-21.425" atv="21.226" />
+          <point ath="-21.6" atv="22.226" />
+          <point ath="-22.018" atv="22.813" />
+          <point ath="-22.194" atv="29.292" />
+          <point ath="-26.14" atv="28.459" />
+          <point ath="-26.174" atv="26.759" />
+          <point ath="-26.734" atv="26.552" />
+          <point ath="-26.633" atv="26.317" />
+          <point ath="-27.088" atv="25.906" />
+          <point ath="-27.247" atv="25.548" />
+          <point ath="-27.001" atv="25.243" />
+          <point ath="-26.528" atv="25.192" />
+          <point ath="-26.304" atv="25.181" />
+          <point ath="-26.252" atv="24.65" />
+          <point ath="-26.547" atv="24.529" />
+          <point ath="-26.556" atv="24.298" />
+          <point ath="-26.976" atv="23.716" />
+          <point ath="-26.718" atv="22.844" />
+          <point ath="-26.241" atv="23.092" />
+          <point ath="-26.232" atv="22.428" />
+          <point ath="-26.597" atv="22.242" />
+          <point ath="-26.459" atv="22.104" />
+          <point ath="-26.113" atv="21.825" />
+          <point ath="-26.182" atv="20.963" />
+          <point ath="-25.63" atv="20.61" />
+ </hotspot>
+
+ <hotspot name="SL_13" style="songlapModal"
+          title="SL-C13" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="-30.125" atv="16.654" />
+          <point ath="-26.602" atv="17.252" />
+          <point ath="-26.247" atv="17.474" />
+          <point ath="-24.883" atv="17.792" />
+          <point ath="-25.009" atv="18.825" />
+          <point ath="-24.753" atv="19.081" />
+          <point ath="-25.668" atv="20.578" />
+          <point ath="-26.216" atv="21.031" />
+          <point ath="-26.189" atv="21.728" />
+          <point ath="-26.6" atv="22.175" />
+          <point ath="-26.303" atv="22.464" />
+          <point ath="-26.239" atv="23.056" />
+          <point ath="-26.642" atv="22.839" />
+          <point ath="-26.939" atv="23.613" />
+          <point ath="-26.66" atv="24.299" />
+          <point ath="-26.544" atv="24.493" />
+          <point ath="-26.246" atv="24.68" />
+          <point ath="-26.264" atv="25.143" />
+          <point ath="-26.991" atv="25.204" />
+          <point ath="-27.274" atv="25.479" />
+          <point ath="-27.152" atv="25.838" />
+          <point ath="-26.654" atv="26.379" />
+          <point ath="-26.755" atv="26.646" />
+          <point ath="-28.963" atv="28.049" />
+          <point ath="-33.012" atv="27.126" />
+          <point ath="-32.926" atv="20.773" />
+          <point ath="-32.464" atv="20.254" />
+          <point ath="-32.3" atv="19.39" />
+ </hotspot>
+
+ <hotspot name="SL_15" style="songlapModal"
+          title="SL-C12" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="-33.728" atv="16.032" />
+          <point ath="-30.258" atv="16.631" />
+          <point ath="-32.396" atv="19.511" />
+          <point ath="-32.595" atv="20.283" />
+          <point ath="-33.127" atv="20.912" />
+          <point ath="-33" atv="21.766" />
+          <point ath="-33" atv="27.106" />
+          <point ath="-36.517" atv="26.107" />
+          <point ath="-36.264" atv="24.354" />
+          <point ath="-36.835" atv="24.157" />
+          <point ath="-37.355" atv="23.846" />
+          <point ath="-37.457" atv="23.486" />
+          <point ath="-37.309" atv="23.282" />
+          <point ath="-37.262" atv="22.899" />
+          <point ath="-36.823" atv="22.535" />
+          <point ath="-36.433" atv="22.418" />
+          <point ath="-36.801" atv="22.264" />
+          <point ath="-36.853" atv="21.903" />
+          <point ath="-37.244" atv="21.567" />
+          <point ath="-37.343" atv="21.229" />
+          <point ath="-37.175" atv="20.912" />
+          <point ath="-36.618" atv="20.727" />
+          <point ath="-36.43" atv="20.725" />
+          <point ath="-36.362" atv="20.318" />
+          <point ath="-36.652" atv="20.23" />
+          <point ath="-36.727" atv="19.983" />
+          <point ath="-36.368" atv="19.844" />
+          <point ath="-36.379" atv="18.964" />
+          <point ath="-35.854" atv="19.004" />
+ </hotspot>
+
+ <hotspot name="SL_16" style="songlapModal"
+          title="SL-C11" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="-38.772" atv="15.049" />
+          <point ath="-35.804" atv="15.701" />
+          <point ath="-33.993" atv="16.378" />
+          <point ath="-35.871" atv="18.89" />
+          <point ath="-36.436" atv="18.953" />
+          <point ath="-36.387" atv="19.694" />
+          <point ath="-36.782" atv="19.998" />
+          <point ath="-36.652" atv="20.263" />
+          <point ath="-36.408" atv="20.413" />
+          <point ath="-36.52" atv="20.641" />
+          <point ath="-37.231" atv="20.888" />
+          <point ath="-37.363" atv="21.297" />
+          <point ath="-36.96" atv="21.846" />
+          <point ath="-36.729" atv="22.265" />
+          <point ath="-36.341" atv="22.41" />
+          <point ath="-37.024" atv="22.59" />
+          <point ath="-37.281" atv="22.912" />
+          <point ath="-37.389" atv="23.386" />
+          <point ath="-37.175" atv="24.005" />
+          <point ath="-36.328" atv="24.444" />
+          <point ath="-36.381" atv="25.025" />
+          <point ath="-37.536" atv="25.978" />
+          <point ath="-41.256" atv="24.738" />
+          <point ath="-42.157" atv="24.43" />
+          <point ath="-41.872" atv="18.81" />
+          <point ath="-41.608" atv="18.093" />
+ </hotspot>
+
+ <hotspot name="SL_18" style="songlapModal"
+          title="SL-C10" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="-41.586" atv="14.462" />
+          <point ath="-38.949" atv="15.072" />
+          <point ath="-41.237" atv="17.551" />
+          <point ath="-41.772" atv="18.252" />
+          <point ath="-41.944" atv="19.003" />
+          <point ath="-42.117" atv="24.373" />
+          <point ath="-45.477" atv="23.06" />
+          <point ath="-44.876" atv="21.662" />
+          <point ath="-45.441" atv="20.846" />
+          <point ath="-44.433" atv="20.34" />
+          <point ath="-44.349" atv="19.851" />
+          <point ath="-44.994" atv="19.663" />
+          <point ath="-45.34" atv="18.835" />
+          <point ath="-44.431" atv="18.503" />
+          <point ath="-44.53" atv="17.986" />
+          <point ath="-44.959" atv="17.879" />
+          <point ath="-44.458" atv="16.947" />
+          <point ath="-43.976" atv="16.822" />
+ </hotspot>
+
+ <hotspot name="SL_20" style="songlapModal"
+          title="SL-C9" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="-48.855" atv="16.876" />
+          <point ath="-48.277" atv="16.348" />
+          <point ath="-48.012" atv="15.51" />
+          <point ath="-45.536" atv="13.61" />
+          <point ath="-43.23" atv="14.163" />
+          <point ath="-41.931" atv="14.757" />
+          <point ath="-43.954" atv="16.806" />
+          <point ath="-44.481" atv="16.983" />
+          <point ath="-44.986" atv="17.874" />
+          <point ath="-44.563" atv="17.969" />
+          <point ath="-44.454" atv="18.389" />
+          <point ath="-45.377" atv="18.826" />
+          <point ath="-44.998" atv="19.636" />
+          <point ath="-44.402" atv="19.856" />
+          <point ath="-44.412" atv="20.234" />
+          <point ath="-45.456" atv="20.832" />
+          <point ath="-44.93" atv="21.651" />
+          <point ath="-45.507" atv="22.976" />
+          <point ath="-49.095" atv="21.514" />
+ </hotspot>
+
+ <hotspot name="SL_22" style="songlapModal"
+          title="SL-C7" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="-51.259" atv="12.286" />
+          <point ath="-49.366" atv="12.855" />
+          <point ath="-48.168" atv="13.181" />
+          <point ath="-50.812" atv="15.135" />
+          <point ath="-51.436" atv="20.58" />
+          <point ath="-54.45" atv="19.227" />
+          <point ath="-54.102" atv="14.574" />
+ </hotspot>
+
+ <hotspot name="SL_24" style="songlapModal"
+          title="SL-C6" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="-53.002" atv="11.782" />
+          <point ath="-51.271" atv="12.296" />
+          <point ath="-54.149" atv="14.568" />
+          <point ath="-54.414" atv="19.217" />
+          <point ath="-56.428" atv="18.256" />
+          <point ath="-55.645" atv="13.48" />
+ </hotspot>
+
+ <hotspot name="SL_26" style="songlapModal"
+          title="SL-C5" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="-55.807" atv="11.1" />
+          <point ath="-54.292" atv="11.478" />
+          <point ath="-53.189" atv="11.901" />
+          <point ath="-55.673" atv="13.551" />
+          <point ath="-56.341" atv="18.222" />
+          <point ath="-58.823" atv="17.052" />
+          <point ath="-58.271" atv="12.662" />
+ </hotspot>
+
+ <hotspot name="SL2_27" style="songlapModal"
+          title="SL-C3" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="-59.342" atv="10.007" />
+          <point ath="-58.075" atv="10.442" />
+          <point ath="-57.443" atv="10.689" />
+          <point ath="-59.873" atv="12.547" />
+          <point ath="-60.523" atv="16.39" />
+          <point ath="-62.341" atv="15.443" />
+          <point ath="-61.711" atv="11.673" />
+ </hotspot>
+
+ <hotspot name="SL_28" style="songlapModal"
+          title="SL-C2" floors="3 tầng + 1 áp mái" area="234m2"
+        >
+          <point ath="-60.568" atv="9.608" />
+          <point ath="-59.365" atv="9.985" />
+          <point ath="-61.734" atv="11.673" />
+          <point ath="-62.363" atv="15.466" />
+          <point ath="-63.809" atv="14.579" />
+          <point ath="-63.136" atv="11.113" />
+ </hotspot>
+
+ <hotspot name="hs_polig_2" style="songlapModal"
+ 		  title="SL - B02" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		<point ath="-76.838" atv="13.146" />
+ 		  <point ath="-76.511" atv="12.401" />
+ 		  <point ath="-73.74" atv="11.347" />
+ 		  <point ath="-71.427" atv="12.059" />
+ 		  <point ath="-71.832" atv="11.77" />
+ 		  <point ath="-73.34" atv="11.386" />
+ 		  <point ath="-73.909" atv="11.119" />
+ 		  <point ath="-76.165" atv="11.471" />
+ 		  <point ath="-77.036" atv="11.941" />
+ 		  <point ath="-76.772" atv="12.426" />
+ 		  <point ath="-76.957" atv="13.077" />
+ </hotspot>
+
+ <hotspot name="hs_polig_3" style="songlapModal"
+ 		  title="SL - B03" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		  <point ath="-75.925" atv="13.994" />
+ 		  <point ath="-75.77" atv="12.996" />
+ 		  <point ath="-73.239" atv="11.754" />
+ 		  <point ath="-70.238" atv="12.806" />
+ 		  <point ath="-71.331" atv="12.148" />
+ 		  <point ath="-73.692" atv="11.416" />
+ 		  <point ath="-76.463" atv="12.493" />
+ 		  <point ath="-76.766" atv="13.191" />
+ </hotspot>
+
+ <hotspot name="hs_polig_4" style="songlapModal"
+ 		  title="SL - B04" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		  <point ath="-75.686" atv="14.084" />
+ 		  <point ath="-75.457" atv="13.34" />
+ 		  <point ath="-72.528" atv="12.062" />
+ 		  <point ath="-69.789" atv="13.02" />
+ 		  <point ath="-69.148" atv="13.386" />
+ 		  <point ath="-71.836" atv="12.53" />
+ 		  <point ath="-74.732" atv="14.116" />
+ 		  <point ath="-74.863" atv="14.904" />
+ </hotspot>
+
+ <hotspot name="hs_polig_5" style="songlapModal"
+ 		  title="SL - B05" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		  <point ath="-74.792" atv="14.88" />
+ 		  <point ath="-74.684" atv="14.162" />
+ 		  <point ath="-71.81" atv="12.644" />
+ 		  <point ath="-69.051" atv="13.497" />
+ 		  <point ath="-67.248" atv="14.559" />
+ 		  <point ath="-69.786" atv="13.777" />
+ 		  <point ath="-72.97" atv="15.417" />
+ 		  <point ath="-72.943" atv="16.59" />
+ </hotspot>
+
+ <hotspot name="hs_polig_6" style="songlapModal"
+ 		  title="SL - B06" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		   <point ath="-72.894" atv="16.611" />
+ 		  <point ath="-72.802" atv="16.471" />
+ 		  <point ath="-72.895" atv="15.554" />
+ 		  <point ath="-69.757" atv="13.936" />
+ 		  <point ath="-66.986" atv="14.727" />
+ 		  <point ath="-66.041" atv="15.266" />
+ 		  <point ath="-68.593" atv="14.53" />
+ 		  <point ath="-72.089" atv="16.358" />
+ 		  <point ath="-72.21" atv="17.233" />
+ </hotspot>
+
+ <hotspot name="hs_polig_7" style="songlapModal"
+ 		  title="SL - B07" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		    <point ath="-72.111" atv="17.367" />
+ 		  <point ath="-71.967" atv="16.469" />
+ 		  <point ath="-68.516" atv="14.709" />
+ 		  <point ath="-65.735" atv="15.429" />
+ 		  <point ath="-63.55" atv="16.632" />
+ 		  <point ath="-66.312" atv="15.897" />
+ 		  <point ath="-69.901" atv="18.059" />
+ 		  <point ath="-70.142" atv="19.341" />
+ </hotspot>
+
+ <hotspot name="hs_polig_8" style="songlapModal"
+ 		  title="SL - B08" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		  <point ath="-70.053" atv="19.34" />
+ 		  <point ath="-69.838" atv="18.169" />
+ 		  <point ath="-66.308" atv="16.073" />
+ 		  <point ath="-62.647" atv="17.269" />
+ 		  <point ath="-61.45" atv="17.89" />
+ 		  <point ath="-64.659" atv="17.063" />
+ 		  <point ath="-68.584" atv="19.25" />
+ 		  <point ath="-68.722" atv="20.559" />
+ </hotspot>
+
+ <hotspot name="hs_polig_9" style="songlapModal"
+ 		  title="SL - B09" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		   <point ath="-68.625" atv="20.675" />
+ 		  <point ath="-68.463" atv="19.344" />
+ 		  <point ath="-64.56" atv="17.247" />
+ 		  <point ath="-61.009" atv="18.086" />
+ 		  <point ath="-58.559" atv="19.218" />
+ 		  <point ath="-58.939" atv="19.394" />
+ 		  <point ath="-61.182" atv="18.919" />
+ 		  <point ath="-65.59" atv="21.469" />
+ 		  <point ath="-65.76" atv="22.884" />
+ </hotspot>
+
+ <hotspot name="hs_polig_10" style="songlapModal"
+ 		  title="SL - B10" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		 <point ath="-65.714" atv="22.916" />
+ 		  <point ath="-65.574" atv="21.507" />
+ 		  <point ath="-61.126" atv="19.005" />
+ 		  <point ath="-56.909" atv="20.168" />
+ 		  <point ath="-54.907" atv="21.047" />
+ 		  <point ath="-58.923" atv="20.349" />
+ 		  <point ath="-63.404" atv="23.051" />
+ 		  <point ath="-63.779" atv="24.506" />
+ </hotspot>
+
+ <hotspot name="hs_polig_11" style="songlapModal"
+ 		  title="SL - B11" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		   <point ath="-63.678" atv="24.554" />
+ 		  <point ath="-63.355" atv="23.167" />
+ 		  <point ath="-58.747" atv="20.508" />
+ 		  <point ath="-54.429" atv="21.281" />
+ 		  <point ath="-51.266" atv="22.743" />
+ 		  <point ath="-51.25" atv="23.268" />
+ 		  <point ath="-53.778" atv="22.771" />
+ 		  <point ath="-58.672" atv="26.202" />
+ 		  <point ath="-58.759" atv="28.092" />
+ </hotspot>
+
+ <hotspot name="hs_polig_12" style="songlapModal"
+ 		  title="SL - B12" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		  <point ath="-58.658" atv="28.042" />
+ 		  <point ath="-58.585" atv="26.303" />
+ 		  <point ath="-53.703" atv="22.864" />
+ 		  <point ath="-49.258" atv="23.736" />
+ 		  <point ath="-46.058" atv="25.046" />
+ 		  <point ath="-50.207" atv="24.566" />
+ 		  <point ath="-55.313" atv="28.544" />
+ 		  <point ath="-55.497" atv="30.189" />
+ </hotspot>
+
+ <hotspot name="hs_polig_132" style="songlapModal"
+ 		  title="SL - B13" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		   <point ath="-55.418" atv="30.165" />
+ 		  <point ath="-55.232" atv="28.635" />
+ 		  <point ath="-50.098" atv="24.699" />
+ 		  <point ath="-45.874" atv="25.146" />
+ 		  <point ath="-40.784" atv="26.924" />
+ 		  <point ath="-40.697" atv="27.863" />
+ 		  <point ath="-42.387" atv="27.697" />
+ 		  <point ath="-47.659" atv="32.549" />
+ 		  <point ath="-47.65" atv="34.727" />
+ </hotspot>
+
+ <hotspot name="hs_polig_14" style="songlapModal"
+ 		  title="SL - B14" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		   <point ath="-47.607" atv="34.687" />
+ 		  <point ath="-47.592" atv="32.637" />
+ 		  <point ath="-42.336" atv="27.876" />
+ 		  <point ath="-37.615" atv="28.145" />
+ 		  <point ath="-32.33" atv="29.691" />
+ 		  <point ath="-36.575" atv="29.838" />
+ 		  <point ath="-41.739" atv="35.419" />
+ 		  <point ath="-41.888" atv="37.481" />
+ </hotspot>
+
+ <hotspot name="hs_polig_15" style="songlapModal"
+ 		  title="SL - B15" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		  <point ath="-41.771" atv="37.459" />
+ 		  <point ath="-41.655" atv="35.513" />
+ 		  <point ath="-36.464" atv="29.95" />
+ 		  <point ath="-32.114" atv="29.746" />
+ 		  <point ath="-25.86" atv="31.222" />
+ 		  <point ath="-25.389" atv="34.183" />
+ 		  <point ath="-28.727" atv="39.661" />
+ 		  <point ath="-28.55" atv="42.109" />
+ </hotspot>
+
+ <hotspot name="hs_polig_16" style="songlapModal"
+ 		  title="SL - B16" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		 <point ath="-28.488" atv="42.043" />
+ 		  <point ath="-28.65" atv="39.743" />
+ 		  <point ath="-24.447" atv="32.987" />
+ 		  <point ath="-21.087" atv="31.942" />
+ 		  <point ath="-13.559" atv="33.095" />
+ 		  <point ath="-16.12" atv="34.504" />
+ 		  <point ath="-18.837" atv="41.873" />
+ 		  <point ath="-18.639" atv="52.078" />
+ 		  <point ath="-22.157" atv="51.396" />
+ 		  <point ath="-22.141" atv="42.484" />
+ 		  <point ath="-23.064" atv="43.422" />
+ </hotspot>
+
+ <hotspot name="hs_polig_17" style="songlapModal"
+ 		  title="SL - B17" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		  <point ath="-18.714" atv="41.94" />
+ 		  <point ath="-15.852" atv="34.54" />
+ 		  <point ath="-13.43" atv="33.126" />
+ 		  <point ath="-5.353" atv="33.733" />
+ 		  <point ath="-5.259" atv="40.453" />
+ 		  <point ath="-6.017" atv="45.699" />
+ 		  <point ath="-11.612" atv="45.218" />
+ 		  <point ath="-11.813" atv="44.033" />
+ 		  <point ath="-16.123" atv="52.539" />
+ 		  <point ath="-18.537" atv="52.107" />
+ </hotspot>
+
+ <hotspot name="hs_polig_18" style="songlapModal"
+ 		  title="SL - B18" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		  <point ath="-0.266" atv="45.62" />
+ 		  <point ath="-0.217" atv="43.456" />
+ 		  <point ath="-0.264" atv="35.587" />
+ 		  <point ath="-0.4" atv="33.72" />
+ 		  <point ath="5.168" atv="33.661" />
+ 		  <point ath="8.255" atv="33.489" />
+ 		  <point ath="9.616" atv="35.038" />
+ 		  <point ath="11.669" atv="42.858" />
+ 		  <point ath="11.875" atv="45.103" />
+ </hotspot>
+
+ <hotspot name="SL - B19" style="songlapModal"
+ 		  title="SL - B19" scene_EL="scene_pin_flycam_bt_sl"
+			floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		 <point ath="21.781" atv="43.416" />
+ 		  <point ath="21.757" atv="42.405" />
+ 		  <point ath="21.458" atv="41.779" />
+ 		  <point ath="21.574" atv="41.403" />
+ 		  <point ath="22.436" atv="41.37" />
+ 		  <point ath="18.604" atv="33.993" />
+ 		  <point ath="16.113" atv="32.775" />
+ 		  <point ath="7.717" atv="33.621" />
+ 		  <point ath="9.398" atv="35.2" />
+ 		  <point ath="11.28" atv="42.919" />
+ 		  <point ath="11.481" atv="45.143" />
+ </hotspot>
+
+ <hotspot name="hs_polig_20" style="songlapModal"
+ 		  title="SL - B20" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		    <point ath="28.14" atv="41.669" />
+ 		  <point ath="28.207" atv="42.051" />
+ 		  <point ath="22.372" atv="43.443" />
+ 		  <point ath="22.753" atv="41.218" />
+ 		  <point ath="20.767" atv="37.889" />
+ 		  <point ath="20.816" atv="32.36" />
+ 		  <point ath="27.99" atv="30.662" />
+ 		  <point ath="31.728" atv="31.235" />
+ 		  <point ath="36.811" atv="37.326" />
+ 		  <point ath="37.428" atv="39.051" />
+ 		  <point ath="28.32" atv="42.039" />
+ </hotspot>
+
+ <hotspot name="SL - B21" style="songlapModal"
+ 		  title="SL - B21" scene_EL="scene_pin_flycam_bt_sl"
+			floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		    <point ath="43.281" atv="36.451" />
+ 		  <point ath="43.313" atv="35.308" />
+ 		  <point ath="42.876" atv="35.041" />
+ 		  <point ath="42.949" atv="34.909" />
+ 		  <point ath="43.611" atv="34.576" />
+ 		  <point ath="38.192" atv="29.327" />
+ 		  <point ath="33.884" atv="29.159" />
+ 		  <point ath="28.098" atv="30.598" />
+ 		  <point ath="32.015" atv="31.217" />
+ 		  <point ath="36.765" atv="37.2" />
+ 		  <point ath="37.892" atv="38.858" />
+ </hotspot>
+
+ <hotspot name="hs_polig_22" style="songlapModal"
+ 		  title="SL - B22" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		  <point ath="47.058" atv="34.765" />
+ 		  <point ath="43.816" atv="36.36" />
+ 		  <point ath="43.641" atv="34.392" />
+ 		  <point ath="38.109" atv="29.045" />
+ 		  <point ath="37.091" atv="29.129" />
+ 		  <point ath="37.485" atv="27.934" />
+ 		  <point ath="43.835" atv="25.729" />
+ 		  <point ath="47.188" atv="25.889" />
+ 		  <point ath="52.454" atv="30.042" />
+ 		  <point ath="53.373" atv="31.343" />
+ </hotspot>
+
+ <hotspot name="hs_polig_23" style="songlapModal"
+ 		  title="SL - B23" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 áp mái" area="234m2"
+		>
+ 		  <point ath="53.661" atv="31.202" />
+ 		  <point ath="52.539" atv="29.811" />
+ 		  <point ath="47.36" atv="25.804" />
+ 		  <point ath="44.104" atv="25.586" />
+ 		  <point ath="46.404" atv="24.678" />
+ 		  <point ath="51.208" atv="24.028" />
+ 		  <point ath="56.254" atv="27.74" />
+ 		  <point ath="56.483" atv="29.506" />
+ </hotspot>
+
+
+
+	 <!-- SHOPHOUSE -->
+
+<hotspot name="hs_polig_25" style="shopHouseModal"
+ 		  title="SH - A1" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-84.566" atv="9.702" />
+ 		  <point ath="-83.441" atv="9.645" />
+ 		  <point ath="-82.955" atv="10.437" />
+ 		  <point ath="-79.585" atv="10.377" />
+ 		  <point ath="-79.063" atv="10.979" />
+ 		  <point ath="-82.56" atv="11.089" />
+ 		  <point ath="-84.705" atv="11.134" />
+ 		  <point ath="-84.947" atv="14.641" />
+ 		  <point ath="-85.143" atv="13.507" />
+ 		  <point ath="-85.069" atv="10.389" />
+ </hotspot>
+
+ <hotspot name="hs_polig_26" style="shopHouseModal"
+ 		  title="SH - A2" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-79.039" atv="11.094" />
+ 		  <point ath="-84.565" atv="11.229" />
+ 		  <point ath="-84.901" atv="14.733" />
+ 		  <point ath="-84.672" atv="15.359" />
+ 		  <point ath="-84.384" atv="11.81" />
+ 		  <point ath="-78.54" atv="11.533" />
+ </hotspot>
+
+ <hotspot name="hs_polig_27" style="shopHouseModal"
+ 		  title="SH - A3" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-78.516" atv="11.625" />
+ 		  <point ath="-84.291" atv="11.858" />
+ 		  <point ath="-84.649" atv="15.406" />
+ 		  <point ath="-84.231" atv="16.218" />
+ 		  <point ath="-84.015" atv="12.44" />
+ 		  <point ath="-77.944" atv="12.177" />
+ </hotspot>
+
+ <hotspot name="hs_polig_28" style="shopHouseModal"
+ 		  title="SH - A4" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-77.991" atv="12.247" />
+ 		  <point ath="-83.897" atv="12.511" />
+ 		  <point ath="-84.185" atv="16.448" />
+ 		  <point ath="-83.955" atv="17.254" />
+ 		  <point ath="-83.525" atv="13.14" />
+ 		  <point ath="-77.298" atv="12.819" />
+ </hotspot>
+
+ <hotspot name="hs_polig_29" style="shopHouseModal"
+ 		  title="SH - A5" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-77.297" atv="12.911" />
+ 		  <point ath="-83.431" atv="13.257" />
+ 		  <point ath="-83.908" atv="17.323" />
+ 		  <point ath="-83.769" atv="17.76" />
+ 		  <point ath="-83.201" atv="13.976" />
+ 		  <point ath="-76.529" atv="13.618" />
+ </hotspot>
+
+ <hotspot name="hs_polig_30" style="shopHouseModal"
+ 		  title="SH - A6" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-76.457" atv="13.709" />
+ 		  <point ath="-83.082" atv="14.047" />
+ 		  <point ath="-83.082" atv="14.093" />
+ 		  <point ath="-83.723" atv="17.967" />
+ 		  <point ath="-83.537" atv="18.585" />
+ 		  <point ath="-82.731" atv="14.859" />
+ 		  <point ath="-75.71" atv="14.434" />
+ </hotspot>
+
+ <hotspot name="hs_polig_31" style="shopHouseModal"
+ 		  title="SH - A7" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-75.731" atv="14.573" />
+ 		  <point ath="-82.66" atv="14.952" />
+ 		  <point ath="-83.466" atv="18.789" />
+ 		  <point ath="-83.182" atv="19.452" />
+ 		  <point ath="-82.285" atv="16.015" />
+ 		  <point ath="-74.549" atv="15.534" />
+ </hotspot>
+
+ <hotspot name="hs_polig_32" style="shopHouseModal"
+ 		  title="SH - A8" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-74.524" atv="15.625" />
+ 		  <point ath="-73.505" atv="16.556" />
+ 		  <point ath="-81.4" atv="17.055" />
+ 		  <point ath="-82.134" atv="21.265" />
+ 		  <point ath="-82.922" atv="19.516" />
+ 		  <point ath="-82.139" atv="16.178" />
+ </hotspot>
+
+ <hotspot name="hs_polig_33" style="shopHouseModal"
+ 		  title="SH - A9" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-73.378" atv="16.662" />
+ 		  <point ath="-81.346" atv="17.137" />
+ 		  <point ath="-82.073" atv="21.46" />
+ 		  <point ath="-81.369" atv="23.631" />
+ 		  <point ath="-80.767" atv="18.067" />
+ 		  <point ath="-72.148" atv="17.518" />
+ </hotspot>
+
+ <hotspot name="hs_polig_34" style="shopHouseModal"
+ 		  title="SH - A10" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-70.891" atv="18.795" />
+ 		  <point ath="-80.109" atv="19.669" />
+ 		  <point ath="-80.785" atv="24.806" />
+ 		  <point ath="-80.189" atv="26.602" />
+ 		  <point ath="-79.299" atv="21.144" />
+ 		  <point ath="-69.313" atv="20.31" />
+ </hotspot>
+
+ <hotspot name="hs_polig_35" style="shopHouseModal"
+ 		  title="SH - A11" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-69.063" atv="20.449" />
+ 		  <point ath="-79.144" atv="21.395" />
+ 		  <point ath="-80.056" atv="26.761" />
+ 		  <point ath="-78.792" atv="29.193" />
+ 		  <point ath="-77.87" atv="23.722" />
+ 		  <point ath="-67.004" atv="22.234" />
+ </hotspot>
+
+ <hotspot name="hs_polig_36" style="shopHouseModal"
+ 		  title="SH - A12" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-66.726" atv="22.387" />
+ 		  <point ath="-77.561" atv="23.898" />
+ 		  <point ath="-78.662" atv="29.555" />
+ 		  <point ath="-76.618" atv="34.251" />
+ 		  <point ath="-76.516" atv="26.107" />
+ 		  <point ath="-64.195" atv="24.418" />
+ </hotspot>
+
+ <hotspot name="hs_polig_37" style="shopHouseModal"
+ 		  title="SH - A13" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-64.011" atv="24.526" />
+ 		  <point ath="-76.277" atv="26.232" />
+ 		  <point ath="-76.554" atv="34.362" />
+ 		  <point ath="-75.338" atv="36.181" />
+ 		  <point ath="-74.587" atv="29.01" />
+ 		  <point ath="-60.819" atv="26.701" />
+ </hotspot>
+
+ <hotspot name="hs_polig_38" style="shopHouseModal"
+ 		  title="SH - A14" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-60.73" atv="26.886" />
+ 		  <point ath="-74.382" atv="29.25" />
+ 		  <point ath="-75.235" atv="36.38" />
+ 		  <point ath="-73.759" atv="39.452" />
+ 		  <point ath="-73.307" atv="33.047" />
+ 		  <point ath="-56.433" atv="29.782" />
+ </hotspot>
+
+ <hotspot name="hs_polig_39" style="shopHouseModal"
+ 		  title="SH - A15" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-56.441" atv="29.975" />
+ 		  <point ath="-71.632" atv="33.623" />
+ 		  <point ath="-71.646" atv="42.446" />
+ 		  <point ath="-69.447" atv="45.317" />
+ 		  <point ath="-69.582" atv="38.506" />
+ 		  <point ath="-51.308" atv="33.16" />
+ </hotspot>
+
+ <hotspot name="hs_polig_40" style="shopHouseModal"
+ 		  title="SH - A16" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-50.964" atv="33.332" />
+ 		  <point ath="-69.276" atv="38.559" />
+ 		  <point ath="-69.353" atv="45.547" />
+ 		  <point ath="-64.178" atv="51.959" />
+ 		  <point ath="-64.092" atv="43.889" />
+ 		  <point ath="-44.063" atv="36.799" />
+ </hotspot>
+
+ <hotspot name="hs_polig_41" style="shopHouseModal"
+ 		  title="SH - A17" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-43.682" atv="36.903" />
+ 		  <point ath="-63.658" atv="44.037" />
+ 		  <point ath="-63.909" atv="52.041" />
+ 		  <point ath="-55.813" atv="58.303" />
+ 		  <point ath="-55.226" atv="50.521" />
+ 		  <point ath="-34.864" atv="40.674" />
+ </hotspot>
+
+ <hotspot name="hs_polig_42" style="shopHouseModal"
+ 		  title="SH - A18" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-34.182" atv="40.679" />
+ 		  <point ath="-54.849" atv="50.777" />
+ 		  <point ath="-55.159" atv="59.11" />
+ 		  <point ath="-38.787" atv="66.52" />
+ 		  <point ath="-22.098" atv="54.709" />
+ 		  <point ath="-22.343" atv="43.181" />
+ 		  <point ath="-23.269" atv="43.837" />
+ </hotspot>
+
+ <hotspot name="hs_polig_43" style="shopHouseModal"
+ 		  title="SH - A19" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="-12.315" atv="45.233" />
+ 		  <point ath="3.13" atv="45.983" />
+ 		  <point ath="6.485" atv="64.153" />
+ 		  <point ath="6.931" atv="71.176" />
+ 		  <point ath="-23.928" atv="69.231" />
+ 		  <point ath="-23.935" atv="62.112" />
+ </hotspot>
+
+ <hotspot name="hs_polig_44" style="shopHouseModal"
+ 		  title="SH - A20" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="3.63" atv="45.842" />
+ 		  <point ath="18.417" atv="44.581" />
+ 		  <point ath="34.626" atv="59.654" />
+ 		  <point ath="35.819" atv="67.241" />
+ 		  <point ath="8.001" atv="71.152" />
+ 		  <point ath="7.793" atv="64.182" />
+ </hotspot>
+
+ <hotspot name="hs_polig_45" style="shopHouseModal"
+ 		  title="SH - A21" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="19.017" atv="44.66" />
+ 		  <point ath="31.099" atv="41.773" />
+ 		  <point ath="51.916" atv="53.193" />
+ 		  <point ath="52.637" atv="60.194" />
+ 		  <point ath="36.2" atv="66.978" />
+ 		  <point ath="35.434" atv="59.509" />
+ </hotspot>
+
+ <hotspot name="hs_polig_46" style="shopHouseModal"
+ 		  title="SH - A22" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="51.911" atv="52.961" />
+ 		  <point ath="31.337" atv="41.389" />
+ 		  <point ath="41.003" atv="37.955" />
+ 		  <point ath="61.214" atv="45.91" />
+ 		  <point ath="62.419" atv="53.865" />
+ 		  <point ath="52.869" atv="60.106" />
+ </hotspot>
+
+ <hotspot name="hs_polig_47" style="shopHouseModal"
+ 		  title="SH - A23" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="41.11" atv="37.79" />
+ 		  <point ath="48.539" atv="34.299" />
+ 		  <point ath="66.916" atv="39.773" />
+ 		  <point ath="68.31" atv="46.995" />
+ 		  <point ath="62.691" atv="53.853" />
+ 		  <point ath="61.167" atv="45.633" />
+ </hotspot>
+
+ <hotspot name="hs_polig_48" style="shopHouseModal"
+ 		  title="SH - A24" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="49.003" atv="34.135" />
+ 		  <point ath="54.809" atv="30.903" />
+ 		  <point ath="71.525" atv="34.369" />
+ 		  <point ath="71.952" atv="42.438" />
+ 		  <point ath="68.531" atv="46.863" />
+ 		  <point ath="67.172" atv="39.48" />
+ </hotspot>
+
+ <hotspot name="hs_polig_49" style="shopHouseModal"
+ 		  title="SH - A25" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="55.242" atv="30.53" />
+ 		  <point ath="59.422" atv="27.777" />
+ 		  <point ath="73.977" atv="30.277" />
+ 		  <point ath="74.857" atv="37.355" />
+ 		  <point ath="72.339" atv="42.322" />
+ 		  <point ath="71.598" atv="34.108" />
+ </hotspot>
+
+ <hotspot name="hs_polig_50" style="shopHouseModal"
+ 		  title="SH - A26" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="74.025" atv="30.158" />
+ 		  <point ath="59.632" atv="27.568" />
+ 		  <point ath="63.025" atv="25.026" />
+ 		  <point ath="76.343" atv="27.121" />
+ 		  <point ath="77.241" atv="32.8" />
+ 		  <point ath="74.953" atv="37.283" />
+ </hotspot>
+
+ <hotspot name="hs_polig_51" style="shopHouseModal"
+ 		  title="SH - A27" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 lửng" area="325.4m2"
+		>
+ 		  <point ath="63.151" atv="24.918" />
+ 		  <point ath="65.712" atv="22.944" />
+ 		  <point ath="65.844" atv="21.962" />
+ 		  <point ath="78.074" atv="23.551" />
+ 		  <point ath="78.431" atv="30.146" />
+ 		  <point ath="77.279" atv="32.755" />
+ 		  <point ath="76.298" atv="26.889" />
+ </hotspot>
+
+ <hotspot name="hs_polig_54" style="pl_hs_add_hs"
+ 		  title="Onsen Clubhouse" scene_EL="scene_pin_flycam_bt_sl"
+		 floors="" area="">
+ 		  <point ath="-63.502" atv="15.398" />
+ 		  <point ath="-62.962" atv="10.792" />
+ 		  <point ath="-61.058" atv="9.549" />
+ 		  <point ath="-60.159" atv="9.185" />
+ 		  <point ath="-59.317" atv="9.561" />
+ 		  <point ath="-59.632" atv="8.462" />
+ 		  <point ath="-60.394" atv="8.028" />
+ 		  <point ath="-61.136" atv="8.263" />
+ 		  <point ath="-61.426" atv="9.256" />
+ 		  <point ath="-62.801" atv="8.586" />
+ 		  <point ath="-64.709" atv="9.015" />
+ 		  <point ath="-65.422" atv="14.16" />
+ </hotspot>
+
+<!-- Don lap -->
+  <hotspot name="hs_polig_52" style="pl_hs_add_hs"
+ 		   title="DL-C24" scene_EL="scene_pin_flycam_bt_sl"
+         floors="3 tầng + 1 Lửng" area="383.67m2"
+		>
+ 		  <point ath="40.779" atv="25.268" />
+ 		  <point ath="40.782" atv="22.77" />
+ 		  <point ath="41.596" atv="22.535" />
+ 		  <point ath="40.68" atv="22.057" />
+ 		  <point ath="40.331" atv="16.434" />
+ 		  <point ath="40.752" atv="16.244" />
+ 		  <point ath="40.64" atv="15.796" />
+ 		  <point ath="37.51" atv="14.561" />
+ 		  <point ath="36.263" atv="14.803" />
+ 		  <point ath="35.611" atv="15.257" />
+ 		  <point ath="35.057" atv="15.084" />
+ 		  <point ath="35.054" atv="14.024" />
+ 		  <point ath="34.048" atv="13.58" />
+ 		  <point ath="31.366" atv="14.065" />
+ 		  <point ath="31.54" atv="15.196" />
+ 		  <point ath="31.373" atv="15.521" />
+ 		  <point ath="31.403" atv="16.61" />
+ 		  <point ath="33.754" atv="19.62" />
+ 		  <point ath="33.803" atv="20.219" />
+ 		  <point ath="34.305" atv="20.579" />
+ 		  <point ath="33.944" atv="20.911" />
+ 		  <point ath="33.784" atv="21.307" />
+ 		  <point ath="34.255" atv="21.389" />
+ 		  <point ath="34.802" atv="22.184" />
+ 		  <point ath="34.092" atv="22.689" />
+ 		  <point ath="33.978" atv="23.086" />
+ 		  <point ath="33.915" atv="23.573" />
+ 		  <point ath="34.863" atv="24.033" />
+ 		  <point ath="34.447" atv="24.484" />
+ 		  <point ath="34.51" atv="24.875" />
+ 		  <point ath="33.902" atv="25.053" />
+ 		  <point ath="33.66" atv="25.423" />
+ 		  <point ath="34.033" atv="25.985" />
+ 		  <point ath="35.548" atv="26.741" />
+ </hotspot>
+
+   <hotspot name="hs_polig_13" style="pl_hs_add_hs"
+          title="DL-B24" scene_EL="scene_pin_flycam_bt_sl"
+         floors="3 tầng + 1 Lửng" area="383.67m2">
+ 		  <point ath="58.351" atv="28.189" />
+ 		  <point ath="56.588" atv="29.331" />
+ 		  <point ath="56.332" atv="27.678" />
+ 		  <point ath="51.405" atv="23.924" />
+ 		  <point ath="48.465" atv="24.336" />
+ 		  <point ath="48.443" atv="24.128" />
+ 		  <point ath="47.695" atv="23.565" />
+ 		  <point ath="47.707" atv="23.198" />
+ 		  <point ath="49.495" atv="22.461" />
+ 		  <point ath="49.571" atv="21.796" />
+ 		  <point ath="49.893" atv="21.636" />
+ 		  <point ath="50.016" atv="21.27" />
+ 		  <point ath="51.756" atv="20.575" />
+ 		  <point ath="51.96" atv="20.799" />
+ 		  <point ath="54.77" atv="19.539" />
+ 		  <point ath="60.53" atv="20.654" />
+ 		  <point ath="60.579" atv="22.391" />
+ 		  <point ath="63.119" atv="23.033" />
+ 		  <point ath="63.365" atv="23.847" />
+ 		  <point ath="62.693" atv="24.337" />
+ 		  <point ath="62.899" atv="25.024" />
+ </hotspot>
+ <hotspot name="hs_polig_1" style="pl_hs_add_hs"
+ 		  title="DL - B01" scene_EL="scene_pin_flycam_bt_sl"
+      floors="3 tầng + 1 Lửng" area="383.67m2"
+		>
+ 		  <point ath="-78.366" atv="11.566" />
+ 		  <point ath="-78.507" atv="11.264" />
+ 		  <point ath="-78.623" atv="10.893" />
+ 		  <point ath="-78.197" atv="10.57" />
+ 		  <point ath="-77.914" atv="10.64" />
+ 		  <point ath="-77.913" atv="10.176" />
+ 		  <point ath="-77.748" atv="10.084" />
+ 		  <point ath="-77.794" atv="9.297" />
+ 		  <point ath="-77.067" atv="9.135" />
+ 		  <point ath="-76.504" atv="9.249" />
+ 		  <point ath="-76.103" atv="9.502" />
+ 		  <point ath="-75.96" atv="9.895" />
+ 		  <point ath="-73.758" atv="9.578" />
+ 		  <point ath="-72.909" atv="9.96" />
+ 		  <point ath="-72.804" atv="10.629" />
+ 		  <point ath="-71.9" atv="11.284" />
+ 		  <point ath="-71.823" atv="11.628" />
+ 		  <point ath="-73.285" atv="11.353" />
+ 		  <point ath="-73.902" atv="11.06" />
+ 		  <point ath="-76.235" atv="11.379" />
+ 		  <point ath="-77.157" atv="11.915" />
+ 		  <point ath="-76.896" atv="12.379" />
+ 		  <point ath="-77.037" atv="12.959" />
+ </hotspot>
+
+</krpano>

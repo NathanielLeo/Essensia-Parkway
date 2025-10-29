@@ -1,0 +1,15 @@
+<!-- <layer name="floorplan_image" type="image" url="map_floor_1_DL.png" align="center" enabled="true" bgroundedge="15" 
+			y.mobile="0" visible="false"
+		onclick="toggle_floor_plan_size();">	
+	
+	<layer name="scene_pin4_sh" style="mapspot" x="142" y="112.13" onhover="showtext(PIN 4,STYLE1);" onclick="skin_loadscene(scene_pin4_sh, get(skin_settings.loadscene_vertical));" />
+	<layer name="scene_pin5_sh" style="mapspot" x="105" y="80" onhover="showtext(PIN 5,STYLE1);" onclick="skin_loadscene(scene_pin5_sh, get(skin_settings.loadscene_vertical));" />
+	<layer name="scene_pin6_sh" style="mapspot" x="79" y="142" onhover="showtext(PIN 6,STYLE1);" onclick="skin_loadscene(scene_pin6_sh, get(skin_settings.loadscene_vertical));" />
+	<layer name="scene_pin7_sh" style="mapspot" x="214" y="91" onhover="showtext(PIN 7,STYLE1);" onclick="skin_loadscene(scene_pin7_sh, get(skin_settings.loadscene_vertical));" />
+	<layer name="scene_pin8_sh" style="mapspot" x="188" y="141" onhover="showtext(PIN 8,STYLE1);" onclick="skin_loadscene(scene_pin8_sh, get(skin_settings.loadscene_vertical));" />
+	<layer name="scene_pin9_sh" style="mapspot" x="146" y="111" onhover="showtext(PIN 9,STYLE1);" onclick="skin_loadscene(scene_pin9_sh, get(skin_settings.loadscene_vertical));" />
+	<layer name="scene_pin10_sh" style="mapspot" x="116" y="72" onhover="showtext(PIN 10,STYLE1);" onclick="skin_loadscene(scene_pin10_sh, get(skin_settings.loadscene_vertical));" />
+	<layer name="scene_pin11_sh" style="mapspot" x="74" y="91" onhover="showtext(PIN 11,STYLE1);" onclick="skin_loadscene(scene_pin11_sh, get(skin_settings.loadscene_vertical));" />
+	<layer name="scene_pin12_sh" style="mapspot" x="193" y="92" onhover="showtext(PIN 12,STYLE1);" onclick="skin_loadscene(scene_pin12_sh, get(skin_settings.loadscene_vertical));" />
+	
+		</layer> -->

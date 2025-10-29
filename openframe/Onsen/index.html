@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+  <meta http-equiv="x-ua-compatible" content="IE=edge">
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
+  <title>Essensia Parkway</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Thêm CSS để đảm bảo hiển thị tốt trong iframe */
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+    
+    /* Ẩn nút quay lại khi trong iframe */
+    .in-iframe .back-button {
+      display: none;
+    }
+
+    /* Tối ưu hiệu suất */
+    .center-image-container {
+      will-change: transform;
+      border-radius: 10px;
+
+    }
+    
+    .center-full-image {
+      will-change: transform;
+      transform: translateZ(0);
+    }
+    
+    /* Cải thiện thiết kế nút đóng */
+    .close-button {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: rgba(169, 124, 80, 0.1);
+      color: #8a6540;
+      border: 2px solid #8a6540;
+      width: 30px;
+      height: 30px;
+      font-size: 20px;
+      line-height: 26px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .close-button:hover {
+      background-color: rgba(169, 124, 80, 0.2);
+      transform: scale(1.1);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* Hiệu ứng đóng menu */
+    .menu-container.closing {
+      opacity: 0;
+      transform: translateY(-50%) translateX(20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loadingScreen" class="loading-screen" style="opacity: 0; display: none;">
+    <img src="../images/logo.svg" alt="Essensia Parkway Logo" class="loading-logo">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <div class="main-container" style="position: relative; z-index: 2; pointer-events: none">
+    <!-- Full-size center image with SVG overlay -->
+    <div class="center-image-container">
+      <img src="../images/Donlap.png" alt="Essensia Parkway Background" class="center-full-image" loading="eager">
+
+      <!-- SVG Overlay sobre la imagen de fondo -->
+      <div class="svg-overlay active">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet">
+          <path id="1" d="M742 789L760.5 753.5L1099.5 754L1111 789.5H1345V959.5H731.5V789H742Z" stroke="#a97c50" stroke-width="1" fill="transparent" class="hover-path"></path>
+          <path id="2" d="M741.5 623L756 607L1110.5 606V612H1116V603.5H1122.5V600.5H1344.5V758.5H1110.5L1097 726.5H760.5L740 758.5H731V623H741.5Z" stroke="#a97c50" stroke-width="1" fill="transparent" class="hover-path"></path>
+          <path id="3" d="M807 420.5V425.5H1094.5V446H1248V418H1344V579L783 577.5V581H717L720.5 577.5L668.5 575V430H783V443H796L801.5 438.5L796 430V420.5H807Z" stroke="#a97c50" stroke-width="1" fill="transparent" class="hover-path"></path>
+        </svg>
+      </div>
+    </div>
+
+    <div class="image-container">
+      <!-- Logo -->
+      <!-- <div class="logo-container" style="pointer-events: auto">
+        <img src="../images/logo.png" alt="Essensia Parkway Logo" class="logo">
+      </div> -->
+
+      <!-- Top navigation -->
+    
+
+      <!-- Bottom container for hotline, daynight-switch, and bottom navigation -->
+      <div class="bottom-container">
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Container -->
+  <div id="menuContainer" class="menu-container active" style="display: block">
+    <button class="back-button" aria-label="Quay lại"  >
+      <img src="../images/back.svg" alt="Back" class="back-icon">
+    </button>
+    <button class="close-button" aria-label="Đóng">×</button>
+
+    <div class="menu-content-wrapper">
+      <div class="menu-header">
+        <img src="../images/menu.png" alt="Cảm hứng thiết kế" class="menu-title-img">
+      </div>
+
+      <!-- Default content container -->
+      <div id="defaultContent" class="default-content">
+        <h1 class="title">ONSEN CLUBHOUSE</h1>
+        <hr class="divider">
+        <div class="detail-section">
+          <div class="detail-item">
+            <span class="detail-label">TỔNG DIỆN TÍCH:</span>
+            <span class="detail-value" data-detail-key="tongDienTich">383.67M²</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">SỐ LƯỢNG:</span>
+            <span class="detail-value" data-detail-key="soLuong">03</span>
+          </div>
+        </div>
+        <div class="description-text">
+          Lấy cảm hứng từ biểu tượng Tsuru – cánh hạc thanh thoát, mỗi căn
+          biệt thự đơn lập Essensia Parkway là tuyên ngôn của sự thanh tĩnh,
+          trường tồn và may mắn. Nội thất được chăm chút kỹ lưỡng, kết hợp màu
+          sắc hài hòa, chất liệu tự nhiên và những đường nét tinh tế, chất
+          lọc. Không gian sống mở ra sự hòa hợp tuyệt đối giữa con người và
+          thiên nhiên, cùng như khát khao vươn tới những điều tốt đẹp và
+          trường cửu.
+        </div>
+      </div>
+
+      <!-- Floor image container (hidden by default) -->
+      <div class="floor-image-container" style="display: none">
+        <img src="" alt="" class="floor-plan-img">
+      </div>
+
+      <div class="button-section">
+        <button class="action-button"  onclick="loadScene2()">
+          <img src="../images/iconvr360.png" alt="VR360 Icon">
+          Xem VR360
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mini Map -->
+  <div class="map">
+    
+  </div>
+
+  <!-- Expanded Map Overlay -->
+  <div class="map-overlay">
+    <div class="map-close">×</div>
+    <img src="../images/minimap.png" alt="Expanded Map" class="map-expanded">
+  </div>
+  <script src="script.js"></script>
+  <script>
+    // Kiểm tra xem có đang trong iframe không
+    if (window.self !== window.top) {
+      document.body.classList.add('in-iframe');
+    }
+    
+    // Xử lý nút đóng menu
+    document.querySelector('.close-button').addEventListener('click', function() {
+      const menuContainer = document.getElementById('menuContainer');
+      
+      // Thêm lớp closing để có hiệu ứng đóng
+      menuContainer.classList.add('closing');
+      
+      // Đợi hiệu ứng hoàn thành rồi ẩn menu
+      setTimeout(function() {
+        menuContainer.style.display = 'none';
+        menuContainer.classList.remove('active', 'closing');
+      }, 300);
+    });
+    
+
+
+    // Tối ưu tải hình ảnh
+    document.addEventListener('DOMContentLoaded', function() {
+      // Đánh dấu hình ảnh chính đã tải xong
+      const mainImage = document.querySelector('.center-full-image');
+      if (mainImage) {
+        mainImage.onload = function() {
+          // Đánh dấu đã tải xong
+          this.dataset.loaded = 'true';
+        };
+      }
+    });
+  </script>
+</body>
+</html>
